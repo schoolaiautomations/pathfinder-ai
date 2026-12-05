@@ -29,6 +29,13 @@ import {
 import wabiLogo from "@/lib/wabi_resolutions_logo.jpeg";
 import { BookOnlineCounsellingModal } from "@/components/common/BookOnlineCounsellingModal";
 import { CaseStudyModal } from "@/components/common/CaseStudyModal";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import archerAnimation from "@/lib/Archer.lottie";
 import questionAnimation from "@/lib/question.lottie";
@@ -47,6 +54,7 @@ const counsellors = [
     qualification: "M.Sc. Psychology • MBA • LL.B.",
     role: "Career & Mental Health Counsellor",
     specializations: ["Psychology & Legal Career Guidance", "Emotional Well-Being"],
+    bio: "Sri. K. Ravikanth Varma combines multidisciplinary expertise across Psychology, Business Administration, and Law to guide students through emotional well-being and career decisions. Through personalized counselling sessions, career guidance programmes, and student-centred initiatives, he helps individuals identify their strengths and make confident decisions.",
   },
   {
     name: "Sri Sravya Vempati",
@@ -54,6 +62,7 @@ const counsellors = [
     qualification: "Master's in Psychology • Stress Management",
     role: "Counseling Psychologist",
     specializations: ["Mental Well-Being & Counseling", "Stress Management"],
+    bio: "Sri Sravya Vempati is a qualified Counseling Psychologist holding a Master's degree in Psychology along with specialized certifications in Stress Management and Counseling. Her focus lies in promoting mental well-being, supporting emotional growth, and inspiring constructive self-reflection.",
   },
   {
     name: "Siva Sai P",
@@ -61,6 +70,7 @@ const counsellors = [
     qualification: "B.Tech Mechanical • M.Sc. Psychology",
     role: "District Career Counsellor",
     specializations: ["Aptitude Mapping", "Career Planning"],
+    bio: "Siva Sai P is a District Career and Mental Health Counsellor with an interdisciplinary background combining a B.Tech in Mechanical Engineering and an M.Sc. in Psychology. He blends analytical thinking with an understanding of human behaviour to help students create practical, actionable career plans.",
   },
   {
     name: "Satya Nagala",
@@ -68,6 +78,7 @@ const counsellors = [
     qualification: "M.Sc. Psychology • PG Dip. Child & Adolescent Guidance",
     role: "Behavioral Therapist & Mental Health Counsellor",
     specializations: ["Child & Adolescent Counselling", "Behavioral Therapy"],
+    bio: "Satya Nagala specializes in child and adolescent guidance and behavioral therapy, supporting students and families through academic stress, habit building, and emotional confidence.",
   },
   {
     name: "Dr. V. Subhash Reddy",
@@ -75,6 +86,7 @@ const counsellors = [
     qualification: "B.H.M.S. • M.Sc. Psychology",
     role: "District Career Counsellor",
     specializations: ["Mental Health Awareness", "Student Development"],
+    bio: "Dedicated to student career development, mental health awareness, psychological counselling, and community well-being. Associated with Sri Srinivasa Homoeo Clinic and Executive Committee Member, APAI – East Godavari.",
   },
   {
     name: "KJD Raviteja",
@@ -82,6 +94,7 @@ const counsellors = [
     qualification: "M.Sc. Psychology • Diploma in Counselling",
     role: "Career Mentor",
     specializations: ["Psychology Guidance", "Academic Goal Setting"],
+    bio: "Dedicated career mentor specializing in psychological guidance, student counselling, and helping learners navigate academic milestones with confidence.",
   },
   {
     name: "N Srinivas",
@@ -89,18 +102,8 @@ const counsellors = [
     qualification: "M.Sc. Psychology • Diploma in Counselling",
     role: "Career Mentor",
     specializations: ["Student Mentorship", "Career Pathway Planning"],
+    bio: "Experienced guidance counsellor focused on student self-discovery, emotional well-being, and structured career decision-making.",
   },
-];
-
-const studentTypes = [
-  { num: "01", label: "Confused in Choosing Career" },
-  { num: "02", label: "Student with Multiple Interests" },
-  { num: "03", label: "Complete Guidance for a Chosen Career" },
-  { num: "06", label: "Academically Struggling Student" },
-  { num: "07", label: "Academically Strong but Confused" },
-  { num: "08", label: "Financially Constrained Student" },
-  { num: "12", label: "Early Career Explorer" },
-  { num: "18", label: "Parent-Only Enquiry" },
 ];
 
 const sessionRoadmapSteps = [
@@ -186,6 +189,7 @@ const Index = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isCaseStudyOpen, setIsCaseStudyOpen] = useState(false);
+  const [selectedCounsellor, setSelectedCounsellor] = useState<(typeof counsellors)[number] | null>(null);
   const [counsellorIndex, setCounsellorIndex] = useState(counsellors.length);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [activeRoadmapStep, setActiveRoadmapStep] = useState<number | null>(null);
@@ -271,13 +275,7 @@ const Index = () => {
               to="/student-internships"
               className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-2 rounded-xl hover:bg-stone-100 transition-all"
             >
-              Student Internships
-            </Link>
-            <Link
-              to="/career-mentors"
-              className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-2 rounded-xl hover:bg-stone-100 transition-all"
-            >
-              Career Mentors
+              Immersion Programs
             </Link>
             <button
               type="button"
@@ -338,18 +336,7 @@ const Index = () => {
             >
               <span className="flex items-center gap-2">
                 <Briefcase className="w-4 h-4 text-stone-500" />
-                Student Internships
-              </span>
-              <ChevronRight className="w-4 h-4 opacity-50" />
-            </Link>
-            <Link
-              to="/career-mentors"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between p-3 rounded-xl font-bold text-xs bg-white border border-stone-200 text-stone-800 shadow-2xs hover:bg-stone-50 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-stone-500" />
-                Career Mentors
+                Immersion Programs
               </span>
               <ChevronRight className="w-4 h-4 opacity-50" />
             </Link>
@@ -509,78 +496,12 @@ const Index = () => {
 
           </div>
         </div>
-
-        {/* ─── STUDENT TYPES RIGHT-TO-LEFT MOVABLE SLIDER ────────── */}
-        <div className="pt-2 pb-12 sm:pb-16 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="mb-5 flex items-center justify-between">
-            <div className="space-y-1">
-              <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "#B5956A" }}>
-                Who We Counsel
-              </p>
-              <h2 className="text-base sm:text-xl font-extrabold text-stone-900">
-                Tailored Guidance for Every Student's Starting Point
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsBookingModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 shrink-0"
-              style={{ background: "#1C1917", color: "#FAF8F5" }}
-            >
-              <Calendar className="w-3.5 h-3.5 text-[#C9A97A]" />
-              <span>Book a 1-1 Session</span>
-            </button>
-          </div>
-
-          {/* Marquee Track with edge fade masks - aligned with page width */}
-          <div className="relative overflow-hidden group">
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-14 z-10"
-              style={{ background: "linear-gradient(to right, #FAF8F5, transparent)" }}
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-14 z-10"
-              style={{ background: "linear-gradient(to left, #FAF8F5, transparent)" }}
-            />
-
-            <div className="marquee-slider-track py-2">
-              {[...studentTypes, ...studentTypes, ...studentTypes].map((item, idx) => (
-                <div
-                  key={`${item.num}-${idx}`}
-                  className="w-56 sm:w-64 shrink-0 rounded-2xl px-5 py-5 sm:py-6 text-center flex items-center justify-center transition-all duration-300 hover:shadow-md hover:-translate-y-1 bg-white cursor-pointer select-none min-h-[5rem]"
-                  style={{ border: "1px solid #E0D6CA" }}
-                >
-                  <span className="font-bold text-xs sm:text-sm leading-snug tracking-tight" style={{ color: "#543926" }}>
-                    {item.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* CSS keyframe for circle animation & slider track */}
       <style>{`
         @keyframes circleIn {
           from { stroke-dashoffset: ${2 * Math.PI * 40}; }
-        }
-        @keyframes marqueeScrollLeft {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(calc(-100% / 3));
-          }
-        }
-        .marquee-slider-track {
-          display: flex;
-          gap: 1rem;
-          width: max-content;
-          animation: marqueeScrollLeft 28s linear infinite;
-        }
-        .marquee-slider-track:hover {
-          animation-play-state: paused;
         }
         .counsellor-slider-track {
           --slide-pct: 100%;
@@ -704,7 +625,7 @@ const Index = () => {
                       <div className="pt-3 mt-3 border-t border-stone-800">
                         <button
                           type="button"
-                          onClick={() => navigate("/career-mentors")}
+                          onClick={() => setSelectedCounsellor(counsellor)}
                           className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold transition-colors cursor-pointer border border-stone-700/80"
                         >
                           <span>View Full Profile</span>
@@ -921,17 +842,20 @@ const Index = () => {
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
       <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src={wabiLogo} alt="Wabi" className="w-7 h-7 rounded-full object-cover opacity-80" />
-            <span className="text-xs font-semibold" style={{ color: "#7C6C62" }}>
-              © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance
-            </span>
-          </div>
-          <div className="flex items-center gap-5 text-xs font-semibold" style={{ color: "#9B8B7E" }}>
-            <Link to="/career-reports" className="hover:text-stone-900 transition-colors">Explore Careers</Link>
-            <Link to="/faq" className="hover:text-stone-900 transition-colors">FAQ</Link>
-            <Link to="/counsellor" className="hover:text-stone-900 transition-colors">Counsellor Login</Link>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+          <ContactUsSection variant="warm" />
+          <div className="pt-4 border-t border-[#E0D6CA] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <img src={wabiLogo} alt="Wabi" className="w-7 h-7 rounded-full object-cover opacity-80" />
+              <span className="text-xs font-semibold" style={{ color: "#7C6C62" }}>
+                © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance
+              </span>
+            </div>
+            <div className="flex items-center gap-5 text-xs font-semibold" style={{ color: "#9B8B7E" }}>
+              <Link to="/career-reports" className="hover:text-stone-900 transition-colors">Explore Careers</Link>
+              <Link to="/faq" className="hover:text-stone-900 transition-colors">FAQ</Link>
+              <Link to="/counsellor" className="hover:text-stone-900 transition-colors">Counsellor Login</Link>
+            </div>
           </div>
         </div>
       </footer>
@@ -941,6 +865,83 @@ const Index = () => {
         isOpen={isBookingModalOpen}
         onClose={() => setIsBookingModalOpen(false)}
       />
+
+      {/* Counsellor / Mentor Full Profile Modal */}
+      <Dialog open={!!selectedCounsellor} onOpenChange={(open) => !open && setSelectedCounsellor(null)}>
+        <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden bg-[#FAF8F5] border-stone-200">
+          {selectedCounsellor && (
+            <div>
+              <div className="bg-[#1C1917] text-white p-5 sm:p-6 flex items-center gap-4">
+                <img
+                  src={selectedCounsellor.photo}
+                  alt={selectedCounsellor.name}
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-stone-700 shrink-0"
+                />
+                <div className="min-w-0">
+                  <DialogHeader>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#C9A97A] text-left">
+                      {selectedCounsellor.role}
+                    </p>
+                    <DialogTitle className="text-lg sm:text-xl font-black text-white text-left">
+                      {selectedCounsellor.name}
+                    </DialogTitle>
+                  </DialogHeader>
+                  <p className="text-xs text-stone-300 font-medium mt-1">
+                    {selectedCounsellor.qualification}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 space-y-4">
+                <div>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-stone-400 mb-1.5">
+                    About the Counsellor
+                  </h4>
+                  <p className="text-sm text-stone-700 leading-relaxed">
+                    {selectedCounsellor.bio}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-extrabold uppercase tracking-wider text-stone-400 mb-2">
+                    Key Areas of Guidance
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedCounsellor.specializations.map((spec, i) => (
+                      <span
+                        key={i}
+                        className="text-xs px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 font-semibold"
+                      >
+                        {spec}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-4 bg-stone-50 border-t border-stone-200 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCounsellor(null)}
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-stone-700 hover:text-stone-900 bg-stone-200/70 hover:bg-stone-200 transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCounsellor(null);
+                    setIsBookingModalOpen(true);
+                  }}
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1C1917] hover:bg-stone-800 transition-colors cursor-pointer"
+                >
+                  Book Counselling
+                </button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Case Study Modal: Two Students & A Dream (Plan A vs Plan B) */}
       <CaseStudyModal

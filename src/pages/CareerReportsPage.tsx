@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1715,13 +1716,16 @@ export default function CareerReportsPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-stone-200 py-6 px-4 text-center text-xs text-stone-500 bg-white mt-auto">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} Wabi Career Guidance Portal. Free public career reports.</p>
-          <div className="flex items-center gap-4 font-bold text-stone-700">
-            <Link to="/" className="hover:underline">Home</Link>
-            <Link to="/faq" className="hover:underline">FAQ</Link>
-            <Link to="/counsellor" className="hover:underline">Counsellor Login</Link>
+      <footer className="border-t border-stone-200 py-6 px-4 text-xs text-stone-500 bg-white mt-auto">
+        <div className="max-w-5xl mx-auto space-y-5">
+          <ContactUsSection variant="light" />
+          <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© {new Date().getFullYear()} Wabi Career Guidance Portal. Free public career reports.</p>
+            <div className="flex items-center gap-4 font-bold text-stone-700">
+              <Link to="/" className="hover:underline">Home</Link>
+              <Link to="/faq" className="hover:underline">FAQ</Link>
+              <Link to="/counsellor" className="hover:underline">Counsellor Login</Link>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import { 
   Users, 
   Search, 
@@ -182,7 +183,8 @@ export const Admin = () => {
   // Login Screen
   if (!isAuthenticated) {
     return (
-      <main className="min-h-screen bg-background flex items-center justify-center p-4">
+      <main className="min-h-screen bg-background flex flex-col">
+        <div className="flex-1 flex items-center justify-center p-4">
         <Card className="max-w-md w-full bg-white border border-zinc-200 rounded-3xl p-6 sm:p-8 shadow-card animate-fade-in">
           <div className="text-center mb-6">
             <img 
@@ -240,13 +242,15 @@ export const Admin = () => {
             <Link to="/" className="text-xs text-zinc-500 hover:text-black font-semibold">← Back to Wabi Career Finder</Link>
           </div>
         </Card>
+        </div>
+        <ContactUsSection variant="light" withWrapperFooter />
       </main>
     );
   }
 
   // Dashboard View
   return (
-    <main className="min-h-screen bg-background pb-16 safe-bottom">
+    <main className="min-h-screen bg-background flex flex-col safe-bottom">
       {/* Top Header Navbar */}
       <header className="bg-white border-b border-zinc-200 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
@@ -564,6 +568,9 @@ export const Admin = () => {
           </div>
         </div>
       )}
+      <div className="mt-auto pt-16">
+        <ContactUsSection variant="light" withWrapperFooter />
+      </div>
     </main>
   );
 };

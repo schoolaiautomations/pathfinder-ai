@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   ArrowLeft,
   Lock,
@@ -2373,8 +2374,11 @@ const CounsellorDashboard = () => {
 
       {/* ─── FOOTER ───────────────────────────────────────────────────────── */}
       <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex items-center justify-center text-xs font-semibold text-stone-500">
-          <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-4 text-xs font-semibold text-stone-500">
+          <ContactUsSection variant="warm" />
+          <div className="pt-3 border-t border-[#E0D6CA] text-center">
+            <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
+          </div>
         </div>
       </footer>
 

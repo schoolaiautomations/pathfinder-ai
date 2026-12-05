@@ -2,321 +2,52 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Calendar,
-  Sparkles,
   CheckCircle2,
-  MapPin,
-  Building2,
   Users,
-  Award,
   Clock,
   ArrowRight,
   ChevronRight,
-  Star,
   ShieldCheck,
-  HelpCircle,
-  FileText,
-  Play,
-  Compass,
-  Brain,
-  Stethoscope,
-  Scale,
-  Code2,
-  Calculator,
-  HeartPulse,
-  Landmark,
   X,
-  Phone,
-  Video,
   Check,
   GraduationCap,
   Briefcase,
-  AlertCircle,
   Menu,
+  Sparkles,
+  Compass,
+  Wallet,
+  Ticket,
 } from "lucide-react";
 import wabiLogo from "@/lib/wabi_resolutions_logo.jpeg";
-import sravyaVempati from "@/lib/sri_sravya_vempati.jpeg";
 import { BookOnlineCounsellingModal } from "@/components/common/BookOnlineCounsellingModal";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
+import {
+  IMMERSION_PROGRAMS,
+  CAREER_CRAFT_WORKSHOP,
+  type ImmersionProgram,
+} from "@/lib/immersion-programs-data";
 
-export interface InternshipCourse {
-  id: string;
-  title: string;
-  category: "all" | "medical" | "tech" | "finance" | "law-humanities" | "design";
-  categoryLabel: string;
-  badgeColor: string;
-  gradient: string;
-  icon: React.ComponentType<{ className?: string }>;
-  image: string;
-  eligibleStream: string;
-  batchSize: string;
-  fieldVenue: string;
-  fieldHighlights: string;
-  mentorName: string;
-  mentorRole: string;
-  description: string;
-  daysSummary: {
-    day1to3: string;
-    day4: string;
-    day5: string;
-    day6: string;
-    day7: string;
-  };
-  keyTakeaways: string[];
-}
-
-export const INTERNSHIP_COURSES: InternshipCourse[] = [
-  {
-    id: "doctor",
-    title: "Doctor (MBBS & Clinical Care)",
-    category: "medical",
-    categoryLabel: "Medical & Healthcare",
-    badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
-    gradient: "from-rose-500 to-red-600",
-    icon: Stethoscope,
-    image: "/simulation_pics/doctor/Caring Pediatric Checkup.jpg",
-    eligibleStream: "Class 9–12 • BiPC / Pre-Med / NEET Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "Multi-Speciality Hospital & Emergency Trauma Ward",
-    fieldHighlights: "OPD consultation dynamics, diagnostic lab tours, sterile Operation Theatre (OT) etiquette, patient triage observation.",
-    mentorName: "Dr. K. Srinivas Rao, MD, DNB",
-    mentorRole: "Senior Consultant Physician & Medical Superintendent (18+ yrs exp)",
-    description: "Step into the scrubs of an active doctor. Understand how diagnostics, patient psychology, and emergency composure work before committing 5.5 years and lakhs to an MBBS degree.",
-    daysSummary: {
-      day1to3: "Animated Day-in-the-Life video series covering morning OPD consultations, pediatric rounds, ICU emergencies, and hospital shift handovers.",
-      day4: "Interactive Clinical Checkpoint Quiz testing symptom identification, diagnostic prioritization, and ethical bedside decision-making.",
-      day5: "Live Guided Hospital Field Visit + 30-min private Q&A meetup with Dr. Srinivas Rao on NEET realities, MBBS pressure points, and patient empathy.",
-      day6: "Student Reflection Circle where students openly discuss handling patient illness, blood/emergency comfort, and whether medicine is their genuine life's calling.",
-      day7: "Official Certificate of Medical Career Immersion ceremony, personalized NEET fitment scorecard, 11th/12th BiPC stream roadmap, and 1-on-1 family counselling session.",
-    },
-    keyTakeaways: [
-      "Understand MBBS workload vs real-life doctor lifestyle",
-      "Observe live hospital ward & emergency protocols",
-      "Direct 1-on-1 mentorship with a practicing senior physician",
-      "Verified Certificate of Medical Career Immersion",
-    ],
-  },
-  {
-    id: "lawyer",
-    title: "Lawyer (Advocate & Corporate Legal Counsel)",
-    category: "law-humanities",
-    categoryLabel: "Law & Judiciary",
-    badgeColor: "bg-amber-50 text-amber-800 border-amber-200",
-    gradient: "from-amber-600 to-amber-700",
-    icon: Scale,
-    image: "/simulation_pics/lawyer/Advocate in Courtroom.jpg",
-    eligibleStream: "Class 9–12 • Any Stream • CLAT / Judiciary Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "District Court Chambers & High Court Legal Registry",
-    fieldHighlights: "Live courtroom argument observation, legal case archives, filing registry, dispute mediation conference desk.",
-    mentorName: "Adv. M. Vikramaditya, B.A. LL.B (Hons), LL.M",
-    mentorRole: "High Court Advocate & Corporate Dispute Arbitrator (15+ yrs exp)",
-    description: "Experience the adrenaline and intellectual discipline of law. Explore legal research, case strategy, cross-examination, and corporate agreements before entering a 5-year law school.",
-    daysSummary: {
-      day1to3: "Animated video series depicting morning case prep, property dispute consultations, corporate contracts, and courtroom cross-examination craft.",
-      day4: "Interactive Legal Reasoning Quiz on evidentiary analysis, legal rights, and contractual edge cases.",
-      day5: "Guided Court Complex & Chamber Field Visit + 30-min private meetup with Adv. Vikramaditya on litigation realities vs corporate salary tracks.",
-      day6: "Student Moot Reflection Circle discussing public advocacy, moral conflicts, argument temperament, and constitutional curiosity.",
-      day7: "Official Certificate of Legal Career Immersion ceremony, CLAT & 5-Year Integrated Law roadmap alignment, college selection advice, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Witness real courtroom proceedings and chamber consultation",
-      "Understand litigation practice vs corporate law firm lifestyle",
-      "30-minute private Q&A with a veteran High Court Advocate",
-      "Verified Certificate of Legal Career Immersion",
-    ],
-  },
-  {
-    id: "swe",
-    title: "Software Engineer (AI, Cloud & Full-Stack)",
-    category: "tech",
-    categoryLabel: "Engineering & Tech",
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-    gradient: "from-blue-600 to-indigo-600",
-    icon: Code2,
-    image: "/simulation_pics/software_engineer/Write the code.png",
-    eligibleStream: "Class 9–12 • MPC / B.Tech CSE / AI Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "High-Growth Software Tech Park & AI Innovation Lab",
-    fieldHighlights: "Agile scrum board in action, cloud server infrastructure, developer workspace ergonomics, war-room bug hunt.",
-    mentorName: "R. Karthik, B.Tech (IIT), M.S.",
-    mentorRole: "Senior Staff Engineer & Ex-FAANG Architect (12+ yrs exp)",
-    description: "Look beyond simple coding syntax. Experience system architecture, daily stand-ups, live feature building, production crash emergencies, and scalable tech leadership.",
-    daysSummary: {
-      day1to3: "Animated video series following a software engineer through morning stand-ups, system design, deep-focus coding, bug hunts, and production hotfixes.",
-      day4: "Interactive Engineering Logic Quiz evaluating problem decomposition, algorithmic thinking, and debugging instincts.",
-      day5: "Live Guided Tech Park & Software Lab Visit + 30-min 1-on-1 meetup with Karthik discussing AI disruption, engineering college choices, and real tech salaries.",
-      day6: "Student Reflection Circle on screen hours, creative logic problem-solving, and tech domain fit (AI vs Web vs Cyber Security).",
-      day7: "Official Certificate of Software Engineering Immersion ceremony, JEE / B.Tech stream roadmap, foundational coding portfolio plan, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Understand real day-to-day software engineering beyond coaching hype",
-      "Visit an active technology park and software development studio",
-      "30-minute 1-on-1 Q&A with an ex-FAANG senior engineer",
-      "Verified Certificate of Software Engineering Immersion",
-    ],
-  },
-  {
-    id: "ca",
-    title: "Chartered Accountant (CA & Corporate Finance)",
-    category: "finance",
-    categoryLabel: "Commerce & Finance",
-    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    gradient: "from-emerald-600 to-teal-700",
-    icon: Calculator,
-    image: "/simulation_pics/chartered_accountant/Audit Day.jpg",
-    eligibleStream: "Class 9–12 • MEC / CEC / MPC / CA Foundation Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "Leading Chartered Accountancy Practice Firm & Corporate Tax Suite",
-    fieldHighlights: "Statutory balance sheet audit walkthrough, GST portal filing demo, client reconciliation room, startup valuation desk.",
-    mentorName: "CA. P. Haritha, FCA, DISA",
-    mentorRole: "Senior Partner, Audit & Corporate Advisory (14+ yrs exp)",
-    description: "Experience the analytical depth and ethical authority of India's premier finance qualification. Understand corporate audit rigor, startup equity, taxation, and advisory.",
-    daysSummary: {
-      day1to3: "Animated video series following a CA through morning tax deadlines, small business ledgers, corporate audits, and startup incorporation.",
-      day4: "Financial Compliance Checkpoint Quiz evaluating ledger reconciliation, tax deductions, and ethical judgment.",
-      day5: "Live CA Firm Field Visit + 30-min private meetup with CA Haritha on passing CA Foundation/Inter while building resilience and independent practice.",
-      day6: "Student Reflection Circle comparing CA vs MBA Finance, numerical appetite, and tax season lifestyle realities.",
-      day7: "Official Certificate of Chartered Accountancy Immersion ceremony, CA Foundation study blueprint, commerce stream selection, and family counselling session.",
-    },
-    keyTakeaways: [
-      "Witness real client audits and statutory filing operations",
-      "Demystify the CA Foundation / Inter journey with practicing experts",
-      "30-minute private Q&A with a Fellow Chartered Accountant (FCA)",
-      "Verified Certificate of Chartered Accountancy Immersion",
-    ],
-  },
-  {
-    id: "nurse",
-    title: "Nurse (Critical Care & Healthcare Leadership)",
-    category: "medical",
-    categoryLabel: "Medical & Healthcare",
-    badgeColor: "bg-teal-50 text-teal-700 border-teal-200",
-    gradient: "from-teal-600 to-cyan-700",
-    icon: HeartPulse,
-    image: "/simulation_pics/nurse/Medicine Time in the Hospital Ward.jpg",
-    eligibleStream: "Class 9–12 • BiPC / B.Sc Nursing Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "NABH Accredited Tertiary Care Hospital & ICU Trauma Wing",
-    fieldHighlights: "Patient vitals monitoring station, sterile medicine prep, emergency crash cart demonstration, rehabilitation unit.",
-    mentorName: "Sr. G. Mary Margaret, M.Sc Nursing",
-    mentorRole: "Nursing Superintendent & Critical Care Specialist (20+ yrs exp)",
-    description: "Discover the vital clinical skills and empathy powering modern healthcare. Understand bedside medicine, life-saving ICU response, and high-demand global nursing careers (NCLEX/NHS).",
-    daysSummary: {
-      day1to3: "Animated video series covering ICU handovers, vitals charting, medication administration, and emergency room coordination.",
-      day4: "Clinical Protocols & Patient Care Quiz assessing observational reflexes and empathetic decision-making.",
-      day5: "Guided Hospital Ward & ICU Field Visit + 30-min 1-on-1 with Nursing Superintendent Mary on global opportunities and healthcare dignity.",
-      day6: "Student Reflection Circle on shift resilience, healthcare compassion, and career mobility in hospitals vs clinical research.",
-      day7: "Official Certificate of Clinical Nursing Immersion ceremony, B.Sc Nursing entrance roadmap, global licensure pathway, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Observe active hospital wards and critical trauma protocols",
-      "Learn about immense domestic and international career demand",
-      "30-minute private Q&A with a senior Nursing Superintendent",
-      "Verified Certificate of Clinical Nursing Immersion",
-    ],
-  },
-  {
-    id: "bank_po",
-    title: "Bank PO (Commercial Banking & Financial Services)",
-    category: "finance",
-    categoryLabel: "Commerce & Finance",
-    badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    gradient: "from-indigo-600 to-purple-700",
-    icon: Landmark,
-    image: "/simulation_pics/bank_po/Bank Opening at 9 AM.jpg",
-    eligibleStream: "Class 9–12 & College • Any Stream • Banking Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "Leading Commercial Bank Main Branch & Regional Hub",
-    fieldHighlights: "Branch cash vault and security tour, loan appraisal desk, retail credit review, customer service dynamics.",
-    mentorName: "S. Venkat Ramana, MBA (Finance)",
-    mentorRole: "Assistant General Manager (AGM) / Ex-Chief Manager (16+ yrs exp)",
-    description: "Experience the engine of India's economic growth. Discover how commercial bankers evaluate loans, serve retail and rural customers, manage branches, and build lifelong financial security.",
-    daysSummary: {
-      day1to3: "Animated video series showing morning 9 AM bank opening, senior citizen pension help, SME business loans, and evening ledger reconciliation.",
-      day4: "Banking Operations & Credit Risk Checkpoint Quiz on loans, interest models, and digital banking fraud detection.",
-      day5: "Guided Commercial Bank Branch Tour + 30-min meetup with AGM Venkat Ramana on IBPS/SBI PO competition and promotions to executive cadre.",
-      day6: "Student Reflection Circle on public service patience, job security, and financial career satisfaction.",
-      day7: "Official Certificate of Banking & Financial Services Immersion ceremony, degree stream selection (B.Com/BBA/B.Sc), bank exam syllabus strategy, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Behind-the-counter access to commercial bank operations",
-      "Understand public sector job security vs private wealth management",
-      "30-minute private Q&A with a veteran Bank Executive",
-      "Verified Certificate of Banking Career Immersion",
-    ],
-  },
-  {
-    id: "architect",
-    title: "Architect (Design, 3D Modeling & Construction)",
-    category: "design",
-    categoryLabel: "Architecture & Design",
-    badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
-    gradient: "from-sky-600 to-blue-700",
-    icon: Compass,
-    image: "/simulation_pics/architect/Client Presentation.jpg",
-    eligibleStream: "Class 9–12 • MPC • NATA / JEE Paper 2 / B.Arch Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "Architectural Design Studio & Active Construction Project Site",
-    fieldHighlights: "Blueprints and material library exploration, 3D BIM modeling suite, live foundation and structural site walk.",
-    mentorName: "Ar. D. Sneha Reddy, B.Arch, M.Des (CEPT)",
-    mentorRole: "Principal Registered Architect & Sustainable Design Consultant (13+ yrs exp)",
-    description: "Translate imagination into physical living spaces. Understand site sun/wind analysis, family dream home design, 3D digital modeling, and structural coordination with engineers.",
-    daysSummary: {
-      day1to3: "Animated video series detailing morning studio drafting, client plot visits, 3D computer modeling, and foundation site inspections.",
-      day4: "Spatial Reasoning & Blueprint Comprehension Quiz on room flow, natural ventilation, and material choices.",
-      day5: "Live Architectural Studio & Construction Site Walkthrough + 30-min 1-on-1 with Ar. Sneha on NATA prep, design colleges, and firm ownership.",
-      day6: "Student Reflection Circle on drawing interest, contractor coordination, and sustainable green design enthusiasm.",
-      day7: "Official Certificate of Architecture & Spatial Design Immersion ceremony, NATA/JEE Paper 2 preparation blueprint, portfolio roadmap, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Tour an active design studio and live construction site with safety gear",
-      "Understand 5-year B.Arch journey and independent practice economics",
-      "30-minute private Q&A with a Council of Architecture (COA) architect",
-      "Verified Certificate of Architecture Career Immersion",
-    ],
-  },
-  {
-    id: "psychologist",
-    title: "Psychologist (Counseling & Behavioral Health)",
-    category: "law-humanities",
-    categoryLabel: "Psychology & Behavioral Health",
-    badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-    gradient: "from-purple-600 to-violet-700",
-    icon: Brain,
-    image: sravyaVempati,
-    eligibleStream: "Class 9–12 • Any Stream • BA / B.Sc Psychology Aspirants",
-    batchSize: "Max 15 Students / Cohort",
-    fieldVenue: "Adolescent Counseling Center & Psychological Assessment Clinic",
-    fieldHighlights: "Therapy room acoustic design, psychometric assessment battery, stress-management biofeedback setup, case analysis framework.",
-    mentorName: "Sri Sravya Vempati, M.Sc Psychology",
-    mentorRole: "Counseling Psychologist & Mental Health Educator (Certified in Stress Counseling)",
-    description: "Understand the human mind and emotions. Explore counseling methods, psychological assessment, behavioral therapy, and mental wellness without confusing it with psychiatry.",
-    daysSummary: {
-      day1to3: "Animated video series depicting active listening skills, school anxiety counseling, emotional regulation cases, and ethical confidentiality.",
-      day4: "Empathetic Communication & Psychology Concept Quiz assessing diagnostic listening and non-judgmental response reflexes.",
-      day5: "Guided Psychology Clinic Visit + 30-min 1-on-1 with Sri Sravya on Clinical vs Counseling vs Organizational roles and master's licensing paths.",
-      day6: "Student Reflection Circle on emotional boundaries, empathy without emotional burnout, and listening patience.",
-      day7: "Official Certificate of Psychology & Behavioral Science Immersion ceremony, undergraduate degree mapping (BA vs B.Sc Psychology), university selection, and family counselling debrief.",
-    },
-    keyTakeaways: [
-      "Visit an authentic psychological counseling center and testing lab",
-      "Distinguish Counseling vs Clinical Psychology vs Psychiatry clearly",
-      "30-minute private Q&A with a practicing Counseling Psychologist",
-      "Verified Certificate of Psychology Career Immersion",
-    ],
-  },
-];
+export type InternshipCourse = ImmersionProgram;
+export const INTERNSHIP_COURSES = IMMERSION_PROGRAMS;
 
 export default function StudentInternshipsPage() {
   const [selectedCategory, setSelectedCategory] = useState<
-    "all" | "medical" | "tech" | "finance" | "law-humanities" | "design"
+    "all" | "medical" | "tech" | "finance"
   >("all");
-  const [selectedCourse, setSelectedCourse] = useState<InternshipCourse | null>(null);
+  const [selectedCourse, setSelectedCourse] = useState<ImmersionProgram | null>(null);
+  const [isWorkshopModalOpen, setIsWorkshopModalOpen] = useState(false);
+  const [workshopTab, setWorkshopTab] = useState<"flow" | "challenge" | "inclusions">("flow");
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isEnrollModalOpen, setIsEnrollModalOpen] = useState(false);
-  const [enrollCourse, setEnrollCourse] = useState<InternshipCourse | null>(null);
+  const [enrollTarget, setEnrollTarget] = useState<{
+    id: string;
+    title: string;
+    summary: string;
+    previewRoute: string;
+  } | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeModalTab, setActiveModalTab] = useState<
-    "curriculum" | "field-visit" | "mentor" | "inclusions"
+    "curriculum" | "mentor" | "inclusions"
   >("curriculum");
 
   const navigate = useNavigate();
@@ -330,11 +61,28 @@ export default function StudentInternshipsPage() {
 
   const filteredCourses =
     selectedCategory === "all"
-      ? INTERNSHIP_COURSES
-      : INTERNSHIP_COURSES.filter((c) => c.category === selectedCategory);
+      ? IMMERSION_PROGRAMS
+      : IMMERSION_PROGRAMS.filter((c) => c.category === selectedCategory);
 
-  const handleOpenEnroll = (course: InternshipCourse) => {
-    setEnrollCourse(course);
+  const handleOpenEnroll = (course: ImmersionProgram) => {
+    setEnrollTarget({
+      id: course.id,
+      title: course.title,
+      summary: `Includes morning learn & group quiz, ${course.mentorTitleShort.toLowerCase()}-led afternoon, quiz card & certificate.`,
+      previewRoute: `/student-internship/${course.id}`,
+    });
+    setEnrolledSuccess(false);
+    setIsEnrollModalOpen(true);
+  };
+
+  const handleOpenWorkshopEnroll = () => {
+    setEnrollTarget({
+      id: CAREER_CRAFT_WORKSHOP.id,
+      title: `${CAREER_CRAFT_WORKSHOP.title} (${CAREER_CRAFT_WORKSHOP.subtitle})`,
+      summary:
+        "Includes Dream Slips, Case Study, 3-Counter Path Builder, Two-Wheel Challenge, Boarding Pass & Take-Home QR Card.",
+      previewRoute: "/career-craft-workshop",
+    });
     setEnrolledSuccess(false);
     setIsEnrollModalOpen(true);
   };
@@ -347,9 +95,7 @@ export default function StudentInternshipsPage() {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-stone-900 font-sans antialiased flex flex-col selection:bg-emerald-100 selection:text-emerald-900">
       {/* ─── TOP HEADER NAVBAR ────────────────────────────────────────────── */}
-      <header
-        className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#FAF8F5]/90 backdrop-blur-md"
-      >
+      <header className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#FAF8F5]/90 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <img
@@ -383,15 +129,9 @@ export default function StudentInternshipsPage() {
             </Link>
             <Link
               to="/student-internships"
-              className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-2 rounded-xl hover:bg-stone-100 transition-all"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-900 bg-stone-100 px-3 py-2 rounded-xl transition-all"
             >
-              Student Internships
-            </Link>
-            <Link
-              to="/career-mentors"
-              className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-2 rounded-xl hover:bg-stone-100 transition-all"
-            >
-              Career Mentors
+              Immersion Programs
             </Link>
             <Link
               to="/faq"
@@ -429,7 +169,7 @@ export default function StudentInternshipsPage() {
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-between p-3 rounded-xl font-bold text-xs bg-white border border-stone-200 text-stone-800"
             >
-              <span>Student Internships</span>
+              <span>Immersion Programs</span>
               <ChevronRight className="w-4 h-4 opacity-50" />
             </Link>
             <Link
@@ -438,14 +178,6 @@ export default function StudentInternshipsPage() {
               className="flex items-center justify-between p-3 rounded-xl font-bold text-xs bg-white border border-stone-200 text-stone-800"
             >
               <span>Explore Careers</span>
-              <ChevronRight className="w-4 h-4 opacity-50" />
-            </Link>
-            <Link
-              to="/career-mentors"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between p-3 rounded-xl font-bold text-xs bg-white border border-stone-200 text-stone-800"
-            >
-              <span>Career Mentors</span>
               <ChevronRight className="w-4 h-4 opacity-50" />
             </Link>
             <Link
@@ -476,35 +208,125 @@ export default function StudentInternshipsPage() {
 
       {/* ─── CAREER COURSE DIRECTORY ───────────────────────────────────────── */}
       <section className="py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+          {/* ── 1. MULTI-CAREER DISCOVERY WORKSHOP (CAREER CRAFT) ── */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100/80 px-2.5 py-1 rounded-md mb-2">
+                  <Compass className="w-3.5 h-3.5 text-amber-700" />
+                  <span>{CAREER_CRAFT_WORKSHOP.badge}</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-black text-stone-900">
+                  {CAREER_CRAFT_WORKSHOP.title}
+                </h1>
+                <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
+                  A different kind of immersion program — explore &amp; test <strong>any</strong> dream career before committing, using the Four Circles framework.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border border-amber-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12">
+              <div className="relative h-52 sm:h-60 lg:h-auto lg:col-span-4 bg-stone-100 overflow-hidden">
+                <img
+                  src={CAREER_CRAFT_WORKSHOP.image}
+                  alt={CAREER_CRAFT_WORKSHOP.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/25 to-transparent" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-400 text-stone-950 text-[10px] font-black uppercase tracking-wider shadow-xs">
+                  All Careers • Hands-On Game
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 text-white space-y-0.5">
+                  <div className="text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                    {CAREER_CRAFT_WORKSHOP.subtitle}
+                  </div>
+                  <div className="text-base font-black leading-tight">
+                    &ldquo;{CAREER_CRAFT_WORKSHOP.tagline}&rdquo;
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-5 sm:p-6 lg:col-span-8 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium">
+                    A hands-on multi-career discovery game where students map any dream career and test it across <strong>Interest, Skills, Opportunity &amp; Finance</strong> before deciding.
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+                    <span className="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 text-stone-700 inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-amber-700" />
+                      {CAREER_CRAFT_WORKSHOP.duration}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 text-stone-700 inline-flex items-center gap-1.5">
+                      <Users className="w-3.5 h-3.5 text-amber-700" />
+                      30 Students
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg bg-stone-100 border border-stone-200 text-stone-700 inline-flex items-center gap-1.5">
+                      <GraduationCap className="w-3.5 h-3.5 text-amber-700" />
+                      Class 8–12 • All Streams
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWorkshopTab("flow");
+                      setIsWorkshopModalOpen(true);
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-stone-800 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer"
+                  >
+                    More Details
+                  </button>
+                  <Link
+                    to="/career-craft-workshop"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span>Interactive Preview</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleOpenWorkshopEnroll}
+                    className="ml-auto px-5 py-2 rounded-xl text-xs font-black text-white bg-stone-900 hover:bg-stone-800 transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <span>Enroll Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 2. SINGLE-CAREER 1-DAY IMMERSION PROGRAMS ── */}
+          <div className="space-y-6 pt-2">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-100/70 px-2.5 py-1 rounded-md mb-2">
                 <Briefcase className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Available Career Tracks</span>
+                <span>Single-Career Deep Dive Tracks</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
-                Choose a 7-Day Immersion Internship
+                Choose a 1-Day Single-Career Immersion
               </h2>
               <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
-                Strictly capped at 15 students per batch for direct mentor attention and safe, chaperoned field visits.
+                30 students per cohort (6 groups of 5) — Morning guided learning &amp; group quiz, followed by a live mentor-led afternoon session.
               </p>
             </div>
 
             {/* Category Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none">
               {[
-                { id: "all", label: "All Careers (8)" },
-                { id: "medical", label: "Medical (2)" },
-                { id: "tech", label: "Tech / AI (1)" },
-                { id: "finance", label: "Finance / CA (2)" },
-                { id: "law-humanities", label: "Law & Psychology (2)" },
-                { id: "design", label: "Architecture (1)" },
+                { id: "all", label: "All Careers (3)" },
+                { id: "medical", label: "Medical (1)" },
+                { id: "tech", label: "Engineering (1)" },
+                { id: "finance", label: "Finance / CA (1)" },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setSelectedCategory(tab.id as any)}
+                  onClick={() => setSelectedCategory(tab.id as typeof selectedCategory)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     selectedCategory === tab.id
                       ? "bg-stone-900 text-white shadow-xs"
@@ -518,7 +340,7 @@ export default function StudentInternshipsPage() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {filteredCourses.map((course) => {
               const IconComp = course.icon;
               return (
@@ -527,17 +349,22 @@ export default function StudentInternshipsPage() {
                   className="bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col group hover:-translate-y-1 duration-200"
                 >
                   {/* Card Thumbnail */}
-                  <div className="relative h-44 sm:h-48 bg-stone-100 overflow-hidden">
+                  <div className="relative h-60 sm:h-64 bg-stone-100 overflow-hidden">
                     <img
                       src={course.image}
                       alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
-                        // fallback to a clean gradient if local file has unexpected mime
                         e.currentTarget.style.display = "none";
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent" />
+
+                    {/* Duration Pill */}
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-black text-stone-900 shadow-xs flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-teal-700" />
+                      <span>1-Day Program</span>
+                    </div>
 
                     {/* Title & Icon on Thumbnail Base */}
                     <div className="absolute bottom-3 left-3 right-3 text-white">
@@ -554,7 +381,7 @@ export default function StudentInternshipsPage() {
 
                   {/* Card Body */}
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3.5">
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed font-medium">
                         {course.description}
                       </p>
@@ -565,14 +392,14 @@ export default function StudentInternshipsPage() {
                         <span className="truncate">{course.eligibleStream}</span>
                       </div>
 
-                      {/* Day 5 Field Visit Highlight Box */}
-                      <div className="text-[11px] font-medium text-emerald-950 bg-emerald-50/80 border border-emerald-200/80 p-2.5 rounded-xl space-y-1">
-                        <div className="font-extrabold flex items-center gap-1 text-emerald-800">
-                          <MapPin className="w-3 h-3 text-emerald-600 shrink-0" />
-                          <span>Day 5 Field Visit Venue:</span>
+                      {/* 1-Day Schedule Highlight Box */}
+                      <div className="text-[11px] font-medium text-teal-950 bg-teal-50/70 border border-teal-200/80 p-2.5 rounded-xl space-y-1">
+                        <div className="font-extrabold flex items-center gap-1 text-teal-800">
+                          <Sparkles className="w-3 h-3 text-teal-700 shrink-0" />
+                          <span>{course.cardHighlightTitle}</span>
                         </div>
-                        <p className="text-[11px] text-emerald-900 leading-snug">
-                          {course.fieldVenue}
+                        <p className="text-[11px] text-teal-900 leading-snug">
+                          {course.cardHighlightText}
                         </p>
                       </div>
 
@@ -600,7 +427,7 @@ export default function StudentInternshipsPage() {
                         }}
                         className="flex-1 py-2 rounded-xl text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200/80 transition-colors cursor-pointer text-center"
                       >
-                        View 7-Day Plan
+                        View 1-Day Plan
                       </button>
                       <button
                         type="button"
@@ -616,96 +443,50 @@ export default function StudentInternshipsPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-
-      {/* ─── PARENT & STUDENT FAQ SECTION ─────────────────────────────────── */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
-          <div className="text-center space-y-2">
-            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-700 bg-emerald-100/70 px-2.5 py-1 rounded-md">
-              Frequently Asked Questions
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
-              Questions Parents Ask Us
-            </h2>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              {
-                q: "What age or grade is this 7-day internship designed for?",
-                a: "It is specifically structured for students in Class 9, 10, 11, and 12, as well as early degree college students who want to test their career interest before committing to specific streams (MPC, BiPC, MEC) or entrance exams (NEET, JEE, CLAT, CA Foundation).",
-              },
-              {
-                q: "Can parents accompany students during the Day 5 physical field visit?",
-                a: "Yes! Parents are encouraged to accompany students or join the designated chaperone group. All field visit locations adhere to strict safety, institutional clearance, and child safeguarding standards.",
-              },
-              {
-                q: "How does the 30-minute 1-on-1 practitioner meet work?",
-                a: "On Day 5 during the field visit, students sit with the senior professional (Doctor, Advocate, Tech Lead, CA, Architect, etc.). The mentor shares how they built their career, lifestyle truths, earnings, and answers every question the student has prepared in their workbook.",
-              },
-              {
-                q: "What happens on Day 7 when the certificate is awarded?",
-                a: "On the final day, the student receives their Official Immersion Certificate. Alongside the ceremony, our certified career counselling team conducts a personalized fitment analysis based on quiz scores, reflection notes, and enthusiasm, followed by a 1-on-1 parent alignment session to chart the precise 11th/12th stream and entrance exam roadmap.",
-              },
-              {
-                q: "Can a student enroll in more than one career internship?",
-                a: "Absolutely. Many students who are split between two options (e.g., Doctor vs Software Engineer, or Law vs Chartered Accountancy) take two tracks across consecutive cohorts to compare their feelings.",
-              },
-            ].map((faq, idx) => (
-              <details
-                key={idx}
-                className="group bg-white rounded-2xl border border-stone-200/90 p-4 sm:p-5 shadow-2xs open:border-emerald-300 transition-all"
-              >
-                <summary className="flex items-center justify-between font-bold text-xs sm:text-sm text-stone-900 cursor-pointer list-none">
-                  <span>{faq.q}</span>
-                  <ChevronRight className="w-4 h-4 text-stone-400 group-open:rotate-90 transition-transform shrink-0 ml-2" />
-                </summary>
-                <p className="text-xs text-stone-600 font-medium leading-relaxed pt-3 border-t border-stone-100 mt-3">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
           </div>
         </div>
       </section>
 
       {/* ─── FOOTER CTA ───────────────────────────────────────────────────── */}
       <footer className="mt-auto bg-[#1C1917] text-[#FAF8F5] py-10 sm:py-12 border-t border-stone-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="text-lg font-black tracking-wide">
-              Wabi Experiential Student Internships
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1 text-center md:text-left">
+              <div className="text-lg font-black tracking-wide">
+                Wabi Experiential Student Internships
+              </div>
+              <p className="text-xs text-stone-400 max-w-md">
+                Helping Indian students and parents make confident, pressure-free career decisions through structured 1-day career immersions.
+              </p>
             </div>
-            <p className="text-xs text-stone-400 max-w-md">
-              Helping Indian students and parents make confident, pressure-free career decisions through immersive real-world practice.
-            </p>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setIsBookingModalOpen(true)}
+                className="px-5 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-xs cursor-pointer"
+              >
+                Talk to a Career Counsellor
+              </button>
+              <Link
+                to="/career-reports"
+                className="px-4 py-2.5 rounded-xl font-bold text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-all border border-stone-700"
+              >
+                Explore 30+ Roadmaps
+              </Link>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsBookingModalOpen(true)}
-              className="px-5 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-xs cursor-pointer"
-            >
-              Talk to a Career Counsellor
-            </button>
-            <Link
-              to="/career-reports"
-              className="px-4 py-2.5 rounded-xl font-bold text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-all border border-stone-700"
-            >
-              Explore 30+ Roadmaps
-            </Link>
+          <div className="pt-6 border-t border-stone-800">
+            <ContactUsSection variant="dark" />
           </div>
         </div>
       </footer>
 
-      {/* ─── DETAILED COURSE MODAL (DAY-BY-DAY BREAKDOWN) ─────────────────── */}
+      {/* ─── DETAILED COURSE MODAL (1-DAY SCHEDULE BREAKDOWN) ──────────────── */}
       {selectedCourse && (
         <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl bg-[#FAF8F5] border border-stone-200 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-stone-900">
+          <div className="w-full max-w-4xl bg-[#FAF8F5] border border-stone-200 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-stone-900">
             {/* Modal Top Bar */}
             <div className="bg-[#F4EFEA] border-b border-stone-200/90 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
@@ -715,8 +496,8 @@ export default function StudentInternshipsPage() {
                   {React.createElement(selectedCourse.icon, { className: "w-5 h-5" })}
                 </div>
                 <div>
-                  <div className="text-[10px] font-black uppercase tracking-wider text-emerald-800">
-                    7-Day Experiential Course
+                  <div className="text-[10px] font-black uppercase tracking-wider text-teal-800">
+                    1-Day Immersion Program
                   </div>
                   <h3 className="text-sm sm:text-base font-black text-stone-900 leading-tight">
                     {selectedCourse.title}
@@ -736,18 +517,17 @@ export default function StudentInternshipsPage() {
             {/* Modal Tabs */}
             <div className="flex items-center gap-1 px-4 sm:px-6 pt-3 border-b border-stone-200 bg-white shrink-0 overflow-x-auto scrollbar-none">
               {[
-                { id: "curriculum", label: "7-Day Syllabus" },
-                { id: "field-visit", label: "Day 5 Field Visit" },
-                { id: "mentor", label: "1-on-1 Mentor" },
+                { id: "curriculum", label: "1-Day Schedule" },
+                { id: "mentor", label: `${selectedCourse.mentorTitleShort}-Led Session` },
                 { id: "inclusions", label: "What's Included" },
               ].map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveModalTab(tab.id as any)}
+                  onClick={() => setActiveModalTab(tab.id as typeof activeModalTab)}
                   className={`px-3 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                     activeModalTab === tab.id
-                      ? "border-emerald-600 text-emerald-800"
+                      ? "border-teal-700 text-teal-800"
                       : "border-transparent text-stone-500 hover:text-stone-900"
                   }`}
                 >
@@ -759,137 +539,149 @@ export default function StudentInternshipsPage() {
             {/* Modal Body */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs font-medium text-stone-700 leading-relaxed">
               {activeModalTab === "curriculum" && (
-                <div className="space-y-3">
-                  <div className="bg-white border border-stone-200 p-3.5 rounded-xl space-y-1">
-                    <span className="text-[10px] font-black uppercase text-emerald-700">
-                      Days 1–3: Video Walkthrough
-                    </span>
-                    <p className="text-stone-700 font-medium">
-                      {selectedCourse.daysSummary.day1to3}
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-stone-200 p-3.5 rounded-xl space-y-1">
-                    <span className="text-[10px] font-black uppercase text-amber-700">
-                      Day 4: Knowledge Quiz
-                    </span>
-                    <p className="text-stone-700 font-medium">
-                      {selectedCourse.daysSummary.day4}
-                    </p>
-                  </div>
-
-                  <div className="bg-emerald-50/70 border border-emerald-300 p-3.5 rounded-xl space-y-1">
-                    <span className="text-[10px] font-black uppercase text-emerald-800">
-                      Day 5: On-Site Visit & 30-Min Meetup
-                    </span>
-                    <p className="text-emerald-950 font-semibold">
-                      {selectedCourse.daysSummary.day5}
-                    </p>
-                  </div>
-
-                  <div className="bg-white border border-stone-200 p-3.5 rounded-xl space-y-1">
-                    <span className="text-[10px] font-black uppercase text-blue-700">
-                      Day 6: Student Reflection Circle
-                    </span>
-                    <p className="text-stone-700 font-medium">
-                      {selectedCourse.daysSummary.day6}
-                    </p>
-                  </div>
-
-                  <div className="bg-purple-50/50 border border-purple-200 p-3.5 rounded-xl space-y-1">
-                    <span className="text-[10px] font-black uppercase text-purple-700">
-                      Day 7: Certificate, Roadmap & Family Counselling
-                    </span>
-                    <p className="text-stone-700 font-medium">
-                      {selectedCourse.daysSummary.day7}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeModalTab === "field-visit" && (
-                <div className="space-y-3">
-                  <div className="bg-white border border-stone-200 p-4 rounded-xl space-y-2">
-                    <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
-                      <Building2 className="w-4 h-4 text-emerald-600" />
-                      <span>Field Visit Venue:</span>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Column 1: 01 Morning / Learn */}
+                  <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div className="bg-[#0F8A88] text-white rounded-xl px-4 py-2.5 flex items-baseline gap-3 shadow-2xs">
+                      <span className="text-[11px] font-bold opacity-85">01</span>
+                      <span className="text-sm sm:text-base font-black tracking-tight">
+                        {selectedCourse.morningHeader}
+                      </span>
                     </div>
-                    <p className="text-xs text-stone-700 font-semibold">
-                      {selectedCourse.fieldVenue}
-                    </p>
-                  </div>
 
-                  <div className="bg-white border border-stone-200 p-4 rounded-xl space-y-2">
-                    <div className="flex items-center gap-2 font-bold text-stone-900 text-sm">
-                      <MapPin className="w-4 h-4 text-amber-600" />
-                      <span>On-Site Experience Highlights:</span>
+                    <div className="space-y-3.5">
+                      {selectedCourse.morningSchedule.map((item) => (
+                        <div key={item.step} className="flex items-start gap-3">
+                          <span className="w-6 h-6 rounded-md bg-teal-50 text-teal-700 font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                            {item.step}
+                          </span>
+                          <div className="space-y-1 min-w-0">
+                            <h4 className="font-extrabold text-stone-900 text-xs sm:text-sm leading-snug">
+                              {item.title}
+                            </h4>
+                            {item.description && (
+                              <p className="text-xs text-stone-600 leading-relaxed">
+                                {item.description}
+                              </p>
+                            )}
+                            {item.bullets && (
+                              <ul className="space-y-1 text-[11px] text-stone-600 pt-0.5">
+                                {item.bullets.map((b, idx) => (
+                                  <li key={idx} className="flex items-start gap-1.5">
+                                    <span className="text-teal-700 font-bold mt-0.5">•</span>
+                                    <span>{b}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
-                      {selectedCourse.fieldHighlights}
-                    </p>
                   </div>
 
-                  <div className="bg-amber-50/70 border border-amber-200 p-3 rounded-xl flex items-start gap-2 text-[11px] text-amber-900 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Chaperone & Safety Policy:</strong> Transportation arrangements, institutional permissions, and security badges are fully managed by Wabi Resolutions. Parents are welcome to join.
-                    </span>
+                  {/* Column 2: 02 Afternoon / Mentor-led */}
+                  <div className="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div className="bg-[#1C5D85] text-white rounded-xl px-4 py-2.5 flex items-baseline gap-3 shadow-2xs">
+                      <span className="text-[11px] font-bold opacity-85">02</span>
+                      <span className="text-sm sm:text-base font-black tracking-tight">
+                        {selectedCourse.afternoonHeader}
+                      </span>
+                    </div>
+
+                    <div className="space-y-3.5">
+                      {selectedCourse.afternoonSchedule.map((item) => (
+                        <div key={item.step} className="flex items-start gap-3">
+                          <span className="w-6 h-6 rounded-md bg-sky-50 text-sky-800 font-black text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                            {item.step}
+                          </span>
+                          <div className="space-y-0.5 min-w-0">
+                            <h4 className="font-extrabold text-stone-900 text-xs sm:text-sm leading-snug">
+                              {item.title}
+                            </h4>
+                            {item.description && (
+                              <p className="text-xs text-stone-600 leading-relaxed">
+                                {item.description}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
 
               {activeModalTab === "mentor" && (
-                <div className="bg-white border border-stone-200 p-4 rounded-xl space-y-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">
-                      {selectedCourse.mentorName.charAt(0)}
+                <div className="space-y-3">
+                  <div className="bg-white border border-stone-200 p-4 rounded-xl space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-lg">
+                        {selectedCourse.mentorName.charAt(0)}
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-black text-stone-900">
+                          {selectedCourse.mentorName}
+                        </h4>
+                        <p className="text-[11px] text-stone-500 font-medium">
+                          {selectedCourse.mentorRole}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-sm font-black text-stone-900">
-                        {selectedCourse.mentorName}
-                      </h4>
-                      <p className="text-[11px] text-stone-500 font-medium">
-                        {selectedCourse.mentorRole}
-                      </p>
+
+                    <div className="border-t border-stone-100 pt-3 space-y-2.5">
+                      <div className="text-[11px] font-bold text-stone-800">
+                        What {selectedCourse.mentorTitleShort}-Led Afternoon Covers:
+                      </div>
+                      <ul className="space-y-1.5 text-stone-600">
+                        <li className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>
+                            <strong>School subjects connection:</strong>{" "}
+                            {selectedCourse.afternoonDetails.schoolSubjectsExample}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>
+                            <strong>Success story &amp; milestones:</strong>{" "}
+                            {selectedCourse.afternoonDetails.successStorySummary}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>
+                            <strong>Real workplace life:</strong>{" "}
+                            {selectedCourse.afternoonDetails.workplaceReality}
+                          </span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                          <span>
+                            <strong>Prepared &amp; direct Q&amp;A:</strong> Answers to every student's morning question slip plus live in-person questions.
+                          </span>
+                        </li>
+                      </ul>
                     </div>
                   </div>
 
-                  <div className="border-t border-stone-100 pt-3 space-y-2">
-                    <div className="text-[11px] font-bold text-stone-800">
-                      30-Minute Dedicated 1-on-1 Q&A Scope:
-                    </div>
-                    <ul className="space-y-1.5 text-stone-600">
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>The real career journey from school to professional stability.</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Work-life balance realities.</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Honest answers to the student's personal fears and doubts.</span>
-                      </li>
-                    </ul>
+                  <div className="bg-amber-50/70 border border-amber-200 p-3 rounded-xl flex items-start gap-2 text-[11px] text-amber-900 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Honest &amp; Age-Appropriate Guidance:</strong> Mentors cover real work-life balance, costs, and Plan B options openly so students and parents make informed decisions.
+                    </span>
                   </div>
                 </div>
               )}
 
               {activeModalTab === "inclusions" && (
                 <div className="space-y-2">
-                  {[
-                    "Access to full animated day-in-the-life video series till the course completion",
-                    "Physical institutional visitor pass for Day 5 field visit",
-                    "Dedicated 30-minute 1-on-1 mentorship session with senior professional",
-                    "Printed Career Roadmap Card",
-                    "Official Certificate of Career Immersion",
-                  ].map((inc, i) => (
+                  {selectedCourse.inclusions.map((inc, i) => (
                     <div
                       key={i}
-                      className="bg-white border border-stone-200 p-2.5 rounded-xl flex items-center gap-2 text-xs font-semibold text-stone-800"
+                      className="bg-white border border-stone-200 p-3 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-stone-800"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
                       <span>{inc}</span>
                     </div>
                   ))}
@@ -898,7 +690,7 @@ export default function StudentInternshipsPage() {
             </div>
 
             {/* Modal Bottom CTA */}
-            <div className="bg-[#F4EFEA] border-t border-stone-200 p-3 sm:p-4 flex items-center justify-between shrink-0">
+            <div className="bg-[#F4EFEA] border-t border-stone-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
               <div className="text-[11px] text-stone-600 font-medium">
                 Cohort size: <strong>{selectedCourse.batchSize}</strong>
               </div>
@@ -912,7 +704,9 @@ export default function StudentInternshipsPage() {
                   }}
                   className="px-3 py-2 rounded-xl text-xs font-bold text-emerald-900 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 transition-colors shadow-2xs cursor-pointer flex items-center gap-1"
                 >
-                  <span className="px-1 py-0.2 rounded bg-emerald-700 text-white text-[9px] font-black uppercase">Free</span>
+                  <span className="px-1 py-0.2 rounded bg-emerald-700 text-white text-[9px] font-black uppercase">
+                    Free
+                  </span>
                   <span>Preview</span>
                 </button>
                 <button
@@ -933,8 +727,179 @@ export default function StudentInternshipsPage() {
         </div>
       )}
 
+      {/* ─── CAREER CRAFT WORKSHOP MODAL ──────────────────────────────────── */}
+      {isWorkshopModalOpen && (
+        <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
+          <div className="w-full max-w-4xl bg-[#FAF8F5] border border-stone-200 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden text-stone-900">
+            <div className="bg-[#F4EFEA] border-b border-stone-200/90 px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-amber-600 to-amber-800 shadow-2xs">
+                  <Compass className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-800">
+                    {CAREER_CRAFT_WORKSHOP.badge}
+                  </div>
+                  <h3 className="text-sm sm:text-base font-black text-stone-900 leading-tight">
+                    {CAREER_CRAFT_WORKSHOP.title} — {CAREER_CRAFT_WORKSHOP.subtitle}
+                  </h3>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsWorkshopModalOpen(false)}
+                className="w-7 h-7 rounded-full bg-white hover:bg-rose-50 hover:text-rose-600 border border-stone-200 text-xs flex items-center justify-center text-stone-600 shadow-2xs cursor-pointer transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1 px-4 sm:px-6 pt-3 border-b border-stone-200 bg-white shrink-0 overflow-x-auto scrollbar-none">
+              {[
+                { id: "flow", label: "Workshop Flow (Steps 1–5)" },
+                { id: "challenge", label: "3 Counters, Wheels & Finance" },
+                { id: "inclusions", label: "What's Included" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setWorkshopTab(tab.id as typeof workshopTab)}
+                  className={`px-3 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+                    workshopTab === tab.id
+                      ? "border-amber-700 text-amber-800"
+                      : "border-transparent text-stone-500 hover:text-stone-900"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs font-medium text-stone-700 leading-relaxed">
+              {workshopTab === "flow" && (
+                <div className="space-y-3">
+                  {CAREER_CRAFT_WORKSHOP.sections.map((sec) => (
+                    <div key={sec.number} className="bg-white border border-stone-200 rounded-2xl p-4 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-6 h-6 rounded-md bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center shrink-0">
+                            {sec.number}
+                          </span>
+                          <h4 className="font-black text-stone-900 text-sm">{sec.title}</h4>
+                        </div>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">
+                          {sec.timing}
+                        </span>
+                      </div>
+                      <p className="text-xs text-stone-600">{sec.summary}</p>
+                      <ul className="space-y-1 text-[11px] text-stone-700">
+                        {sec.highlights.map((h, i) => (
+                          <li key={i} className="flex items-start gap-1.5">
+                            <span className="text-amber-700 font-bold">•</span>
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-950 font-semibold">
+                    Session Rhythm: {CAREER_CRAFT_WORKSHOP.rhythm.join(" → ")}
+                  </div>
+                </div>
+              )}
+
+              {workshopTab === "challenge" && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {CAREER_CRAFT_WORKSHOP.counters.map((c) => (
+                      <div key={c.name} className="bg-white border border-stone-200 rounded-xl p-3.5 space-y-1.5">
+                        <div className="font-extrabold text-stone-900">{c.name}</div>
+                        <p className="text-[11px] text-stone-600">{c.detail}</p>
+                        <div className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded">
+                          Doctor example: {c.doctorExample}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="bg-white border border-stone-200 rounded-xl p-4 space-y-2">
+                    <div className="font-extrabold text-stone-900">Pre-Built Question Cards (Four Circles)</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {CAREER_CRAFT_WORKSHOP.fourCircles.map((circle) => (
+                        <div key={circle.name} className={`rounded-xl border p-3 ${circle.color}`}>
+                          <div className="font-black text-xs">{circle.name}</div>
+                          <div className="text-[11px] font-medium mt-0.5">{circle.sampleCard}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-1.5">
+                    <div className="font-extrabold text-sky-950 flex items-center gap-1.5">
+                      <Wallet className="w-4 h-4 text-sky-700" />
+                      <span>Optional Finance Challenge Example</span>
+                    </div>
+                    <p className="text-xs text-sky-900">
+                      Course Cost: <strong>{CAREER_CRAFT_WORKSHOP.financeChallenge.courseCost}</strong> = Family Money (<strong>{CAREER_CRAFT_WORKSHOP.financeChallenge.familyMoney}</strong>) + Scholarship (<strong>{CAREER_CRAFT_WORKSHOP.financeChallenge.scholarship}</strong>) + Education Loan (<strong>{CAREER_CRAFT_WORKSHOP.financeChallenge.educationLoan}</strong>).
+                    </p>
+                    <p className="text-[11px] text-sky-800">{CAREER_CRAFT_WORKSHOP.financeChallenge.note}</p>
+                  </div>
+                </div>
+              )}
+
+              {workshopTab === "inclusions" && (
+                <div className="space-y-2">
+                  {CAREER_CRAFT_WORKSHOP.inclusions.map((inc, i) => (
+                    <div
+                      key={i}
+                      className="bg-white border border-stone-200 p-3 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-stone-800"
+                    >
+                      <Ticket className="w-4 h-4 text-amber-700 shrink-0" />
+                      <span>{inc}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="bg-[#F4EFEA] border-t border-stone-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="text-[11px] text-stone-600 font-medium">
+                Cohort size: <strong>{CAREER_CRAFT_WORKSHOP.cohortSize}</strong>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsWorkshopModalOpen(false);
+                    navigate("/career-craft-workshop");
+                  }}
+                  className="px-3 py-2 rounded-xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-colors cursor-pointer flex items-center gap-1"
+                >
+                  <span className="px-1 py-0.2 rounded bg-amber-700 text-white text-[9px] font-black uppercase">
+                    Free
+                  </span>
+                  <span>Interactive Preview</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsWorkshopModalOpen(false);
+                    handleOpenWorkshopEnroll();
+                  }}
+                  className="px-4 py-2 rounded-xl text-xs font-black text-white bg-stone-900 hover:bg-stone-800 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>Book / Enroll Workshop</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ─── ENROLLMENT / SEAT RESERVATION MODAL ───────────────────────────── */}
-      {isEnrollModalOpen && enrollCourse && (
+      {isEnrollModalOpen && enrollTarget && (
         <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
           <div className="w-full max-w-sm sm:max-w-md bg-[#FAF8F5] border border-stone-200 rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-5 space-y-2.5 relative text-stone-900 max-h-[92vh] overflow-y-auto">
             <button
@@ -949,10 +914,10 @@ export default function StudentInternshipsPage() {
               <form onSubmit={handleEnrollSubmit} className="space-y-2">
                 <div className="pr-6 space-y-0.5">
                   <span className="text-[9px] font-black uppercase tracking-wider text-emerald-700 block">
-                    Application / Seat Inquiry
+                    Immersion Program • Seat / Workshop Inquiry
                   </span>
                   <h3 className="text-sm sm:text-base font-black text-stone-900 leading-tight">
-                    Enroll in {enrollCourse.title}
+                    Enroll in {enrollTarget.title}
                   </h3>
                 </div>
 
@@ -994,11 +959,11 @@ export default function StudentInternshipsPage() {
                       onChange={(e) => setStudentGrade(e.target.value)}
                       className="w-full px-2 py-1.5 rounded-lg border border-stone-300 bg-white text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-medium"
                     >
+                      <option>Class 8</option>
                       <option>Class 9</option>
                       <option>Class 10</option>
                       <option>Class 11</option>
                       <option>Class 12</option>
-                      <option>Degree College</option>
                     </select>
                   </div>
 
@@ -1019,7 +984,7 @@ export default function StudentInternshipsPage() {
 
                 <div className="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900 font-semibold flex items-center gap-1.5">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                  <span>Includes 7-day video series, Day 5 visit pass & certificate.</span>
+                  <span>{enrollTarget.summary}</span>
                 </div>
 
                 <div className="space-y-1.5 pt-1">
@@ -1027,7 +992,7 @@ export default function StudentInternshipsPage() {
                     type="submit"
                     className="w-full py-2 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 transition-colors shadow-2xs cursor-pointer text-center"
                   >
-                    Submit Application & Request Callback
+                    Submit Application &amp; Request Callback
                   </button>
 
                   <button
@@ -1037,14 +1002,14 @@ export default function StudentInternshipsPage() {
                         localStorage.setItem("wabi_student_name", studentName.trim());
                       }
                       setIsEnrollModalOpen(false);
-                      navigate(`/student-internship/${enrollCourse.id}`);
+                      navigate(enrollTarget.previewRoute);
                     }}
                     className="w-full py-2 rounded-xl text-xs font-bold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 transition-all shadow-2xs cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span className="px-1.5 py-0.2 rounded bg-emerald-700 text-white text-[9px] font-black uppercase">
                       Free Access
                     </span>
-                    <span>Start 7-Day Experience Portal →</span>
+                    <span>Preview Experience Portal →</span>
                   </button>
                 </div>
               </form>
@@ -1054,10 +1019,11 @@ export default function StudentInternshipsPage() {
                   ✓
                 </div>
                 <h4 className="text-base font-black text-stone-900">
-                  Application Received for {enrollCourse.title}!
+                  Application Received for {enrollTarget.title}!
                 </h4>
                 <p className="text-xs text-stone-600 leading-relaxed font-medium">
-                  Thank you, <strong>{studentName}</strong>! Our senior counselling coordinator will contact you at <strong>{parentPhone}</strong> within 24 hours to confirm batch schedules and venue details.
+                  Thank you, <strong>{studentName}</strong>! Our coordinator will contact you at{" "}
+                  <strong>{parentPhone}</strong> within 24 hours to confirm the upcoming 1-day batch schedule.
                 </p>
                 <button
                   type="button"

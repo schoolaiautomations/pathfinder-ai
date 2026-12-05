@@ -18,6 +18,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ROADMAP_FORM_KEY } from "@/lib/roadmap-data";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import type { RoadmapFormData, SkillLesson } from "@/lib/roadmap-data";
 import { generateSkillLesson } from "@/lib/roadmap-ai";
 import { Navbar } from "@/components/common/Navbar";
@@ -319,6 +320,7 @@ const SkillLearning = () => {
           </Link>
         </div>
       </div>
+      <ContactUsSection variant="light" withWrapperFooter />
     </main>
   );
 };

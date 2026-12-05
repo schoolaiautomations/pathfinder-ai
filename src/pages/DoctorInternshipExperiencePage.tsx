@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,244 +7,96 @@ import {
   CheckCircle2,
   Lock,
   Award,
-  Building2,
-  Calendar,
   Download,
   RotateCcw,
+  Users,
+  MessageSquarePlus,
+  BookOpen,
+  Sparkles,
 } from "lucide-react";
+import {
+  getImmersionProgramById,
+  type QuizModuleQuestion,
+} from "@/lib/immersion-programs-data";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
-// ─── 20 CLINICAL CHECKPOINT QUIZ QUESTIONS (DAY 4) ───────────────────────────
-export interface QuizQuestion {
-  id: number;
-  question: string;
-  options: string[];
-  correctIndex: number;
-}
+export type QuizQuestion = QuizModuleQuestion;
 
-export const DOCTOR_QUIZ_QUESTIONS: QuizQuestion[] = [
-  {
-    id: 1,
-    question: "A patient arrives at the Emergency Room with sudden chest pain and cold sweats. What is the first diagnostic test ordered?",
-    options: ["Complete Blood Count (CBC)", "12-Lead ECG", "Abdominal Ultrasound", "Brain MRI Scan"],
-    correctIndex: 1,
-  },
-  {
-    id: 2,
-    question: "In hospital emergency triage, which color tag represents an immediate life-threatening condition requiring instant care?",
-    options: ["Green Tag", "Yellow Tag", "Red Tag", "Black Tag"],
-    correctIndex: 2,
-  },
-  {
-    id: 3,
-    question: "What does an SpO2 reading from a pulse oximeter indicate?",
-    options: ["Fasting blood sugar", "Blood oxygen saturation percentage", "White blood cell count", "Arterial pressure"],
-    correctIndex: 1,
-  },
-  {
-    id: 4,
-    question: "What is the mandatory protocol for surgical scrubbing before entering an Operation Theatre (OT)?",
-    options: ["10-second water rinse", "3 to 5 minutes antiseptic scrub up to elbows", "Quick alcohol spray", "Washing only after surgery"],
-    correctIndex: 1,
-  },
-  {
-    id: 5,
-    question: "Why are pediatric medication doses calculated by body weight (mg/kg) instead of giving adult tablets?",
-    options: [
-      "Children metabolize and clear drugs differently based on weight",
-      "Adult tablets are too bitter",
-      "Child doses are experimental",
-      "Pediatric measuring units differ from adult units",
-    ],
-    correctIndex: 0,
-  },
-  {
-    id: 6,
-    question: "What is the normal resting heart rate range for a healthy adolescent or adult?",
-    options: ["30 to 45 bpm", "60 to 100 bpm", "115 to 145 bpm", "150 to 180 bpm"],
-    correctIndex: 1,
-  },
-  {
-    id: 7,
-    question: "What constitutes legally and ethically valid 'Informed Consent' before surgery?",
-    options: [
-      "Signing a blank admission sheet",
-      "Clear explanation of procedure, risks, alternatives, and voluntary agreement",
-      "Verbal approval by a neighbor over phone",
-      "Informing family after the operation",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 8,
-    question: "An elevated White Blood Cell (WBC) count in a patient's blood report most commonly indicates:",
-    options: ["Dehydration", "Active bacterial infection or inflammation", "Vitamin C deficiency", "High dietary calcium"],
-    correctIndex: 1,
-  },
-  {
-    id: 9,
-    question: "Under the Medical Code of Ethics, what is the core rule of Patient Confidentiality?",
-    options: [
-      "Photos can be shared on social media if hospital is hidden",
-      "Medical records cannot be disclosed to unauthorized parties without consent",
-      "Doctors must inform neighbors about patient conditions",
-      "Confidentiality only applies to celebrities",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 10,
-    question: "During adult CPR for an unresponsive patient with no pulse, what is the standard compression-to-breath ratio?",
-    options: ["10 compressions : 5 breaths", "30 compressions : 2 rescue breaths", "50 compressions : 1 breath", "Rescue breaths only"],
-    correctIndex: 1,
-  },
-  {
-    id: 11,
-    question: "Which medical instrument is used to inspect the ear canal and eardrum (tympanic membrane)?",
-    options: ["Ophthalmoscope", "Otoscope", "Sphygmomanometer", "Reflex Hammer"],
-    correctIndex: 1,
-  },
-  {
-    id: 12,
-    question: "A diabetic patient feels shaky, sweaty, and confused after skipping lunch. What is the suspected condition?",
-    options: ["Hypoglycemia (low blood sugar)", "High blood pressure spike", "Appendicitis", "Migraine"],
-    correctIndex: 0,
-  },
-  {
-    id: 13,
-    question: "What does 'NPO' (Nil Per Os) on a surgical patient's chart mean?",
-    options: [
-      "Drink 2 liters of water",
-      "Nothing by mouth (fasting to prevent aspiration under anesthesia)",
-      "No IV fluids allowed",
-      "Patient can go home",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 14,
-    question: "High-pitched musical whistling sounds (wheezing) heard during lung expiration typically indicate:",
-    options: ["Narrowed bronchial airways (e.g. asthma)", "Rib fracture", "Normal deep breathing", "Stomach gas"],
-    correctIndex: 0,
-  },
-  {
-    id: 15,
-    question: "What is the purpose of the SBAR format used during doctor shift handovers?",
-    options: [
-      "Hospital billing calculations",
-      "Structured handoff: Situation, Background, Assessment, Recommendation",
-      "Ordering surgical tools",
-      "Selecting night shift doctors",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 16,
-    question: "What is the standard structure of the undergraduate MBBS degree in India?",
-    options: [
-      "3 academic years without internship",
-      "4.5 academic years + 1 year compulsory rotatory internship (5.5 yrs total)",
-      "2 years classroom + 4 years clinic",
-      "6 academic years + 2 years rural service",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 17,
-    question: "Which organ filters metabolic wastes from blood to form urine and maintain fluid balance?",
-    options: ["Liver", "Kidneys", "Spleen", "Gallbladder"],
-    correctIndex: 1,
-  },
-  {
-    id: 18,
-    question: "When breaking serious medical news to a family, what is the doctor's most vital approach?",
-    options: [
-      "Handing the report and leaving quickly",
-      "Private setting with empathy, clear non-jargon language, and listening",
-      "Announcing it on the hospital bulletin board",
-      "Letting the billing desk explain the condition",
-    ],
-    correctIndex: 1,
-  },
-  {
-    id: 19,
-    question: "Why should antibiotics not be prescribed for common viral colds or flu?",
-    options: [
-      "Antibiotics kill bacteria, not viruses; misuse breeds resistant superbugs",
-      "Antibiotics are too expensive",
-      "Antibiotics harm lung capacity",
-      "Common colds turn into bacteria",
-    ],
-    correctIndex: 0,
-  },
-  {
-    id: 20,
-    question: "A blood pressure reading of 195/125 mmHg with severe headache and blurred vision is considered a:",
-    options: ["Low pressure dip", "Hypertensive Emergency requiring urgent controlled medical care", "Dehydration effect", "Normal athletic variation"],
-    correctIndex: 1,
-  },
-];
-
-const DAYS_META = [
-  { day: 1, label: "Day 1", title: "OPD & Triage", type: "video" },
-  { day: 2, label: "Day 2", title: "Pediatric Ward", type: "video" },
-  { day: 3, label: "Day 3", title: "ICU & Emergencies", type: "video" },
-  { day: 4, label: "Day 4", title: "20Q Quiz", type: "quiz" },
-  { day: 5, label: "Day 5", title: "Hospital Visit", type: "visit" },
-  { day: 6, label: "Day 6", title: "Reflection", type: "reflection" },
-  { day: 7, label: "Day 7", title: "Certificate", type: "certificate" },
+const STAGES_META = [
+  { stage: 1, label: "1. Morning: Intro & Roadmap", shortLabel: "Morning: Learn" },
+  { stage: 2, label: "2. Group Quiz & Slips", shortLabel: "Quiz & Slips" },
+  { stage: 3, label: "3. Afternoon: Mentor-Led", shortLabel: "Afternoon" },
+  { stage: 4, label: "4. Closing & Certificate", shortLabel: "Certificate" },
 ];
 
 export const DoctorInternshipExperiencePage: React.FC = () => {
-  // Completed days list
-  const [completedDays, setCompletedDays] = useState<number[]>(() => {
+  const { careerId } = useParams<{ careerId?: string }>();
+  const program = getImmersionProgramById(careerId);
+  const storageKey = `wabi_1day_completed_${program.id}`;
+
+  const [completedStages, setCompletedStages] = useState<number[]>(() => {
     try {
-      const saved = localStorage.getItem("wabi_doc_completed");
+      const saved = localStorage.getItem(storageKey);
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
     }
   });
 
-  const [activeDay, setActiveDay] = useState<number>(1);
+  const [activeStage, setActiveStage] = useState<number>(1);
   const [videoProgress, setVideoProgress] = useState<number>(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(false);
 
-  // Day 4 Quiz states (step-by-step single question view to eliminate text overload)
+  // Stage 2: 6-Module Quiz + Question Slip
   const [quizIndex, setQuizIndex] = useState<number>(0);
   const [quizAnswers, setQuizAnswers] = useState<{ [qId: number]: number }>({});
   const [quizFinished, setQuizFinished] = useState<boolean>(false);
   const [quizScore, setQuizScore] = useState<number>(0);
-
-  // Day 6 Reflection state
-  const [reflectionChoice, setReflectionChoice] = useState<string>("");
-  const [reflectionNotes, setReflectionNotes] = useState<string>("");
+  const [questionSlip, setQuestionSlip] = useState<string>("");
 
   // Student name
   const [studentName, setStudentName] = useState<string>(() => {
     return localStorage.getItem("wabi_student_name") || "Rahul Sharma";
   });
 
+  // Reload state when switching between doctor / swe / ca routes
   useEffect(() => {
-    localStorage.setItem("wabi_doc_completed", JSON.stringify(completedDays));
-  }, [completedDays]);
+    try {
+      const saved = localStorage.getItem(storageKey);
+      setCompletedStages(saved ? JSON.parse(saved) : []);
+    } catch {
+      setCompletedStages([]);
+    }
+    setActiveStage(1);
+    setVideoProgress(0);
+    setIsVideoPlaying(false);
+    setQuizIndex(0);
+    setQuizAnswers({});
+    setQuizFinished(false);
+    setQuizScore(0);
+    setQuestionSlip("");
+  }, [storageKey]);
 
-  const isUnlocked = (d: number) => {
-    if (d === 1) return true;
-    return completedDays.includes(d - 1);
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(completedStages));
+  }, [completedStages, storageKey]);
+
+  const isUnlocked = (s: number) => {
+    if (s === 1) return true;
+    return completedStages.includes(s - 1);
   };
 
-  const isCompleted = (d: number) => completedDays.includes(d);
+  const isCompleted = (s: number) => completedStages.includes(s);
 
-  const completeCurrentDay = (d: number) => {
-    if (!completedDays.includes(d)) {
-      setCompletedDays((prev) => [...prev, d]);
+  const completeCurrentStage = (s: number) => {
+    if (!completedStages.includes(s)) {
+      setCompletedStages((prev) => [...prev, s]);
     }
-    if (d < 7) {
-      setActiveDay(d + 1);
+    if (s < 4) {
+      setActiveStage(s + 1);
     }
   };
 
-  // Video quick simulator
   const handleWatchVideo = () => {
     setIsVideoPlaying(true);
     let p = 0;
@@ -255,43 +107,41 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
         clearInterval(interval);
         setVideoProgress(100);
         setIsVideoPlaying(false);
-        completeCurrentDay(activeDay);
       } else {
         setVideoProgress(p);
       }
-    }, 300);
+    }, 250);
   };
 
-  // Submit Quiz
+  const totalQuestions = program.quizQuestions.length;
+  const passScore = Math.ceil(totalQuestions * 0.65);
+
   const handleSubmitQuiz = () => {
     let score = 0;
-    DOCTOR_QUIZ_QUESTIONS.forEach((q) => {
+    program.quizQuestions.forEach((q) => {
       if (quizAnswers[q.id] === q.correctIndex) {
         score += 1;
       }
     });
     setQuizScore(score);
     setQuizFinished(true);
-    if (score >= 14) {
-      if (!completedDays.includes(4)) {
-        setCompletedDays((prev) => [...prev, 4]);
-      }
-    }
   };
 
   const handleReset = () => {
-    if (window.confirm("Reset all progress back to Day 1?")) {
-      setCompletedDays([]);
-      setActiveDay(1);
+    if (window.confirm("Reset your 1-day immersion preview back to Step 1?")) {
+      setCompletedStages([]);
+      setActiveStage(1);
       setQuizAnswers({});
       setQuizFinished(false);
       setQuizIndex(0);
       setVideoProgress(0);
-      localStorage.removeItem("wabi_doc_completed");
+      setQuestionSlip("");
+      localStorage.removeItem(storageKey);
     }
   };
 
-  const activeMeta = DAYS_META.find((m) => m.day === activeDay) || DAYS_META[0];
+  const IconComp = program.icon;
+  const roadmapStep = program.morningSchedule.find((s) => s.title === "Career roadmap");
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-stone-900 font-sans flex flex-col selection:bg-emerald-100">
@@ -305,13 +155,20 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <div>
-              <h1 className="text-sm sm:text-base font-black text-stone-900 tracking-tight">
-                Doctor Immersion
-              </h1>
-              <span className="text-[11px] text-stone-500 font-semibold">
-                {completedDays.length} of 7 Completed
-              </span>
+            <div className="flex items-center gap-2.5">
+              <div
+                className={`w-8 h-8 rounded-xl bg-gradient-to-br ${program.gradient} text-white flex items-center justify-center shrink-0`}
+              >
+                <IconComp className="w-4 h-4" />
+              </div>
+              <div>
+                <h1 className="text-sm sm:text-base font-black text-stone-900 tracking-tight">
+                  {program.shortName} • 1-Day Immersion
+                </h1>
+                <span className="text-[11px] text-stone-500 font-semibold">
+                  {completedStages.length} of 4 Sections Completed
+                </span>
+              </div>
             </div>
           </div>
 
@@ -319,7 +176,7 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="text-[11px] font-bold text-stone-500 hover:text-stone-900 px-2.5 py-1 rounded-lg border border-stone-200 hover:bg-stone-100 transition-colors"
+              className="text-[11px] font-bold text-stone-500 hover:text-stone-900 px-2.5 py-1 rounded-lg border border-stone-200 hover:bg-stone-100 transition-colors cursor-pointer"
               title="Reset progress"
             >
               Reset
@@ -334,36 +191,34 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
         </div>
       </header>
 
-      {/* ─── CLEAN COMPACT 7-DAY TABS (NO CLUTTER) ────────────────────── */}
+      {/* ─── 1-DAY PROGRAM STAGE TABS ─────────────────────────────────── */}
       <div className="bg-white border-b border-stone-200/80 py-2.5 px-4 sticky top-[57px] z-20 overflow-x-auto scrollbar-none">
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
-          {DAYS_META.map((item) => {
-            const unlocked = isUnlocked(item.day);
-            const done = isCompleted(item.day);
-            const active = activeDay === item.day;
+          {STAGES_META.map((item) => {
+            const unlocked = isUnlocked(item.stage);
+            const done = isCompleted(item.stage);
+            const active = activeStage === item.stage;
 
             return (
               <button
-                key={item.day}
+                key={item.stage}
                 type="button"
                 disabled={!unlocked}
-                onClick={() => {
-                  setActiveDay(item.day);
-                  setVideoProgress(0);
-                }}
-                className={`flex-1 py-1.5 px-2 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap text-xs ${
+                onClick={() => setActiveStage(item.stage)}
+                className={`flex-1 py-1.5 px-2.5 rounded-xl text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap text-xs ${
                   active
-                    ? "bg-emerald-700 text-white font-bold shadow-2xs"
+                    ? "bg-[#0F8A88] text-white font-bold shadow-2xs"
                     : done
-                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100"
+                    ? "bg-teal-50 text-teal-800 border border-teal-200 font-bold hover:bg-teal-100"
                     : unlocked
                     ? "bg-stone-100 text-stone-700 font-semibold hover:bg-stone-200"
                     : "bg-stone-100/50 text-stone-400 opacity-40 cursor-not-allowed"
                 }`}
               >
-                <span>{item.label}</span>
+                <span className="hidden sm:inline">{item.label}</span>
+                <span className="sm:hidden">{item.shortLabel}</span>
                 {done ? (
-                  <CheckCircle2 className={`w-3.5 h-3.5 ${active ? "text-white" : "text-emerald-600"}`} />
+                  <CheckCircle2 className={`w-3.5 h-3.5 ${active ? "text-white" : "text-teal-600"}`} />
                 ) : !unlocked ? (
                   <Lock className="w-3 h-3 text-stone-400" />
                 ) : null}
@@ -376,98 +231,130 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
       {/* ─── FOCUSED CLEAN WORKSPACE ───────────────────────────────────── */}
       <main className="max-w-3xl mx-auto px-4 py-8 flex-1 w-full flex flex-col justify-center">
         {/* ════════════════════════════════════════════════════════════════
-            DAYS 1, 2, 3: MINIMAL VIDEO PLAYER
+            STAGE 1: MORNING / LEARN — WELCOME, INTRO VIDEO & ROADMAP
            ════════════════════════════════════════════════════════════════ */}
-        {(activeDay === 1 || activeDay === 2 || activeDay === 3) && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
+        {activeStage === 1 && (
+          <div className="space-y-5">
+            <div className="bg-[#0F8A88] text-white rounded-2xl px-4 py-3 flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
-                  Day {activeDay} Video Walkthrough
+                <span className="text-[10px] font-bold uppercase tracking-wider opacity-85 block">
+                  01 Morning / Learn
                 </span>
-                <h2 className="text-lg sm:text-xl font-black text-stone-900">
-                  {activeMeta.title}
+                <h2 className="text-base sm:text-lg font-black">
+                  Welcome, Intro Video &amp; Career Roadmap
                 </h2>
               </div>
-              {isCompleted(activeDay) && (
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Completed
-                </span>
-              )}
+              <span className="text-[11px] font-bold bg-white/15 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5" />
+                6 Groups of 5
+              </span>
             </div>
 
-            {/* Video Player Box */}
-            {activeDay === 1 ? (
-              <div className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-md border border-stone-200">
-                <iframe
-                  className="w-full h-full"
-                  src="https://www.youtube.com/embed/x95X_umdOc8?rel=0&modestbranding=1"
-                  title="Day 1: A Day in the Life of a Doctor"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+            {/* Welcome Card */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-4 text-xs text-stone-700 flex items-start gap-3">
+              <span className="w-6 h-6 rounded-md bg-teal-50 text-teal-700 font-black text-xs flex items-center justify-center shrink-0">
+                1
+              </span>
+              <div>
+                <div className="font-extrabold text-stone-900 text-sm">Welcome</div>
+                <p className="text-stone-600 mt-0.5">
+                  Coordinator explains the 1-day immersion plan and forms six collaborative groups of five students.
+                </p>
               </div>
-            ) : (
-              <div className="relative rounded-2xl overflow-hidden bg-stone-950 aspect-video shadow-md flex flex-col justify-between p-4 sm:p-5 text-white">
-                <img
-                  src={
-                    activeDay === 2
-                      ? "/simulation_pics/nurse/Medicine Time in the Hospital Ward.jpg"
-                      : "/simulation_pics/doctor/Caring Pediatric Checkup.jpg"
-                  }
-                  alt={activeMeta.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-40"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-stone-950/50" />
+            </div>
 
-                <div className="relative z-10 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-stone-300">Animated Simulation</span>
-                  <span className="text-[10px] bg-stone-900/80 px-2 py-0.5 rounded text-stone-300">
-                    {videoProgress > 0 ? `${videoProgress}%` : "15 mins"}
-                  </span>
+            {/* Intro Video */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold text-stone-900">
+                  2. Intro Video: A Day in a {program.shortName}&apos;s Life
+                </span>
+              </div>
+
+              {program.videoUrl ? (
+                <div className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-md border border-stone-200">
+                  <iframe
+                    className="w-full h-full"
+                    src={program.videoUrl}
+                    title={`A Day in the Life of a ${program.shortName}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
                 </div>
+              ) : (
+                <div className="relative rounded-2xl overflow-hidden bg-stone-950 aspect-video shadow-md flex flex-col justify-between p-4 sm:p-5 text-white">
+                  <img
+                    src={program.image}
+                    alt={program.title}
+                    className="absolute inset-0 w-full h-full object-cover opacity-45"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-stone-950/50" />
 
-                {/* Play Button */}
-                <div className="relative z-10 flex flex-col items-center justify-center my-auto">
-                  <button
-                    type="button"
-                    onClick={handleWatchVideo}
-                    className="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all cursor-pointer"
-                  >
-                    <Play className="w-8 h-8 fill-white translate-x-0.5" />
-                  </button>
-                </div>
-
-                {/* Bottom Scrubber */}
-                <div className="relative z-10 space-y-1.5">
-                  <div className="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-                    <div
-                      className="bg-rose-500 h-full transition-all duration-300 rounded-full"
-                      style={{ width: `${videoProgress}%` }}
-                    />
+                  <div className="relative z-10 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-stone-200">
+                      Animated Day-in-the-Life Preview
+                    </span>
+                    <span className="text-[10px] bg-stone-900/80 px-2 py-0.5 rounded text-stone-300">
+                      {videoProgress > 0 ? `${videoProgress}%` : "Short Animated Video"}
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-stone-400">
-                    <span>{isVideoPlaying ? "Watching..." : videoProgress === 100 ? "Finished" : "Click Play to begin"}</span>
+
+                  <div className="relative z-10 flex flex-col items-center justify-center my-auto">
                     <button
                       type="button"
                       onClick={handleWatchVideo}
-                      className="text-stone-300 hover:text-white font-bold cursor-pointer"
+                      className="w-16 h-16 rounded-full bg-[#0F8A88] hover:bg-teal-600 text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all cursor-pointer"
                     >
-                      Quick Complete →
+                      <Play className="w-8 h-8 fill-white translate-x-0.5" />
                     </button>
                   </div>
+
+                  <div className="relative z-10 space-y-1.5">
+                    <div className="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className="bg-teal-400 h-full transition-all duration-300 rounded-full"
+                        style={{ width: `${videoProgress}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-stone-300">
+                      <span>
+                        {isVideoPlaying
+                          ? "Playing intro video..."
+                          : videoProgress === 100
+                          ? "Finished"
+                          : "Click Play to preview"}
+                      </span>
+                    </div>
+                  </div>
                 </div>
+              )}
+            </div>
+
+            {/* Step-by-Step Career Roadmap */}
+            {roadmapStep && (
+              <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-2.5">
+                <div className="flex items-center gap-2 font-extrabold text-stone-900 text-sm">
+                  <BookOpen className="w-4 h-4 text-[#0F8A88]" />
+                  <span>3. Career Roadmap (Step by Step)</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-stone-700 font-medium">
+                  {roadmapStep.bullets?.map((b, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-[#0F8A88] font-black">•</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
-            {/* Next Action */}
-            <div className="pt-2 flex justify-end">
+            <div className="pt-1 flex justify-end">
               <button
                 type="button"
-                onClick={() => completeCurrentDay(activeDay)}
-                className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+                onClick={() => completeCurrentStage(1)}
+                className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-[#0F8A88] hover:bg-teal-700 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
               >
-                <span>Complete Day {activeDay} & Next</span>
+                <span>Continue to Group Quiz &amp; Question Slips</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -475,39 +362,36 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
         )}
 
         {/* ════════════════════════════════════════════════════════════════
-            DAY 4: CLEAN 1-BY-1 QUIZ (NO WALL OF TEXT)
+            STAGE 2: MORNING / LEARN — 6-MODULE GROUP QUIZ & QUESTION SLIPS
            ════════════════════════════════════════════════════════════════ */}
-        {activeDay === 4 && (
-          <div className="space-y-4">
+        {activeStage === 2 && (
+          <div className="space-y-5">
             {!quizFinished ? (
               <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6">
-                {/* Header & Step progress */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-emerald-700 uppercase tracking-wider text-[11px]">
-                      Question {quizIndex + 1} of 20
+                    <span className="text-[#0F8A88] uppercase tracking-wider text-[11px]">
+                      {program.quizQuestions[quizIndex].moduleName} • Question {quizIndex + 1} of {totalQuestions}
                     </span>
                     <span className="text-stone-400 font-medium">
-                      Pass: 70% (14 correct)
+                      6-Module Group Quiz
                     </span>
                   </div>
                   <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
                     <div
-                      className="bg-emerald-600 h-full rounded-full transition-all duration-300"
-                      style={{ width: `${((quizIndex + 1) / 20) * 100}%` }}
+                      className="bg-[#0F8A88] h-full rounded-full transition-all duration-300"
+                      style={{ width: `${((quizIndex + 1) / totalQuestions) * 100}%` }}
                     />
                   </div>
                 </div>
 
-                {/* Single Question */}
                 <h3 className="text-base sm:text-lg font-black text-stone-900 leading-snug">
-                  {DOCTOR_QUIZ_QUESTIONS[quizIndex].question}
+                  {program.quizQuestions[quizIndex].question}
                 </h3>
 
-                {/* 4 Clean Options */}
                 <div className="space-y-2">
-                  {DOCTOR_QUIZ_QUESTIONS[quizIndex].options.map((opt, optIdx) => {
-                    const currentQ = DOCTOR_QUIZ_QUESTIONS[quizIndex];
+                  {program.quizQuestions[quizIndex].options.map((opt, optIdx) => {
+                    const currentQ = program.quizQuestions[quizIndex];
                     const selected = quizAnswers[currentQ.id] === optIdx;
 
                     return (
@@ -522,7 +406,7 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
                         }
                         className={`w-full p-3.5 rounded-2xl border text-left text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-between ${
                           selected
-                            ? "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500"
+                            ? "bg-teal-50 border-teal-600 text-teal-950 ring-1 ring-teal-600"
                             : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
                         }`}
                       >
@@ -530,7 +414,7 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
                           <span
                             className={`w-5 h-5 rounded-full border text-[10px] font-black flex items-center justify-center shrink-0 ${
                               selected
-                                ? "bg-emerald-600 border-emerald-600 text-white"
+                                ? "bg-teal-700 border-teal-700 text-white"
                                 : "border-stone-300 text-stone-500"
                             }`}
                           >
@@ -538,13 +422,12 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
                           </span>
                           <span>{opt}</span>
                         </div>
-                        {selected && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                        {selected && <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Controls */}
                 <div className="pt-2 flex items-center justify-between">
                   <button
                     type="button"
@@ -555,57 +438,42 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
                     ← Back
                   </button>
 
-                  {quizIndex < 19 ? (
+                  {quizIndex < totalQuestions - 1 ? (
                     <button
                       type="button"
                       onClick={() => setQuizIndex((i) => i + 1)}
-                      className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2.5 rounded-xl text-xs font-black text-white bg-[#0F8A88] hover:bg-teal-700 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
                     >
-                      <span>Next</span>
+                      <span>Next Module</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
                     <button
                       type="button"
-                      disabled={Object.keys(quizAnswers).length < 20}
+                      disabled={Object.keys(quizAnswers).length < totalQuestions}
                       onClick={handleSubmitQuiz}
-                      className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 disabled:bg-stone-300 transition-colors shadow-xs cursor-pointer"
+                      className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-[#0F8A88] hover:bg-teal-700 disabled:bg-stone-300 transition-colors shadow-xs cursor-pointer"
                     >
-                      Submit Quiz
+                      Lock Quiz Card
                     </button>
                   )}
                 </div>
               </div>
             ) : (
-              /* Minimal Score Card */
-              <div className="bg-white rounded-3xl border border-stone-200/90 p-8 shadow-sm text-center space-y-4 max-w-sm mx-auto">
-                <div
-                  className={`w-14 h-14 rounded-full mx-auto flex items-center justify-center text-xl font-black ${
-                    quizScore >= 14 ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
-                  }`}
-                >
-                  {quizScore >= 14 ? "✓" : "!"}
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-black text-stone-900">
-                    {quizScore >= 14 ? "Quiz Passed!" : "Try Again"}
-                  </h3>
-                  <div className="text-2xl font-black text-stone-900 mt-1">
-                    {quizScore} / 20{" "}
-                    <span className="text-xs font-bold text-stone-500">
-                      ({Math.round((quizScore / 20) * 100)}%)
+              <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-5">
+                <div className="flex items-center justify-between border-b border-stone-100 pb-4">
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-teal-700">
+                      Quiz Card Recorded
                     </span>
+                    <h3 className="text-lg font-black text-stone-900">
+                      {quizScore >= passScore ? "Great Group Collaboration!" : "Quiz Card Saved for Verification"}
+                    </h3>
                   </div>
-                  <p className="text-xs text-stone-500 mt-1">
-                    {quizScore >= 14
-                      ? "Day 5 Live Field Visit is now unlocked!"
-                      : "Minimum 14 correct (70%) required to pass."}
-                  </p>
-                </div>
-
-                <div className="pt-2">
-                  {quizScore < 14 ? (
+                  <div className="text-right">
+                    <div className="text-2xl font-black text-stone-900">
+                      {quizScore} / {totalQuestions}
+                    </div>
                     <button
                       type="button"
                       onClick={() => {
@@ -613,24 +481,40 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
                         setQuizIndex(0);
                         setQuizAnswers({});
                       }}
-                      className="px-5 py-2.5 rounded-xl text-xs font-bold text-stone-700 bg-stone-100 hover:bg-stone-200 cursor-pointer flex items-center justify-center gap-1.5 mx-auto"
+                      className="text-[11px] font-bold text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Retry</span>
+                      <RotateCcw className="w-3 h-3" /> Retake
                     </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        completeCurrentDay(4);
-                        setActiveDay(5);
-                      }}
-                      className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 cursor-pointer flex items-center justify-center gap-1.5 mx-auto"
-                    >
-                      <span>Unlock Day 5</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  )}
+                  </div>
+                </div>
+
+                {/* Question Slip Step */}
+                <div className="space-y-2">
+                  <label className="text-xs font-extrabold text-stone-900 flex items-center gap-1.5">
+                    <MessageSquarePlus className="w-4 h-4 text-[#0F8A88]" />
+                    <span>6. Morning Question Slip: Write one question for {program.mentorName}</span>
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={questionSlip}
+                    onChange={(e) => setQuestionSlip(e.target.value)}
+                    placeholder={`e.g. What is the toughest part of a ${program.shortName.toLowerCase()}'s daily routine?`}
+                    className="w-full p-3 rounded-xl border border-stone-300 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-teal-600"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-[11px] font-medium text-stone-500">
+                    7. Break &amp; Lunch → Next: {program.afternoonHeader}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => completeCurrentStage(2)}
+                    className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-[#1C5D85] hover:bg-sky-800 transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>Start Afternoon Session</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             )}
@@ -638,105 +522,118 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
         )}
 
         {/* ════════════════════════════════════════════════════════════════
-            DAY 5: CLEAN ON-SITE PASS
+            STAGE 3: AFTERNOON / MENTOR-LED SESSION
            ════════════════════════════════════════════════════════════════ */}
-        {activeDay === 5 && (
-          <div className="max-w-md mx-auto space-y-4">
-            <div className="bg-stone-900 text-white rounded-3xl p-6 shadow-xl space-y-5">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">
-                  Hospital Pass
+        {activeStage === 3 && (
+          <div className="space-y-4">
+            <div className="bg-[#1C5D85] text-white rounded-2xl px-4 py-3 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider opacity-85 block">
+                  02 {program.afternoonHeader}
                 </span>
-                <span className="text-xs font-mono text-stone-400">#DOC-88</span>
+                <h2 className="text-base sm:text-lg font-black">
+                  Live Session with {program.mentorName}
+                </h2>
+              </div>
+              <span className="text-[11px] font-semibold bg-white/15 px-2.5 py-1 rounded-lg">
+                {program.mentorTitleShort}-Led
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                <span className="text-[10px] font-black uppercase text-sky-800">
+                  1. School Subjects Connection
+                </span>
+                <p className="text-stone-700 leading-relaxed">
+                  {program.afternoonDetails.schoolSubjectsExample}
+                </p>
               </div>
 
-              <div className="space-y-2.5 text-xs text-stone-300">
-                <div className="flex items-center gap-2.5">
-                  <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Apollo / Care Multi-Speciality Hospital</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Saturday Morning • 9:30 AM Cohort</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Award className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>30-Min Q&A with Dr. K. Srinivas Rao, MD</span>
-                </div>
+              <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                <span className="text-[10px] font-black uppercase text-sky-800">
+                  2. Success Story &amp; Milestones
+                </span>
+                <p className="text-stone-700 leading-relaxed">
+                  {program.afternoonDetails.successStorySummary}
+                </p>
               </div>
 
+              <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                <span className="text-[10px] font-black uppercase text-sky-800">
+                  3. Real Workplace Life
+                </span>
+                <p className="text-stone-700 leading-relaxed">
+                  {program.afternoonDetails.workplaceReality}
+                </p>
+              </div>
+
+              <div className="bg-white border border-stone-200 rounded-2xl p-4 space-y-1.5">
+                <span className="text-[10px] font-black uppercase text-sky-800">
+                  4. Qualities That Matter
+                </span>
+                <ul className="space-y-1 text-stone-700">
+                  {program.afternoonDetails.keyQualities.map((q, i) => (
+                    <li key={i} className="flex items-center gap-1.5">
+                      <Sparkles className="w-3 h-3 text-sky-700 shrink-0" />
+                      <span>{q}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Prepared Q&A + Student's Question Slip */}
+            <div className="bg-white border border-stone-200 rounded-2xl p-5 space-y-3 text-xs">
+              <div className="font-extrabold text-stone-900">
+                6–7. Prepared Q&amp;A (Question Slips) &amp; Direct Questions
+              </div>
+
+              {questionSlip.trim() && (
+                <div className="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1">
+                  <div className="text-[10px] font-black uppercase text-sky-800">
+                    Your Morning Question Slip
+                  </div>
+                  <div className="font-bold text-stone-900">&ldquo;{questionSlip}&rdquo;</div>
+                  <p className="text-stone-600">
+                    Queued for {program.mentorName} during the live afternoon Prepared Q&amp;A segment.
+                  </p>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                {program.afternoonDetails.samplePreparedQA.map((item, idx) => (
+                  <div key={idx} className="bg-stone-50 border border-stone-200/80 rounded-xl p-3 space-y-1">
+                    <div className="font-bold text-stone-900">Q: {item.q}</div>
+                    <div className="text-stone-600">A: {item.a}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-1">
               <button
                 type="button"
-                onClick={() => completeCurrentDay(5)}
-                className="w-full py-3 rounded-2xl text-xs font-black text-emerald-950 bg-emerald-400 hover:bg-emerald-300 transition-colors cursor-pointer text-center"
+                onClick={() => completeCurrentStage(3)}
+                className="px-6 py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 transition-colors cursor-pointer flex items-center gap-1.5"
               >
-                Confirm Attendance & Unlock Day 6 →
+                <span>Proceed to Closing &amp; Certificate</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
         )}
 
         {/* ════════════════════════════════════════════════════════════════
-            DAY 6: CLEAN REFLECTION
+            STAGE 4: CLOSING — VERIFIED QUIZ CARD & CERTIFICATE
            ════════════════════════════════════════════════════════════════ */}
-        {activeDay === 6 && (
-          <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-5 max-w-md mx-auto">
-            <div>
-              <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
-                Day 6 • Self-Assessment
-              </span>
-              <h3 className="text-base font-black text-stone-900 mt-1">
-                How do you feel about the medical routine?
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              {["Very Inspired", "Diagnostics Excites Me", "Long Shifts Worry Me", "Comparing Options"].map(
-                (opt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setReflectionChoice(opt)}
-                    className={`p-3 rounded-xl border text-center font-bold transition-all cursor-pointer ${
-                      reflectionChoice === opt
-                        ? "bg-emerald-50 border-emerald-500 text-emerald-950"
-                        : "bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100"
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                )
-              )}
-            </div>
-
-            <textarea
-              rows={2}
-              value={reflectionNotes}
-              onChange={(e) => setReflectionNotes(e.target.value)}
-              placeholder="Brief reflection notes (optional)..."
-              className="w-full p-3 rounded-xl border border-stone-300 text-xs text-stone-900 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            />
-
-            <button
-              type="button"
-              onClick={() => completeCurrentDay(6)}
-              className="w-full py-2.5 rounded-xl text-xs font-black text-white bg-emerald-700 hover:bg-emerald-600 transition-colors cursor-pointer text-center"
-            >
-              Submit & Unlock Day 7 Certificate →
-            </button>
-          </div>
-        )}
-
-        {/* ════════════════════════════════════════════════════════════════
-            DAY 7: CLEAN CERTIFICATE
-           ════════════════════════════════════════════════════════════════ */}
-        {activeDay === 7 && (
+        {activeStage === 4 && (
           <div className="space-y-4 max-w-lg mx-auto text-center">
-            <div className="bg-white rounded-3xl border-2 border-emerald-700 p-8 shadow-lg space-y-4">
-              <Award className="w-10 h-10 text-emerald-700 mx-auto" />
+            <div className="bg-white rounded-3xl border-2 border-[#0F8A88] p-8 shadow-lg space-y-4">
+              <Award className="w-10 h-10 text-[#0F8A88] mx-auto" />
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-800">
-                  Wabi Credential
+                <span className="text-[10px] font-black uppercase tracking-widest text-teal-800">
+                  Wabi Closing Credential
                 </span>
                 <h3 className="text-xl font-black text-stone-900 font-serif">
                   Certificate of Career Immersion
@@ -751,14 +648,14 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
               />
 
               <p className="text-xs text-stone-600 leading-relaxed">
-                Successfully completed the <strong>7-Day Medical Immersion (MBBS)</strong>, including daily triage scenarios, clinical quiz, and hospital field visit.
+                Successfully completed the <strong>{program.certificateProgramName}</strong>, including Morning Learn (roadmap &amp; 6-module group quiz: <strong>{quizScore}/{totalQuestions}</strong>) and the Afternoon {program.mentorTitleShort}-led Q&amp;A with <strong>{program.mentorName}</strong>.
               </p>
 
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-5 py-2.5 rounded-xl text-xs font-bold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  className="px-5 py-2.5 rounded-xl text-xs font-bold text-teal-950 bg-teal-100 hover:bg-teal-200 transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Certificate</span>
@@ -770,11 +667,12 @@ export const DoctorInternshipExperiencePage: React.FC = () => {
               to="/student-internships"
               className="inline-block text-xs font-bold text-stone-500 hover:text-stone-900 underline"
             >
-              ← Back to Internships
+              ← Back to 1-Day Immersion Programs
             </Link>
           </div>
         )}
       </main>
+      <ContactUsSection variant="warm" withWrapperFooter />
     </div>
   );
 };

@@ -9,6 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import wabiLogo from "@/lib/wabi_resolutions_logo.jpeg";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
 const PERSONAL_NOTE =
   "💡 Career choice is completely personal — many factors like your family situation, interests, strengths, and financial background affect your decision. To get personalised guidance tailored to your unique situation, book a 1-on-1 session with our counsellor.";
@@ -396,27 +397,30 @@ const FaqPage = () => {
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
       <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img
-              src={wabiLogo}
-              alt="Wabi"
-              className="w-7 h-7 rounded-full object-cover opacity-80"
-            />
-            <span className="text-xs font-semibold" style={{ color: "#7C6C62" }}>
-              © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance
-            </span>
-          </div>
-          <div
-            className="flex items-center gap-5 text-xs font-semibold"
-            style={{ color: "#9B8B7E" }}
-          >
-            <Link to="/career-reports" className="hover:text-stone-900 transition-colors">
-              Explore Careers
-            </Link>
-            <Link to="/faq" className="hover:text-stone-900 transition-colors">
-              FAQ
-            </Link>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+          <ContactUsSection variant="warm" />
+          <div className="pt-4 border-t border-[#E0D6CA] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <img
+                src={wabiLogo}
+                alt="Wabi"
+                className="w-7 h-7 rounded-full object-cover opacity-80"
+              />
+              <span className="text-xs font-semibold" style={{ color: "#7C6C62" }}>
+                © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance
+              </span>
+            </div>
+            <div
+              className="flex items-center gap-5 text-xs font-semibold"
+              style={{ color: "#9B8B7E" }}
+            >
+              <Link to="/career-reports" className="hover:text-stone-900 transition-colors">
+                Explore Careers
+              </Link>
+              <Link to="/faq" className="hover:text-stone-900 transition-colors">
+                FAQ
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

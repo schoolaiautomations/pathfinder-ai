@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   ROADMAP_FORM_KEY,
   roadmapEducationLevels,
@@ -732,11 +733,14 @@ const RoadmapForm = () => {
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
       <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-stone-500">
-          <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
-          <div className="flex items-center gap-4">
-            <Link to="/" className="hover:text-stone-900 transition-colors">Home</Link>
-            <Link to="/form" className="hover:text-stone-900 transition-colors">AI Career Test</Link>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-5 text-xs font-semibold text-stone-500">
+          <ContactUsSection variant="warm" />
+          <div className="pt-4 border-t border-[#E0D6CA] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
+            <div className="flex items-center gap-4">
+              <Link to="/" className="hover:text-stone-900 transition-colors">Home</Link>
+              <Link to="/form" className="hover:text-stone-900 transition-colors">AI Career Test</Link>
+            </div>
           </div>
         </div>
       </footer>

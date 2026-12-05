@@ -4,6 +4,7 @@ import { ArrowLeft, Map, Network } from "lucide-react";
 import wabiLogo from "@/lib/wabi_resolutions_logo.jpeg";
 import { CareersTreeView } from "@/components/counsellor/CareersTreeView";
 import { LeadAccessModal } from "@/components/common/LeadAccessModal";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
 export const CareersTreePage: React.FC = () => {
   const navigate = useNavigate();
@@ -62,6 +63,8 @@ export const CareersTreePage: React.FC = () => {
 
       {/* ─── LEAD ACCESS POPUP MODAL ─── */}
       <LeadAccessModal sourcePage="Careers Tree" />
+
+      <ContactUsSection variant="warm" withWrapperFooter />
     </main>
   );
 };

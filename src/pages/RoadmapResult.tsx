@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   Clock,
   BookOpen,
@@ -703,6 +704,7 @@ const RoadmapResult = () => {
         </Card>
 
       </div>
+      <ContactUsSection variant="light" withWrapperFooter />
     </main>
   );
 };

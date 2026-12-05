@@ -13,6 +13,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blogs-data";
 import { Navbar } from "@/components/common/Navbar";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
 const Blogs = () => {
   const navigate = useNavigate();
@@ -226,8 +227,13 @@ const Blogs = () => {
       </section>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-zinc-200 py-8 text-center text-xs font-medium text-zinc-500">
-        <p>© {new Date().getFullYear()} Wabi Career Guidance · Empowering students through data-driven mentorship</p>
+      <footer className="mt-16 border-t border-zinc-200 py-8 px-4 text-xs font-medium text-zinc-500 bg-white">
+        <div className="max-w-5xl mx-auto space-y-5">
+          <ContactUsSection variant="light" />
+          <p className="pt-4 border-t border-zinc-100 text-center">
+            © {new Date().getFullYear()} Wabi Career Guidance · Empowering students through data-driven mentorship
+          </p>
+        </div>
       </footer>
     </main>
   );

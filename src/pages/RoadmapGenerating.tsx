@@ -8,6 +8,7 @@ import { generateLearningRoadmap } from "@/lib/roadmap-ai";
 import { ROADMAP_FORM_KEY, ROADMAP_RESULT_KEY, findCareerFormatFile } from "@/lib/roadmap-data";
 import type { RoadmapFormData, LearningRoadmap } from "@/lib/roadmap-data";
 import wabiLogo from "@/lib/wabi_resolutions_logo.jpeg";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
 const steps = [
   { icon: Target, label: "Analyzing stream choices & subjects" },
@@ -299,8 +300,11 @@ const RoadmapGenerating = () => {
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
       <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-5 text-center text-xs font-semibold text-stone-500">
-          <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-4 text-xs font-semibold text-stone-500">
+          <ContactUsSection variant="warm" />
+          <div className="pt-3 border-t border-[#E0D6CA] text-center">
+            <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
+          </div>
         </div>
       </footer>
 

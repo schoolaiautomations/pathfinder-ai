@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   Sparkles,
   TrendingUp,
@@ -266,6 +267,7 @@ const Report = () => {
           </Card>
         </div>
       </div>
+      <ContactUsSection variant="light" withWrapperFooter />
     </main>
   );
 };

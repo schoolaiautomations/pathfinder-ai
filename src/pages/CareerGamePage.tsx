@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 import {
   Sparkles,
   ArrowLeft,
@@ -809,6 +810,8 @@ export default function CareerGamePage() {
         )}
 
       </div>
+
+      <ContactUsSection variant="warm" withWrapperFooter />
     </main>
   );
 }

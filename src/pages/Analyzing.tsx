@@ -8,6 +8,7 @@ import { generateCareerReport } from "@/lib/gemini";
 import { STORAGE_KEY, REPORT_STORAGE_KEY } from "@/lib/career-data";
 import type { FormData, CareerReport } from "@/lib/career-data";
 import { saveSubmissionToSupabase } from "@/lib/supabase";
+import { ContactUsSection } from "@/components/common/ContactUsSection";
 
 const steps = [
   { icon: Brain, label: "Understanding your profile" },
@@ -111,7 +112,8 @@ const Analyzing = () => {
   }, [active, apiDone, navigate]);
 
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
+    <main className="min-h-screen bg-background flex flex-col">
+      <div className="flex-1 flex items-center justify-center px-4 py-12">
       <div className="max-w-lg w-full bg-white border border-zinc-200 rounded-3xl shadow-card p-8 sm:p-10 text-center animate-scale-in">
         <div className="w-16 h-16 mx-auto rounded-2xl bg-black flex items-center justify-center text-white shadow-md mb-6">
           {apiError ? (
@@ -178,6 +180,8 @@ const Analyzing = () => {
           </div>
         )}
       </div>
+      </div>
+      <ContactUsSection variant="light" withWrapperFooter />
     </main>
   );
 };
