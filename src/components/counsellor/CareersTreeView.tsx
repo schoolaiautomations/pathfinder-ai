@@ -486,34 +486,34 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
   };
 
   return (
-    <div className="w-full flex flex-col font-sans text-stone-900 select-none bg-[#FAF8F5]">
+    <div className="w-full flex flex-col font-sans text-slate-900 select-none bg-[#F8FAFC]">
       {/* ─── HEADER & CONTROLS TOOLBAR ────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 bg-[#FAF8F5]/98 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 py-3 space-y-2.5">
+      <div className="sticky top-0 z-30 bg-[#F8FAFC]/98 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 space-y-2.5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Title & Back Button */}
           <div className="flex items-center gap-3">
             {showBackToDashboard && (
               <button
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-xs font-bold text-stone-800 transition-colors shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 transition-colors shadow-2xs cursor-pointer"
               >
                 ← Back
               </button>
             )}
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-2xl bg-stone-900 text-[#FAF8F5] flex items-center justify-center shadow-xs">
-                <Compass className="w-5 h-5 text-[#C9A97A]" />
+              <div className="w-9 h-9 rounded-2xl bg-[#0F2B4A] text-white flex items-center justify-center shadow-xs">
+                <Compass className="w-5 h-5 text-[#5EEAD4]" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-base sm:text-lg font-black tracking-tight text-stone-900">
+                  <h1 className="font-display text-base sm:text-lg font-semibold tracking-tight text-slate-900">
                     Master Career Guidance Tree
                   </h1>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-200">
+                  <span className="font-mono-label text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]">
                     Interactive Tree Flowchart
                   </span>
                 </div>
-                <p className="text-[11px] text-stone-500 font-medium">
+                <p className="text-[11px] text-slate-500 font-normal">
                   Click any career at the bottom (e.g. Doctor, Software Architect) to highlight its entire step-by-step pathway from school.
                 </p>
               </div>
@@ -524,7 +524,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             {/* Search Input with floating suggestions dropdown */}
             <div ref={searchContainerRef} className="relative min-w-[200px] sm:min-w-[260px]">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 placeholder="Search career, exam, course (e.g. Doctor, Pilot, NEET)..."
@@ -534,7 +534,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                   setSearchQuery(e.target.value);
                   setIsSearchOpen(true);
                 }}
-                className="w-full pl-8 pr-7 py-1.5 text-xs font-medium rounded-xl border border-stone-200 bg-white focus:outline-none focus:ring-2 focus:ring-stone-900 text-stone-900 shadow-2xs"
+                className="w-full pl-8 pr-7 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0D4F80] text-slate-900 shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -542,7 +542,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                     setSearchQuery("");
                     setIsSearchOpen(false);
                   }}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -550,14 +550,14 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
 
               {/* Floating suggestions dropdown */}
               {isSearchOpen && searchQuery.trim().length > 0 && (
-                <div className="absolute top-full left-0 mt-1.5 w-full sm:w-[320px] max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-stone-200 z-50 p-1.5 space-y-1 animate-in fade-in duration-150">
-                  <div className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-stone-400 flex items-center justify-between border-b border-stone-100">
+                <div className="absolute top-full left-0 mt-1.5 w-full sm:w-[320px] max-h-72 overflow-y-auto bg-white rounded-2xl shadow-xl border border-slate-200 z-50 p-1.5 space-y-1 animate-in fade-in duration-150">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center justify-between border-b border-slate-100">
                     <span>Suggestions ({matchingLeaves.length})</span>
-                    <span className="text-[9px] text-stone-400 font-normal">Click to select</span>
+                    <span className="text-[9px] text-slate-400 font-normal">Click to select</span>
                   </div>
 
                   {matchingLeaves.length === 0 ? (
-                    <div className="p-3 text-center text-xs text-stone-500 font-medium">
+                    <div className="p-3 text-center text-xs text-slate-500 font-medium">
                       No careers matching "{searchQuery}"
                     </div>
                   ) : (
@@ -572,19 +572,19 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                           setIsSearchOpen(false);
                           setSearchQuery("");
                         }}
-                        className="w-full text-left p-2 rounded-xl hover:bg-amber-50 text-stone-900 hover:text-amber-950 transition-colors cursor-pointer flex items-center justify-between gap-2 group border border-transparent hover:border-amber-200"
+                        className="w-full text-left p-2 rounded-xl hover:bg-[#EEF5FA] text-slate-900 hover:text-[#0F2B4A] transition-colors cursor-pointer flex items-center justify-between gap-2 group border border-transparent hover:border-[#D6E6F5]"
                       >
                         <div className="min-w-0">
-                          <div className="text-xs font-bold truncate group-hover:text-amber-900">
+                          <div className="text-xs font-semibold truncate group-hover:text-[#0D4F80]">
                             {career.title}
                           </div>
                           {career.subtitle && (
-                            <div className="text-[10px] text-stone-500 truncate">
+                            <div className="text-[10px] text-slate-500 truncate">
                               {career.subtitle}
                             </div>
                           )}
                         </div>
-                        <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-stone-100 text-stone-700 shrink-0 group-hover:bg-amber-200 group-hover:text-amber-900">
+                        <span className="text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0 group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4]">
                           Select →
                         </span>
                       </button>
@@ -598,7 +598,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             {selectedNodeId && (
               <button
                 onClick={() => setSelectedNodeId("")}
-                className="px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-stone-600 hover:text-stone-900 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
+                className="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer shadow-2xs"
                 title="Show full tree without highlight"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -609,28 +609,28 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             {/* Print Button */}
             <button
               onClick={() => window.print()}
-              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 shadow-2xs cursor-pointer transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-2xs cursor-pointer transition-colors"
               title="Print chart"
             >
-              <Printer className="w-3.5 h-3.5 text-stone-500" />
+              <Printer className="w-3.5 h-3.5 text-slate-500" />
               <span>Print</span>
             </button>
           </div>
         </div>
 
         {/* ─── COMPACT TOOLBAR CONTROLS: STREAM & CAREER TARGET DROPDOWNS ────── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-stone-200/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/60">
           <div className="flex flex-wrap items-center gap-3">
             {/* 1. Stream View Dropdown */}
-            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-stone-200 shadow-2xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-stone-500 flex items-center gap-1 shrink-0">
-                <Filter className="w-3.5 h-3.5 text-stone-600" />
+            <div className="flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-xl border border-slate-200 shadow-2xs">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-1 shrink-0">
+                <Filter className="w-3.5 h-3.5 text-[#0D4F80]" />
                 Stream:
               </span>
               <select
                 value={activeStreamFilter}
                 onChange={(e) => setActiveStreamFilter(e.target.value)}
-                className="font-extrabold text-xs text-stone-900 bg-transparent focus:outline-none cursor-pointer pr-1"
+                className="font-semibold text-xs text-slate-900 bg-transparent focus:outline-none cursor-pointer pr-1"
               >
                 <option value="all">🌐 All Streams (Master Tree)</option>
                 <option value="pcm">💻 MPC (Maths, Physics, Chemistry)</option>
@@ -642,9 +642,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             </div>
 
             {/* 2. Target Career Goal Dropdown */}
-            <div className="flex items-center gap-1.5 bg-amber-50/60 px-2.5 py-1 rounded-xl border border-amber-200/80 shadow-2xs">
-              <span className="text-[10px] font-black uppercase tracking-wider text-amber-900 flex items-center gap-1 shrink-0">
-                <Crosshair className="w-3.5 h-3.5 text-amber-600" />
+            <div className="flex items-center gap-1.5 bg-[#EEF5FA] px-2.5 py-1 rounded-xl border border-[#D6E6F5] shadow-2xs">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0D4F80] flex items-center gap-1 shrink-0">
+                <Crosshair className="w-3.5 h-3.5 text-[#0D9488]" />
                 Target Career:
               </span>
               <select
@@ -656,7 +656,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                     centerOnNode(targetId);
                   }
                 }}
-                className="font-extrabold text-xs text-amber-950 bg-transparent focus:outline-none cursor-pointer max-w-[240px] sm:max-w-[320px] truncate pr-1"
+                className="font-semibold text-xs text-[#0F2B4A] bg-transparent focus:outline-none cursor-pointer max-w-[240px] sm:max-w-[320px] truncate pr-1"
               >
                 <option value="">🎯 Choose Career Destination...</option>
                 {allCareerLeaves.map((c) => (
@@ -673,13 +673,13 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             {selectedNodeId && activeBreadcrumbNodes.length > 0 && (
               <button
                 onClick={() => setIsRoadmapPopupOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-black shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-102"
+                className="px-3.5 py-1.5 rounded-xl bg-[#0F2B4A] hover:bg-[#163B63] text-white text-xs font-semibold shadow-xs transition-all flex items-center gap-1.5 cursor-pointer hover:scale-102"
                 title="View step-by-step pathway in popup"
               >
-                <Sparkles className="w-3.5 h-3.5 text-stone-950" />
+                <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
                 <span>Roadmap Steps ({activeBreadcrumbNodes.length})</span>
                 {activeMultiStreamConfig && (
-                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-stone-950 text-amber-400 font-extrabold">
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#163B63] text-[#5EEAD4] font-semibold border border-[#5EEAD4]/30">
                     {activeMultiStreamConfig.routes.length} Streams
                   </span>
                 )}
@@ -695,44 +695,44 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full h-[calc(100vh-185px)] min-h-[600px] overflow-auto bg-[#F8F6F0] border-b border-stone-200"
+        className="relative w-full h-[calc(100vh-185px)] min-h-[600px] overflow-auto bg-[#F8FAFC] border-b border-slate-200"
         style={{
           backgroundImage:
-            "radial-gradient(circle, #E3DCD0 1.2px, transparent 1.2px)",
+            "radial-gradient(circle, #CBD5E1 1.1px, transparent 1.1px)",
           backgroundSize: "28px 28px",
         }}
       >
         {/* Floating Zoom Controls */}
         <div className="sticky top-4 right-4 z-20 flex justify-end px-4 pointer-events-none">
-          <div className="flex items-center gap-1 bg-white/95 backdrop-blur-md p-1 rounded-2xl border border-stone-300/80 shadow-md pointer-events-auto">
+          <div className="flex items-center gap-1 bg-white/95 backdrop-blur-md p-1 rounded-2xl border border-slate-300/80 shadow-md pointer-events-auto">
             <button
               onClick={zoomIn}
-              className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-stone-100 text-stone-700 transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
               title="Zoom In"
             >
               <ZoomIn className="w-4 h-4" />
             </button>
-            <div className="px-2 text-xs font-mono font-bold text-stone-800 min-w-[48px] text-center">
+            <div className="px-2 text-xs font-mono font-semibold text-slate-800 min-w-[48px] text-center">
               {Math.round(scale * 100)}%
             </div>
             <button
               onClick={zoomOut}
-              className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-stone-100 text-stone-700 transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
               title="Zoom Out"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <div className="h-4 w-px bg-stone-200 mx-0.5" />
+            <div className="h-4 w-px bg-slate-200 mx-0.5" />
             <button
               onClick={resetZoom}
-              className="px-2.5 h-8 rounded-xl text-[11px] font-bold hover:bg-stone-100 text-stone-700 transition-colors cursor-pointer"
+              className="px-2.5 h-8 rounded-xl text-[11px] font-semibold hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
               title="Reset to 75%"
             >
               Reset
             </button>
             <button
               onClick={fitWidth}
-              className="px-2.5 h-8 rounded-xl text-[11px] font-bold hover:bg-stone-100 text-stone-700 transition-colors cursor-pointer"
+              className="px-2.5 h-8 rounded-xl text-[11px] font-semibold hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
               title="Fit to Screen Width"
             >
               Fit
@@ -860,7 +860,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
               >
                 {/* Milestone Badge on Active Path */}
                 {isOnPath && pathIndex !== -1 && (
-                  <div className="absolute -top-1 -right-1 bg-amber-500 text-stone-950 font-black text-[9px] px-2 py-0.5 rounded-bl-xl shadow-xs flex items-center gap-1">
+                  <div className="absolute -top-1 -right-1 bg-[#0F2B4A] text-[#5EEAD4] font-semibold text-[9px] px-2 py-0.5 rounded-bl-xl shadow-xs flex items-center gap-1">
                     {isTargetLeaf ? (
                       <span>🎯 GOAL</span>
                     ) : (
@@ -874,25 +874,25 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                   <div className="flex items-center gap-1">
                     {isCareer ? (
                       <>
-                        <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300">
+                        <span className="text-[9px] font-semibold uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300">
                           ⭐ Career Destination
                         </span>
                         {MULTI_STREAM_CAREER_ROUTES[node.id] && (
-                          <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-violet-100 text-violet-800 border border-violet-300">
+                          <span className="text-[8px] font-semibold uppercase px-1.5 py-0.5 rounded-md bg-violet-100 text-violet-800 border border-violet-300">
                             ✨ Multi-Stream
                           </span>
                         )}
                       </>
                     ) : level === 0 ? (
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-amber-300">
+                      <span className="text-[9px] font-semibold uppercase tracking-wider text-amber-300">
                         Foundation
                       </span>
                     ) : level === 1 ? (
-                      <span className="text-[9px] font-bold uppercase tracking-wider text-white/90">
+                      <span className="text-[9px] font-semibold uppercase tracking-wider text-white/90">
                         Intermediate Stream
                       </span>
                     ) : (
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-stone-100 text-stone-700">
+                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
                         {node.duration || "Milestone"}
                       </span>
                     )}
@@ -907,7 +907,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] transition-colors ${
                       level === 0 || level === 1
                         ? "text-white/70 hover:text-white hover:bg-white/20"
-                        : "text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+                        : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                     }`}
                     title="View Information"
                   >
@@ -918,12 +918,12 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                 {/* Title */}
                 <div>
                   <h4
-                    className={`text-xs sm:text-[13px] font-extrabold leading-snug tracking-tight line-clamp-2 ${
+                    className={`text-xs sm:text-[13px] font-semibold leading-snug tracking-tight line-clamp-2 ${
                       level === 0 || level === 1
                         ? "text-white"
                         : isOnPath
-                        ? "text-amber-950 font-black"
-                        : "text-stone-900 group-hover:text-amber-700"
+                        ? "text-[#0F2B4A]"
+                        : "text-slate-900 group-hover:text-[#0D4F80]"
                     }`}
                   >
                     {node.title}
@@ -931,10 +931,10 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
 
                   {node.subtitle && (
                     <p
-                      className={`text-[10px] mt-0.5 truncate leading-tight font-medium ${
+                      className={`text-[10px] mt-0.5 truncate leading-tight font-normal ${
                         level === 0 || level === 1
                           ? "text-white/80"
-                          : "text-stone-500"
+                          : "text-slate-500"
                       }`}
                     >
                       {node.subtitle}
@@ -943,9 +943,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                 </div>
 
                 {/* Footer preview: exams or pathway action */}
-                <div className="flex items-center justify-between text-[9px] font-bold pt-1 border-t border-stone-100/30">
+                <div className="flex items-center justify-between text-[9px] font-semibold pt-1 border-t border-slate-100/30">
                   {node.exams && node.exams.length > 0 ? (
-                    <span className={level === 0 || level === 1 ? "text-amber-300" : "text-amber-800 font-semibold"}>
+                    <span className={level === 0 || level === 1 ? "text-[#5EEAD4]" : "text-[#0D4F80] font-semibold"}>
                       Exam: {node.exams[0]}
                     </span>
                   ) : (
@@ -953,7 +953,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                       className={
                         level === 0 || level === 1
                           ? "text-white/60"
-                          : "text-stone-400"
+                          : "text-slate-400"
                       }
                     >
                       {isCareer ? "Click to view flow →" : "Click to explore →"}
@@ -968,29 +968,29 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
 
       {/* ─── NODE DETAIL INSPECTOR MODAL ─────────────────────────────────────── */}
       {inspectNode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2B4A]/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border-[1.5px] border-[#CBD5E1] overflow-hidden flex flex-col max-h-[90vh]">
             {/* Header */}
             <div
               className="p-6 text-white relative overflow-hidden"
               style={{
-                backgroundColor: inspectNode.color || "#1E293B",
+                backgroundColor: inspectNode.color || "#0F2B4A",
               }}
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/20 text-white">
                     <span>
                       {inspectNode.isCareerLeaf
                         ? "Career Destination"
                         : inspectNode.duration || "Pathway Stage"}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black leading-snug">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold leading-snug">
                     {inspectNode.title}
                   </h3>
                   {inspectNode.subtitle && (
-                    <p className="text-xs font-medium text-white/85">
+                    <p className="text-xs font-normal text-white/85">
                       {inspectNode.subtitle}
                     </p>
                   )}
@@ -1006,24 +1006,24 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             </div>
 
             {/* Content */}
-            <div className="p-6 overflow-y-auto space-y-4 text-stone-900">
+            <div className="p-6 overflow-y-auto space-y-4 text-slate-900">
               {inspectNode.description && (
-                <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-100 text-xs font-medium text-stone-700 leading-relaxed">
+                <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 text-xs font-normal text-slate-700 leading-relaxed">
                   {inspectNode.description}
                 </div>
               )}
 
               {inspectNode.exams && inspectNode.exams.length > 0 && (
                 <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-black uppercase text-amber-800">
-                    <Award className="w-4 h-4 text-amber-600" />
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-[#0D4F80]">
+                    <Award className="w-4 h-4 text-[#0D9488]" />
                     Key Entrance Exams &amp; Admissions
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {inspectNode.exams.map((exam, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200"
+                        className="px-2.5 py-1 rounded-xl text-xs font-semibold bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]"
                       >
                         {exam}
                       </span>
@@ -1034,9 +1034,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
 
               {/* Children next steps */}
               {inspectNode.children && inspectNode.children.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-stone-100">
-                  <div className="flex items-center gap-1.5 text-xs font-black uppercase text-stone-800">
-                    <GraduationCap className="w-4 h-4 text-stone-600" />
+                <div className="space-y-2 pt-2 border-t border-slate-100">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-slate-800">
+                    <GraduationCap className="w-4 h-4 text-[#0D4F80]" />
                     Next Stage Pathways ({inspectNode.children.length})
                   </div>
                   <div className="space-y-1.5">
@@ -1047,19 +1047,19 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                           setInspectNode(child);
                           setSelectedNodeId(child.id);
                         }}
-                        className="p-2.5 rounded-xl border border-stone-200 hover:border-amber-400 hover:bg-amber-50/50 cursor-pointer flex items-center justify-between group transition-colors"
+                        className="p-2.5 rounded-xl border border-slate-200 hover:border-[#0D4F80]/50 hover:bg-[#EEF5FA]/60 cursor-pointer flex items-center justify-between group transition-colors"
                       >
                         <div>
-                          <div className="text-xs font-bold text-stone-900 group-hover:text-amber-900">
+                          <div className="text-xs font-semibold text-slate-900 group-hover:text-[#0D4F80]">
                             {child.title}
                           </div>
                           {child.subtitle && (
-                            <div className="text-[10px] text-stone-500">
+                            <div className="text-[10px] text-slate-500">
                               {child.subtitle}
                             </div>
                           )}
                         </div>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     ))}
                   </div>
@@ -1068,14 +1068,14 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             </div>
 
             {/* Actions Footer */}
-            <div className="p-4 bg-stone-50 border-t border-stone-200 flex items-center justify-between gap-3">
+            <div className="p-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-between gap-3">
               <button
                 onClick={() => {
                   setSelectedNodeId(inspectNode.id);
                   centerOnNode(inspectNode.id);
                   setInspectNode(null);
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#0D9488] text-white hover:bg-[#0F766E] transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
               >
                 <Crosshair className="w-3.5 h-3.5" />
                 <span>Highlight This Flow</span>
@@ -1086,9 +1086,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                   setInspectNode(null);
                   navigate("/roadmap");
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-white hover:bg-stone-800 transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
                 <span>Generate AI Roadmap</span>
               </button>
             </div>
@@ -1098,20 +1098,20 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
 
       {/* ─── ACTIVE ROADMAP POPUP MODAL ───────────────────────────────────────── */}
       {isRoadmapPopupOpen && selectedNodeId && activeBreadcrumbNodes.length > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F2B4A]/70 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border-[1.5px] border-[#CBD5E1] overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="p-6 bg-gradient-to-r from-stone-900 via-stone-800 to-stone-900 text-white relative">
+            <div className="p-6 bg-gradient-to-r from-[#0F2B4A] via-[#13365D] to-[#0F2B4A] text-white relative">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-stone-950">
+                  <div className="font-mono-label inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-[#2DD4BF] text-[#0F172A]">
                     <Sparkles className="w-3 h-3" />
                     <span>Career Roadmap Flow</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-black leading-snug">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold leading-snug">
                     {activeBreadcrumbNodes[activeBreadcrumbNodes.length - 1]?.title}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/80">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-normal text-white/80">
                     {activeBreadcrumbNodes[activeBreadcrumbNodes.length - 1]?.subtitle && (
                       <span>{activeBreadcrumbNodes[activeBreadcrumbNodes.length - 1].subtitle}</span>
                     )}
@@ -1129,9 +1129,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
               {/* Multi-Stream Route Switcher in Popup */}
               {activeMultiStreamConfig && (
                 <div className="mt-4 pt-3 border-t border-white/15 space-y-2">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-amber-300">
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-[#5EEAD4]">
                     <span>✨ Reachable via {activeMultiStreamConfig.routes.length} Alternate Streams:</span>
-                    <span className="text-stone-300 text-[10px]">Click a route to switch path</span>
+                    <span className="text-slate-300 text-[10px] font-normal">Click a route to switch path</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeMultiStreamConfig.routes.map((route, rIdx) => {
@@ -1140,9 +1140,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                         <button
                           key={route.routeId || rIdx}
                           onClick={() => setSelectedRouteIndex(rIdx)}
-                          className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
+                          className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer border flex items-center gap-1.5 ${
                             isRouteActive
-                              ? "bg-amber-500 text-stone-950 border-amber-400 shadow-sm ring-1 ring-amber-300 font-black scale-102"
+                              ? "bg-[#2DD4BF] text-[#0F172A] border-[#5EEAD4] shadow-sm scale-102"
                               : "bg-white/10 text-white/90 border-white/20 hover:bg-white/20"
                           }`}
                         >
@@ -1157,7 +1157,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                     })}
                   </div>
                   {currentAlternateRoute?.description && (
-                    <p className="text-[11px] text-amber-200/90 italic bg-white/5 p-2 rounded-xl border border-white/10">
+                    <p className="text-[11px] text-sky-100/90 italic bg-white/5 p-2 rounded-xl border border-white/10">
                       💡 {currentAlternateRoute.description}
                     </p>
                   )}
@@ -1166,12 +1166,12 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             </div>
 
             {/* Step-by-Step Flow List */}
-            <div className="p-6 overflow-y-auto space-y-3 bg-[#FAF8F5]">
-              <div className="text-[11px] font-black uppercase tracking-wider text-stone-500 mb-2">
+            <div className="p-6 overflow-y-auto space-y-3 bg-[#F8FAFC]">
+              <div className="font-mono-label text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">
                 Sequential Education & Career Milestones ({activeBreadcrumbNodes.length} Steps)
               </div>
 
-              <div className="relative pl-6 space-y-4 before:absolute before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-amber-300">
+              <div className="relative pl-6 space-y-4 before:absolute before:left-3 before:top-3 before:bottom-3 before:w-0.5 before:bg-[#0D4F80]/30">
                 {activeBreadcrumbNodes.map((stepNode, idx) => {
                   const isLast = idx === activeBreadcrumbNodes.length - 1;
                   const isFirst = idx === 0;
@@ -1180,18 +1180,18 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                       key={stepNode.id}
                       className={`relative p-3.5 rounded-2xl border transition-all ${
                         isLast
-                          ? "bg-amber-100/70 border-amber-300 shadow-sm"
-                          : "bg-white border-stone-200 hover:border-stone-300"
+                          ? "bg-[#EEF5FA] border-[#0D4F80]/40 shadow-sm"
+                          : "bg-white border-slate-200 hover:border-slate-300"
                       }`}
                     >
                       {/* Step Dot */}
                       <div
-                        className={`absolute -left-[27px] top-4 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shadow-xs ${
+                        className={`absolute -left-[27px] top-4 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-semibold shadow-xs ${
                           isLast
-                            ? "bg-amber-500 text-stone-950 ring-2 ring-amber-300"
+                            ? "bg-[#0D9488] text-white ring-2 ring-teal-200"
                             : isFirst
-                            ? "bg-stone-900 text-white"
-                            : "bg-stone-700 text-white"
+                            ? "bg-[#0F2B4A] text-white"
+                            : "bg-[#0D4F80] text-white"
                         }`}
                       >
                         {isLast ? "🎯" : idx + 1}
@@ -1200,7 +1200,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-stone-100 text-stone-700">
+                            <span className="font-mono-label text-[9px] font-semibold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
                               {isFirst
                                 ? "School Foundation"
                                 : isLast
@@ -1208,29 +1208,29 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                                 : stepNode.duration || "Milestone Stage"}
                             </span>
                             {stepNode.category && (
-                              <span className="text-[9px] font-bold uppercase text-stone-400">
+                              <span className="font-mono-label text-[9px] font-medium uppercase text-slate-400">
                                 {stepNode.category.toUpperCase()}
                               </span>
                             )}
                           </div>
 
-                          <h4 className="text-sm font-extrabold text-stone-900 mt-1">
+                          <h4 className="text-sm font-semibold text-slate-900 mt-1">
                             {stepNode.title}
                           </h4>
 
                           {stepNode.subtitle && (
-                            <p className="text-xs text-stone-500 mt-0.5 font-medium">
+                            <p className="text-xs text-slate-500 mt-0.5 font-normal">
                               {stepNode.subtitle}
                             </p>
                           )}
 
                           {stepNode.exams && stepNode.exams.length > 0 && (
                             <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                              <span className="text-[10px] font-bold text-amber-800">Exams:</span>
+                              <span className="text-[10px] font-semibold text-[#0D4F80]">Exams:</span>
                               {stepNode.exams.map((ex, exIdx) => (
                                 <span
                                   key={exIdx}
-                                  className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-200"
+                                  className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]"
                                 >
                                   {ex}
                                 </span>
@@ -1244,7 +1244,7 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                             centerOnNode(stepNode.id);
                             setIsRoadmapPopupOpen(false);
                           }}
-                          className="self-start sm:self-center px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors cursor-pointer shrink-0 flex items-center gap-1"
+                          className="self-start sm:self-center px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 hover:text-slate-950 transition-colors cursor-pointer shrink-0 flex items-center gap-1"
                           title="Scroll to this node in chart"
                         >
                           <span>Locate in Tree</span>
@@ -1258,10 +1258,10 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-white border-t border-stone-200 flex items-center justify-between gap-3">
+            <div className="p-4 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
               <button
                 onClick={() => setIsRoadmapPopupOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-bold border border-stone-200 hover:bg-stone-100 text-stone-700 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer"
               >
                 Close Popup
               </button>
@@ -1271,9 +1271,9 @@ export const CareersTreeView: React.FC<CareersTreeViewProps> = ({
                   setIsRoadmapPopupOpen(false);
                   navigate("/roadmap");
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 text-white hover:bg-stone-800 transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
                 <span>Generate AI Personalized Roadmap</span>
               </button>
             </div>

@@ -640,16 +640,16 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
     return (
       <div className="space-y-6">
         <div
-          className="rounded-3xl p-6 sm:p-8 text-stone-900 shadow-sm border relative overflow-hidden"
-          style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}
+          className="rounded-3xl p-6 sm:p-8 text-slate-900 shadow-xs border relative overflow-hidden"
+          style={{ background: "#EEF5FA", borderColor: "#D6E6F5" }}
         >
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-              <UserCheck className="w-3.5 h-3.5 text-[#C9A97A]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#0F2B4A] text-white">
+              <UserCheck className="w-3.5 h-3.5 text-[#5EEAD4]" />
               Student Profile
             </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">Student Profile Management</h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-slate-900">Student Profile Management</h2>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
               Create new student diagnostic profiles or view previously saved ones.
             </p>
           </div>
@@ -659,13 +659,13 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
           {/* Create New Profile Card */}
           <button
             onClick={() => { silentReset(); setView("create"); }}
-            className="group p-6 sm:p-8 rounded-2xl border-2 border-dashed border-stone-300 bg-white hover:border-stone-900 hover:bg-stone-50 transition-all cursor-pointer text-left space-y-3"
+            className="group p-6 sm:p-8 rounded-2xl border-2 border-dashed border-[#CBD5E1] bg-white hover:border-[#0D4F80] hover:bg-[#F8FAFC] transition-all cursor-pointer text-left space-y-3"
           >
-            <div className="w-12 h-12 rounded-xl bg-stone-900 text-[#FAF8F5] flex items-center justify-center">
-              <FilePlus className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-xl bg-[#0F2B4A] text-white flex items-center justify-center">
+              <FilePlus className="w-6 h-6 text-[#5EEAD4]" />
             </div>
-            <h3 className="text-lg font-extrabold text-stone-900">Create New Profile</h3>
-            <p className="text-xs text-stone-500 font-medium">Start a new diagnostic evaluation form for a student session.</p>
+            <h3 className="text-lg font-semibold text-slate-900">Create New Profile</h3>
+            <p className="text-xs text-slate-500 font-medium">Start a new diagnostic evaluation form for a student session.</p>
           </button>
 
           {/* View Saved Profiles Card */}
@@ -676,13 +676,13 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
                 if (p && p.length > 0) setSavedProfiles(p);
               });
             }}
-            className="group p-6 sm:p-8 rounded-2xl border border-stone-200 bg-white hover:border-stone-900 hover:bg-stone-50 transition-all cursor-pointer text-left space-y-3"
+            className="group p-6 sm:p-8 rounded-2xl border-[1.5px] border-[#CBD5E1] bg-white hover:border-[#0D4F80] hover:bg-[#F8FAFC] transition-all cursor-pointer text-left space-y-3"
           >
-            <div className="w-12 h-12 rounded-xl bg-[#C9A97A] text-white flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-[#0D4F80] text-white flex items-center justify-center">
               <FolderOpen className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-extrabold text-stone-900">View Saved Profiles</h3>
-            <p className="text-xs text-stone-500 font-medium">
+            <h3 className="text-lg font-semibold text-slate-900">View Saved Profiles</h3>
+            <p className="text-xs text-slate-500 font-medium">
               {savedProfiles.length} profile{savedProfiles.length !== 1 ? "s" : ""} saved
             </p>
           </button>
@@ -700,25 +700,24 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setView("landing")}
-            className="flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0D4F80] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
           </button>
-          <h2 className="text-xl font-extrabold text-stone-900">Saved Profiles</h2>
+          <h2 className="text-xl font-display font-semibold text-slate-900">Saved Profiles</h2>
         </div>
 
         {savedProfiles.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl border border-stone-200 bg-white">
-            <FolderOpen className="w-12 h-12 text-stone-300 mx-auto mb-3" />
-            <p className="text-sm font-bold text-stone-500">No saved profiles yet</p>
-            <p className="text-xs text-stone-400 mt-1">Create a new profile to get started.</p>
+          <div className="p-8 text-center rounded-2xl border-[1.5px] border-[#CBD5E1] bg-white">
+            <FolderOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <p className="text-sm font-semibold text-slate-500">No saved profiles yet</p>
+            <p className="text-xs text-slate-400 mt-1">Create a new profile to get started.</p>
             <Button
               onClick={() => { silentReset(); setView("create"); }}
-              className="mt-4 h-10 px-5 rounded-xl font-bold text-xs cursor-pointer"
-              style={{ background: "#1C1917", color: "#FAF8F5" }}
+              className="mt-4 h-10 px-5 rounded-xl font-semibold text-xs cursor-pointer bg-[#0F2B4A] hover:bg-[#163B63] text-white"
             >
-              <FilePlus className="w-4 h-4 mr-1.5" />
+              <FilePlus className="w-4 h-4 mr-1.5 text-[#5EEAD4]" />
               Create New Profile
             </Button>
           </div>
@@ -727,19 +726,19 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
             {savedProfiles.map((profile) => (
               <div
                 key={profile.id}
-                className="p-4 sm:p-5 rounded-2xl border border-stone-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-stone-300 shadow-2xs"
+                className="p-4 sm:p-5 rounded-2xl border-[1.5px] border-[#CBD5E1] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:border-[#0D4F80] shadow-2xs"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="text-sm font-extrabold text-stone-900">{profile.studentName || "Unnamed Student"}</h3>
+                    <h3 className="text-sm font-semibold text-slate-900">{profile.studentName || "Unnamed Student"}</h3>
                     {profile.generatedReport && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                         Report Ready
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-stone-500 font-medium">
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 font-medium">
                     {profile.studentClass && <span>Class: {profile.studentClass}</span>}
                     {profile.school && <span>School: {profile.school}</span>}
                     <span>Saved: {new Date(profile.savedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
@@ -749,7 +748,7 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
                   {profile.generatedReport ? (
                     <Button
                       onClick={() => handleOpenAiReport(profile)}
-                      className="h-9 px-3.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-2xs cursor-pointer flex items-center gap-1.5 transition-all"
+                      className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-2xs cursor-pointer flex items-center gap-1.5 transition-all"
                     >
                       <FileText className="w-3.5 h-3.5 text-emerald-200" />
                       <span>See Generated Report</span>
@@ -757,19 +756,19 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
                   ) : (
                     <Button
                       onClick={() => handleOpenAiReport(profile)}
-                      className="h-9 px-3.5 rounded-xl text-xs font-bold bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 shadow-2xs cursor-pointer flex items-center gap-1.5"
+                      className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63] shadow-2xs cursor-pointer flex items-center gap-1.5"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
                       <span>AI Career Report</span>
                     </Button>
                   )}
-                  <Button onClick={() => handleViewProfile(profile)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-bold cursor-pointer">
+                  <Button onClick={() => handleViewProfile(profile)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-semibold border-slate-200 text-slate-700 hover:border-[#0D4F80] cursor-pointer">
                     <Eye className="w-3.5 h-3.5 mr-1" /> View
                   </Button>
-                  <Button onClick={() => handleEditProfile(profile)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-bold cursor-pointer">
+                  <Button onClick={() => handleEditProfile(profile)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-semibold border-slate-200 text-slate-700 hover:border-[#0D4F80] cursor-pointer">
                     <Pencil className="w-3.5 h-3.5 mr-1" /> Edit
                   </Button>
-                  <Button onClick={() => handleDeleteProfile(profile.id)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-bold text-red-600 border-red-200 hover:bg-red-50 cursor-pointer">
+                  <Button onClick={() => handleDeleteProfile(profile.id)} variant="outline" className="h-9 px-3 rounded-xl text-xs font-semibold text-red-600 border-red-200 hover:bg-red-50 cursor-pointer">
                     <Trash2 className="w-3.5 h-3.5 mr-1" /> Delete
                   </Button>
                 </div>
@@ -797,7 +796,7 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
       {/* Back Button (hidden in print) */}
       <button
         onClick={() => setView("landing")}
-        className="flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 transition-colors cursor-pointer print:hidden"
+        className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0D4F80] transition-colors cursor-pointer print:hidden"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Student Profiles
@@ -805,17 +804,17 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
 
       {/* Top Banner (hidden in print) */}
       <div
-        className="rounded-3xl p-6 sm:p-8 text-stone-900 shadow-sm border relative overflow-hidden print:hidden"
-        style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}
+        className="rounded-3xl p-6 sm:p-8 text-slate-900 shadow-xs border relative overflow-hidden print:hidden"
+        style={{ background: "#EEF5FA", borderColor: "#D6E6F5" }}
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-              <UserCheck className="w-3.5 h-3.5 text-[#C9A97A]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#0F2B4A] text-white">
+              <UserCheck className="w-3.5 h-3.5 text-[#5EEAD4]" />
               {view === "view_profile" ? "Viewing Profile" : editingProfileId ? "Editing Profile" : "New Profile"}
             </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">Comprehensive Student Profile</h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed">
+            <h2 className="text-xl sm:text-2xl font-display font-semibold text-slate-900">Comprehensive Student Profile</h2>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
               Fill in student insights, family context, aspirations, and health readiness during 1-on-1 sessions. Export as a structured PDF report at any time.
             </p>
           </div>
@@ -825,7 +824,7 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
               type="button"
               onClick={handleReset}
               variant="outline"
-              className="h-11 px-4 rounded-xl font-bold text-xs bg-white border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer shadow-2xs"
+              className="h-11 px-4 rounded-xl font-semibold text-xs bg-white border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-[#0D4F80] cursor-pointer shadow-2xs"
             >
               <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
               Clear Form
@@ -858,9 +857,9 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
                 };
                 handleOpenAiReport(currentProfile as any);
               }}
-              className="h-11 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm shadow-md cursor-pointer transition-all flex items-center gap-2 bg-stone-900 text-[#FAF8F5] hover:bg-stone-800"
+              className="h-11 px-4 sm:px-5 rounded-xl font-semibold text-xs sm:text-sm shadow-sm cursor-pointer transition-all flex items-center gap-2 bg-[#0F2B4A] text-white hover:bg-[#163B63]"
             >
-              <Sparkles className="w-4 h-4 text-[#C9A97A]" />
+              <Sparkles className="w-4 h-4 text-[#5EEAD4]" />
               <span>AI Career Report</span>
             </Button>
 
@@ -868,7 +867,7 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
               type="button"
               disabled={isSaving}
               onClick={handleSaveProfile}
-              className="h-11 px-5 rounded-xl font-bold text-xs sm:text-sm shadow-md cursor-pointer transition-all flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white disabled:opacity-50"
+              className="h-11 px-5 rounded-xl font-semibold text-xs sm:text-sm shadow-sm cursor-pointer transition-all flex items-center gap-2 bg-[#0D9488] hover:bg-[#0F766E] text-white disabled:opacity-50"
             >
               {isSaving ? (
                 <>
@@ -886,10 +885,9 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
             <Button
               type="button"
               onClick={handlePrint}
-              className="h-11 px-5 rounded-xl font-bold text-xs sm:text-sm shadow-md cursor-pointer transition-all flex items-center gap-2"
-              style={{ background: "#1C1917", color: "#FAF8F5" }}
+              className="h-11 px-5 rounded-xl font-semibold text-xs sm:text-sm shadow-sm cursor-pointer transition-all flex items-center gap-2 bg-[#0D4F80] hover:bg-[#093A5F] text-white"
             >
-              <FileDown className="w-4 h-4 text-[#C9A97A]" />
+              <FileDown className="w-4 h-4 text-[#5EEAD4]" />
               <span>Export to PDF / Print</span>
             </Button>
           </div>
@@ -898,24 +896,23 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
 
       {/* Main Questionnaire Document Canvas */}
       <div
-        className="rounded-3xl p-6 sm:p-10 bg-white border shadow-sm space-y-8 print:p-0 print:border-none print:shadow-none print:space-y-6"
-        style={{ borderColor: "#E5DDD2" }}
+        className="rounded-3xl p-6 sm:p-10 bg-white border-[1.5px] border-[#CBD5E1] shadow-xs space-y-8 print:p-0 print:border-none print:shadow-none print:space-y-6"
       >
         {/* Document Header */}
-        <div className="border-b border-stone-200 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-extrabold uppercase tracking-widest text-[#7C5C3E]">
+            <div className="font-mono-label text-xs font-semibold uppercase tracking-widest text-[#0D4F80]">
               Wabi Career Guidance &bull; Student Diagnostic Profile
             </div>
-            <h1 className="text-2xl font-extrabold text-stone-900 mt-1">
+            <h1 className="text-2xl font-display font-semibold text-slate-900 mt-1">
               Student Diagnostic Questionnaire
             </h1>
-            <p className="text-xs text-stone-500 font-medium mt-0.5">
-              Counsellor: <span className="font-bold text-stone-800">{counsellorName || "Career Counsellor"}</span> &bull; Date: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+            <p className="text-xs text-slate-500 font-medium mt-0.5">
+              Counsellor: <span className="font-semibold text-slate-800">{counsellorName || "Career Counsellor"}</span> &bull; Date: {new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
             </p>
           </div>
 
-          <div className="px-3.5 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-xs font-mono font-bold text-stone-700 self-start sm:self-auto">
+          <div className="px-3.5 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-mono font-semibold text-slate-700 self-start sm:self-auto">
             Session ID: #STU-{Math.floor(100000 + Math.random() * 900000)}
           </div>
         </div>
@@ -924,12 +921,12 @@ export const StudentProfileView = ({ counsellorName }: { counsellorName: string 
             SECTION A: ABOUT YOU
            ══════════════════════════════════════════════════════════════════ */}
         <div className="space-y-5">
-          <div className="px-4 py-2.5 rounded-xl bg-stone-900 text-[#FAF8F5] flex items-center justify-between">
-            <div className="flex items-center gap-2 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-              <GraduationCap className="w-4 h-4 text-[#C9A97A]" />
+          <div className="px-4 py-2.5 rounded-xl bg-[#0F2B4A] text-white flex items-center justify-between">
+            <div className="flex items-center gap-2 font-semibold text-xs sm:text-sm uppercase tracking-wider">
+              <GraduationCap className="w-4 h-4 text-[#5EEAD4]" />
               <span>Section A: About You</span>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400">Personal &amp; School Details</span>
+            <span className="font-mono-label text-[10px] font-medium uppercase tracking-wider text-slate-300">Personal &amp; School Details</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

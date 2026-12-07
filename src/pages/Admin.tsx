@@ -183,17 +183,17 @@ export const Admin = () => {
   // Login Screen
   if (!isAuthenticated) {
     return (
-      <main className="min-h-screen bg-background flex flex-col">
+      <main className="min-h-screen bg-[#F8FAFC] flex flex-col">
         <div className="flex-1 flex items-center justify-center p-4">
-        <Card className="max-w-md w-full bg-white border border-zinc-200 rounded-3xl p-6 sm:p-8 shadow-card animate-fade-in">
+        <Card className="max-w-md w-full bg-white border-[1.5px] border-[#CBD5E1] rounded-3xl p-6 sm:p-8 shadow-card animate-fade-in">
           <div className="text-center mb-6">
             <img 
               src={wabiLogo} 
               alt="Wabi Logo" 
-              className="w-14 h-14 mx-auto rounded-full object-cover border border-zinc-200 shadow-sm mb-3" 
+              className="w-14 h-14 mx-auto rounded-full object-cover border border-slate-200 shadow-sm mb-3" 
             />
-            <h1 className="text-2xl font-extrabold text-zinc-950">Wabi Admin Portal</h1>
-            <p className="text-zinc-500 text-xs mt-1 font-medium">Sign in to view student submissions & AI reports</p>
+            <h1 className="font-display text-2xl font-semibold text-slate-900">Wabi Admin Portal</h1>
+            <p className="text-slate-500 text-xs mt-1 font-normal">Sign in to view student submissions & AI reports</p>
           </div>
 
           {loginError && (
@@ -204,9 +204,9 @@ export const Admin = () => {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Email / Username</Label>
+              <Label className="text-xs font-semibold text-slate-700">Email / Username</Label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
                 <Input 
                   type="email" 
                   value={username} 
@@ -219,9 +219,9 @@ export const Admin = () => {
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Password</Label>
+              <Label className="text-xs font-semibold text-slate-700">Password</Label>
               <div className="relative">
-                <Key className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+                <Key className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
                 <Input 
                   type="password" 
                   value={password} 
@@ -233,13 +233,13 @@ export const Admin = () => {
               </div>
             </div>
 
-            <Button type="submit" className="w-full bg-black text-white hover:bg-zinc-800 rounded-xl h-11 font-bold text-sm shadow-sm mt-2">
-              <Lock className="w-4 h-4 mr-2" /> Sign In
+            <Button type="submit" className="w-full bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl h-11 font-semibold text-sm shadow-sm mt-2">
+              <Lock className="w-4 h-4 mr-2 text-[#5EEAD4]" /> Sign In
             </Button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-zinc-100 text-center">
-            <Link to="/" className="text-xs text-zinc-500 hover:text-black font-semibold">← Back to Wabi Career Finder</Link>
+          <div className="mt-6 pt-4 border-t border-slate-100 text-center">
+            <Link to="/" className="text-xs text-slate-500 hover:text-[#0D4F80] font-semibold">← Back to Wabi Career Finder</Link>
           </div>
         </Card>
         </div>
@@ -250,26 +250,26 @@ export const Admin = () => {
 
   // Dashboard View
   return (
-    <main className="min-h-screen bg-background flex flex-col safe-bottom">
+    <main className="min-h-screen bg-[#F8FAFC] flex flex-col safe-bottom">
       {/* Top Header Navbar */}
-      <header className="bg-white border-b border-zinc-200 sticky top-0 z-20">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img 
               src={wabiLogo} 
               alt="Wabi Logo" 
-              className="w-9 h-9 rounded-full object-cover border border-zinc-200 shadow-sm" 
+              className="w-9 h-9 rounded-full object-cover border border-slate-200 shadow-sm" 
             />
             <div>
-              <span className="font-extrabold text-base sm:text-lg text-zinc-950 tracking-tight block">Wabi Career Finder</span>
-              <span className="text-[10px] sm:text-xs font-semibold text-zinc-500 uppercase tracking-wider">Admin Dashboard</span>
+              <span className="font-semibold text-base sm:text-lg text-slate-900 tracking-tight block">Wabi Career Finder</span>
+              <span className="text-[10px] sm:text-xs font-semibold text-[#0D4F80] uppercase tracking-wider">Admin Dashboard</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" onClick={loadSubmissions} disabled={loading} className="rounded-xl h-9 text-xs font-bold border-zinc-300">
+            <Button variant="outline" size="sm" onClick={loadSubmissions} disabled={loading} className="rounded-xl h-9 text-xs font-semibold border-slate-300">
               <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${loading ? "animate-spin" : ""}`} /> Refresh
             </Button>
-            <Button variant="outline" size="sm" onClick={handleLogout} className="rounded-xl h-9 text-xs font-bold text-red-600 hover:text-red-700 border-zinc-300 hover:bg-red-50">
+            <Button variant="outline" size="sm" onClick={handleLogout} className="rounded-xl h-9 text-xs font-semibold text-red-600 hover:text-red-700 border-slate-300 hover:bg-red-50">
               <LogOut className="w-3.5 h-3.5 sm:mr-1.5" /> <span className="hidden sm:inline">Logout</span>
             </Button>
           </div>
@@ -280,61 +280,61 @@ export const Admin = () => {
         
         {/* Analytics Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
-          <Card className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+          <Card className="p-4 sm:p-5 rounded-2xl bg-white border-[1.5px] border-[#CBD5E1] shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-black shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] flex items-center justify-center text-[#0D4F80] shrink-0">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-zinc-950">{totalSubmissions}</div>
-                <div className="text-xs text-zinc-500 font-medium">Total Submissions</div>
+                <div className="text-xl sm:text-2xl font-semibold text-slate-900">{totalSubmissions}</div>
+                <div className="text-xs text-slate-500 font-normal">Total Submissions</div>
               </div>
             </div>
           </Card>
 
-          <Card className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+          <Card className="p-4 sm:p-5 rounded-2xl bg-white border-[1.5px] border-[#CBD5E1] shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-black shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] flex items-center justify-center text-[#0D4F80] shrink-0">
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-zinc-950">{uniquePhones}</div>
-                <div className="text-xs text-zinc-500 font-medium">Unique Students</div>
+                <div className="text-xl sm:text-2xl font-semibold text-slate-900">{uniquePhones}</div>
+                <div className="text-xs text-slate-500 font-normal">Unique Students</div>
               </div>
             </div>
           </Card>
 
-          <Card className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+          <Card className="p-4 sm:p-5 rounded-2xl bg-white border-[1.5px] border-[#CBD5E1] shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-black shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] flex items-center justify-center text-[#0D9488] shrink-0">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-sm sm:text-base font-extrabold text-zinc-950 truncate max-w-[140px]">{mostPopularCareer}</div>
-                <div className="text-xs text-zinc-500 font-medium">Top Recommended Path</div>
+                <div className="text-sm sm:text-base font-semibold text-slate-900 truncate max-w-[140px]">{mostPopularCareer}</div>
+                <div className="text-xs text-slate-500 font-normal">Top Recommended Path</div>
               </div>
             </div>
           </Card>
 
-          <Card className="p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+          <Card className="p-4 sm:p-5 rounded-2xl bg-white border-[1.5px] border-[#CBD5E1] shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-black shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] flex items-center justify-center text-[#0D9488] shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-zinc-950">Active</div>
-                <div className="text-xs text-zinc-500 font-medium">Supabase Cloud Sync</div>
+                <div className="text-xl sm:text-2xl font-semibold text-slate-900">Active</div>
+                <div className="text-xs text-slate-500 font-normal">Supabase Cloud Sync</div>
               </div>
             </div>
           </Card>
         </div>
 
         {/* Search, Filter & Export Controls */}
-        <Card className="p-4 rounded-2xl bg-white border border-zinc-200 shadow-sm mb-6">
+        <Card className="p-4 rounded-2xl bg-white border-[1.5px] border-[#CBD5E1] shadow-sm mb-6">
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
             <div className="flex flex-col sm:flex-row gap-3 flex-1">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
                 <Input
                   type="text"
                   placeholder="Search by student name, phone, class, section, city..."
@@ -346,7 +346,7 @@ export const Admin = () => {
               <select
                 value={classFilter}
                 onChange={(e) => setClassFilter(e.target.value)}
-                className="h-10 rounded-xl border border-zinc-200 bg-white px-3 text-xs sm:text-sm font-medium text-zinc-900 focus:outline-none focus:ring-1 focus:ring-black"
+                className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0D4F80]"
               >
                 <option value="all">All Classes / Levels</option>
                 <option value="Class 6">Class 6</option>
@@ -362,8 +362,8 @@ export const Admin = () => {
               </select>
             </div>
             
-            <Button onClick={exportCSV} disabled={!filteredSubmissions.length} size="sm" className="bg-black text-white hover:bg-zinc-800 rounded-xl h-10 px-4 font-semibold text-xs shrink-0">
-              <Download className="w-3.5 h-3.5 mr-1.5" /> Export Excel / CSV
+            <Button onClick={exportCSV} disabled={!filteredSubmissions.length} size="sm" className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl h-10 px-4 font-semibold text-xs shrink-0">
+              <Download className="w-3.5 h-3.5 mr-1.5 text-[#5EEAD4]" /> Export Excel / CSV
             </Button>
           </div>
         </Card>
@@ -371,25 +371,25 @@ export const Admin = () => {
         {/* Submissions Table / Cards */}
         {loading ? (
           <div className="text-center py-16">
-            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-zinc-400 mb-3" />
-            <p className="text-sm font-medium text-zinc-500">Loading student submissions...</p>
+            <RefreshCw className="w-8 h-8 animate-spin mx-auto text-slate-400 mb-3" />
+            <p className="text-sm font-medium text-slate-500">Loading student submissions...</p>
           </div>
         ) : filteredSubmissions.length === 0 ? (
-          <Card className="text-center py-16 px-4 rounded-3xl bg-white border border-zinc-200">
-            <Users className="w-12 h-12 text-zinc-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-zinc-950">No Submissions Found</h3>
-            <p className="text-xs sm:text-sm text-zinc-500 mt-1 max-w-sm mx-auto">
+          <Card className="text-center py-16 px-4 rounded-3xl bg-white border-[1.5px] border-[#CBD5E1]">
+            <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <h3 className="text-lg font-semibold text-slate-900">No Submissions Found</h3>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
               {search || classFilter !== "all"
                 ? "No student record matches your search filter."
                 : "When students complete the guidance form, their full details and AI reports will automatically appear here."}
             </p>
           </Card>
         ) : (
-          <div className="bg-white border border-zinc-200 rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden">
+          <div className="bg-white border-[1.5px] border-[#CBD5E1] rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm border-collapse">
                 <thead>
-                  <tr className="bg-zinc-50/80 border-b border-zinc-200 text-zinc-500 font-semibold uppercase tracking-wider text-[11px]">
+                  <tr className="bg-[#F1F5F9] border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider text-[11px]">
                     <th className="py-3.5 px-4">Date</th>
                     <th className="py-3.5 px-4">Student Name</th>
                     <th className="py-3.5 px-4">Phone</th>
@@ -399,38 +399,38 @@ export const Admin = () => {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-100">
+                <tbody className="divide-y divide-slate-100">
                   {filteredSubmissions.map((s) => (
-                    <tr key={s.id || s.created_at} className="hover:bg-zinc-50/60 transition-colors">
-                      <td className="py-3.5 px-4 text-zinc-500 font-medium whitespace-nowrap text-xs">
+                    <tr key={s.id || s.created_at} className="hover:bg-slate-50/70 transition-colors">
+                      <td className="py-3.5 px-4 text-slate-500 font-normal whitespace-nowrap text-xs">
                         {new Date(s.created_at).toLocaleDateString("en-IN", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-zinc-950 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">
                         {s.name || "Anonymous"}
                       </td>
-                      <td className="py-3.5 px-4 text-zinc-700 font-semibold whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-700 font-medium whitespace-nowrap">
                         {s.phone_number || "—"}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-bold text-zinc-900">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-xs font-semibold text-[#0D4F80]">
                           {s.education_level || "—"} {s.section ? `(${s.section})` : ""}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-zinc-600 whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
                         {[s.city, s.state].filter(Boolean).join(", ") || "—"}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {s.top_match ? (
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-zinc-900">{s.top_match}</span>
+                            <span className="font-semibold text-slate-900">{s.top_match}</span>
                             {s.top_match_score ? (
-                              <span className="text-[11px] font-extrabold bg-black text-white px-1.5 py-0.5 rounded-md">
+                              <span className="text-[11px] font-semibold bg-[#0F2B4A] text-[#5EEAD4] px-1.5 py-0.5 rounded-md">
                                 {s.top_match_score}%
                               </span>
                             ) : null}
                           </div>
                         ) : (
-                          <span className="text-zinc-400">—</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -439,7 +439,7 @@ export const Admin = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => setSelectedRecord(s)}
-                            className="h-8 px-2.5 rounded-lg border-zinc-300 text-xs font-semibold"
+                            className="h-8 px-2.5 rounded-lg border-slate-300 text-xs font-semibold"
                             title="View Full Preview & Report"
                           >
                             <Eye className="w-3.5 h-3.5 mr-1" /> View
@@ -448,25 +448,25 @@ export const Admin = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => handleDownloadFormPDF(s)}
-                            className="h-8 px-2.5 rounded-lg border-zinc-300 text-xs font-semibold bg-zinc-50"
+                            className="h-8 px-2.5 rounded-lg border-slate-300 text-xs font-semibold bg-slate-50"
                             title="Download Form Answers PDF"
                           >
-                            <FileText className="w-3.5 h-3.5 mr-1 text-zinc-700" /> Form PDF
+                            <FileText className="w-3.5 h-3.5 mr-1 text-[#0D4F80]" /> Form PDF
                           </Button>
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => handleDownloadReportPDF(s)}
-                            className="h-8 px-2.5 rounded-lg border-zinc-300 text-xs font-semibold bg-zinc-900 text-white hover:bg-zinc-800"
+                            className="h-8 px-2.5 rounded-lg border-[#0F2B4A] text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63]"
                             title="Download AI Career Report PDF"
                           >
-                            <Sparkles className="w-3.5 h-3.5 mr-1 text-white" /> Report PDF
+                            <Sparkles className="w-3.5 h-3.5 mr-1 text-[#5EEAD4]" /> Report PDF
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
                             onClick={() => handleDelete(s.id)}
-                            className="h-8 w-8 p-0 text-zinc-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                            className="h-8 w-8 p-0 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -484,20 +484,20 @@ export const Admin = () => {
 
       {/* Detail Modal View */}
       {selectedRecord && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white border border-zinc-200 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 animate-scale-in">
+        <div className="fixed inset-0 z-50 bg-[#0F2B4A]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-white border-[1.5px] border-[#CBD5E1] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 animate-scale-in">
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-zinc-100 pb-4 mb-6">
+            <div className="flex items-start justify-between border-b border-slate-100 pb-4 mb-6">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-zinc-100 text-xs font-bold text-zinc-800 uppercase tracking-wider mb-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-xs font-semibold text-[#0D4F80] uppercase tracking-wider mb-2">
                   Student Profile & AI Report
                 </span>
-                <h2 className="text-2xl font-extrabold text-zinc-950">{selectedRecord.name}</h2>
-                <p className="text-xs text-zinc-500 mt-0.5">Submitted on {new Date(selectedRecord.created_at).toLocaleString()}</p>
+                <h2 className="font-display text-2xl font-semibold text-slate-900">{selectedRecord.name}</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Submitted on {new Date(selectedRecord.created_at).toLocaleString()}</p>
               </div>
               <button 
                 onClick={() => setSelectedRecord(null)}
-                className="w-9 h-9 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-700 transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -508,43 +508,43 @@ export const Admin = () => {
               
               {/* Form Data Preview Section */}
               <div>
-                <h3 className="font-bold text-base text-zinc-950 mb-3 flex items-center gap-2">
-                  <FileText className="w-4 h-4" /> Form Submission Answers (User Filled Preview)
+                <h3 className="font-semibold text-base text-slate-900 mb-3 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[#0D4F80]" /> Form Submission Answers (User Filled Preview)
                 </h3>
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 bg-zinc-50 border border-zinc-200 p-4 rounded-2xl text-xs sm:text-sm">
-                  <div><span className="font-semibold text-zinc-500">Phone:</span> <span className="font-bold text-zinc-900">{selectedRecord.phone_number || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Class & Section:</span> <span className="font-bold text-zinc-900">{selectedRecord.education_level || "—"} {selectedRecord.section ? `(${selectedRecord.section})` : ""}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Board:</span> <span className="font-bold text-zinc-900">{selectedRecord.board || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">School/College:</span> <span className="font-bold text-zinc-900">{selectedRecord.school_name || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Academic Performance:</span> <span className="font-bold text-zinc-900">{selectedRecord.performance || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Location:</span> <span className="font-bold text-zinc-900">{[selectedRecord.city, selectedRecord.state, selectedRecord.country].filter(Boolean).join(", ") || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Father's Profession:</span> <span className="font-bold text-zinc-900">{selectedRecord.father_profession || "—"}</span></div>
-                  <div><span className="font-semibold text-zinc-500">Mother's Profession:</span> <span className="font-bold text-zinc-900">{selectedRecord.mother_profession || "—"}</span></div>
-                  <div className="sm:col-span-2"><span className="font-semibold text-zinc-500">Interests:</span> <span className="font-bold text-zinc-900">{selectedRecord.interests?.length ? selectedRecord.interests.join(", ") : "—"}</span></div>
-                  <div className="sm:col-span-2"><span className="font-semibold text-zinc-500">Skills:</span> <span className="font-bold text-zinc-900">{selectedRecord.skills?.length ? selectedRecord.skills.join(", ") : "—"}</span></div>
-                  <div className="sm:col-span-2"><span className="font-semibold text-zinc-500">Career Dream:</span> <span className="font-bold text-zinc-900">{selectedRecord.career_dream || "—"}</span></div>
+                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 bg-[#F8FAFC] border border-slate-200 p-4 rounded-2xl text-xs sm:text-sm">
+                  <div><span className="font-semibold text-slate-500">Phone:</span> <span className="font-semibold text-slate-900">{selectedRecord.phone_number || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">Class & Section:</span> <span className="font-semibold text-slate-900">{selectedRecord.education_level || "—"} {selectedRecord.section ? `(${selectedRecord.section})` : ""}</span></div>
+                  <div><span className="font-semibold text-slate-500">Board:</span> <span className="font-semibold text-slate-900">{selectedRecord.board || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">School/College:</span> <span className="font-semibold text-slate-900">{selectedRecord.school_name || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">Academic Performance:</span> <span className="font-semibold text-slate-900">{selectedRecord.performance || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">Location:</span> <span className="font-semibold text-slate-900">{[selectedRecord.city, selectedRecord.state, selectedRecord.country].filter(Boolean).join(", ") || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">Father's Profession:</span> <span className="font-semibold text-slate-900">{selectedRecord.father_profession || "—"}</span></div>
+                  <div><span className="font-semibold text-slate-500">Mother's Profession:</span> <span className="font-semibold text-slate-900">{selectedRecord.mother_profession || "—"}</span></div>
+                  <div className="sm:col-span-2"><span className="font-semibold text-slate-500">Interests:</span> <span className="font-semibold text-slate-900">{selectedRecord.interests?.length ? selectedRecord.interests.join(", ") : "—"}</span></div>
+                  <div className="sm:col-span-2"><span className="font-semibold text-slate-500">Skills:</span> <span className="font-semibold text-slate-900">{selectedRecord.skills?.length ? selectedRecord.skills.join(", ") : "—"}</span></div>
+                  <div className="sm:col-span-2"><span className="font-semibold text-slate-500">Career Dream:</span> <span className="font-semibold text-slate-900">{selectedRecord.career_dream || "—"}</span></div>
                 </div>
               </div>
 
               {/* AI Report Section */}
               {selectedRecord.report_data?.matches && (
                 <div>
-                  <h3 className="font-bold text-base text-zinc-950 mb-3 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" /> AI Recommended Careers
+                  <h3 className="font-semibold text-base text-slate-900 mb-3 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[#0D9488]" /> AI Recommended Careers
                   </h3>
                   <div className="space-y-3">
                     {selectedRecord.report_data.matches.map((m, idx) => (
-                      <div key={m.name} className="p-4 rounded-2xl border border-zinc-200 bg-white">
+                      <div key={m.name} className="p-4 rounded-2xl border border-slate-200 bg-white">
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <span className="w-7 h-7 rounded-lg bg-black text-white font-bold flex items-center justify-center text-xs">
+                            <span className="w-7 h-7 rounded-lg bg-[#0F2B4A] text-[#5EEAD4] font-semibold flex items-center justify-center text-xs">
                               {idx + 1}
                             </span>
-                            <span className="font-bold text-base text-zinc-950">{m.name}</span>
+                            <span className="font-semibold text-base text-slate-900">{m.name}</span>
                           </div>
-                          <span className="text-base font-extrabold text-black">{m.score}%</span>
+                          <span className="text-base font-semibold text-[#0D4F80]">{m.score}%</span>
                         </div>
-                        <p className="text-xs text-zinc-600 mt-2">{m.why}</p>
+                        <p className="text-xs text-slate-600 mt-2">{m.why}</p>
                       </div>
                     ))}
                   </div>
@@ -554,15 +554,15 @@ export const Admin = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="mt-8 pt-4 border-t border-zinc-100 flex flex-col sm:flex-row gap-3 sm:justify-end">
-              <Button variant="outline" onClick={() => setSelectedRecord(null)} className="rounded-xl border-zinc-300">
+            <div className="mt-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3 sm:justify-end">
+              <Button variant="outline" onClick={() => setSelectedRecord(null)} className="rounded-xl border-slate-300">
                 Close
               </Button>
-              <Button variant="outline" onClick={() => handleDownloadFormPDF(selectedRecord)} className="rounded-xl border-zinc-300 font-semibold bg-zinc-50">
-                <FileText className="w-4 h-4 mr-2" /> Download Form Answers PDF
+              <Button variant="outline" onClick={() => handleDownloadFormPDF(selectedRecord)} className="rounded-xl border-slate-300 font-semibold bg-slate-50">
+                <FileText className="w-4 h-4 mr-2 text-[#0D4F80]" /> Download Form Answers PDF
               </Button>
-              <Button onClick={() => handleDownloadReportPDF(selectedRecord)} className="bg-black text-white hover:bg-zinc-800 rounded-xl px-6 font-semibold">
-                <Sparkles className="w-4 h-4 mr-2" /> Download AI Report PDF
+              <Button onClick={() => handleDownloadReportPDF(selectedRecord)} className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl px-6 font-semibold">
+                <Sparkles className="w-4 h-4 mr-2 text-[#5EEAD4]" /> Download AI Report PDF
               </Button>
             </div>
           </div>

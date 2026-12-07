@@ -205,7 +205,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
     <Dialog open={isOpen} onOpenChange={(open) => { if (!open && onClose && user && verifiedSchool) onClose(); }}>
       <DialogContent
         showCloseButton={false}
-        className="max-w-md w-[92vw] sm:w-full max-h-[90vh] overflow-y-auto bg-white border border-stone-200 text-stone-900 rounded-3xl p-6 sm:p-7 shadow-2xl"
+        className="max-w-md w-[92vw] sm:w-full max-h-[90vh] overflow-y-auto bg-white border border-slate-200 text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl"
         onPointerDownOutside={(e) => {
           if (!verifiedSchool || !user) e.preventDefault();
         }}
@@ -217,7 +217,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-5 right-5 p-1 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+            className="absolute top-5 right-5 p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -234,7 +234,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                     key={i}
                     className="absolute w-2 h-2 rounded-full"
                     style={{
-                      background: ['#C9A97A', '#7C5C3E', '#34D399', '#3B82F6', '#F59E0B', '#EC4899'][i % 6],
+                      background: ['#5EEAD4', '#0D4F80', '#34D399', '#38BDF8', '#0D9488', '#0F2B4A'][i % 6],
                       top: '50%',
                       left: '50%',
                       animation: `confetti-burst 1.2s ease-out ${i * 0.05}s forwards`,
@@ -247,8 +247,8 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                 <CheckCircle2 className="w-10 h-10 text-emerald-600" />
               </div>
             </div>
-            <h3 className="text-xl font-extrabold text-stone-900 mt-4 animate-in slide-in-from-bottom-2 duration-500">Access Granted!</h3>
-            <p className="text-sm text-stone-500 font-medium mt-1 animate-in slide-in-from-bottom-2 duration-500 delay-100">Welcome to the Career Guidance Portal</p>
+            <h3 className="text-xl font-extrabold text-slate-900 mt-4 animate-in slide-in-from-bottom-2 duration-500">Access Granted!</h3>
+            <p className="text-sm text-slate-500 font-medium mt-1 animate-in slide-in-from-bottom-2 duration-500 delay-100">Welcome to the Career Guidance Portal</p>
             <style>{`
               @keyframes confetti-burst {
                 0% { transform: translate(0, 0) scale(1); opacity: 1; }
@@ -269,14 +269,14 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
         {!verifiedSchool ? (
           <div className="space-y-5 text-left">
             <DialogHeader className="space-y-2 text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F1EC] border border-[#E0D6CA] text-[#7C5C3E] text-xs font-bold uppercase tracking-wider w-fit">
-                <Lock className="w-3.5 h-3.5 text-[#C9A97A]" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-[#0D4F80] text-xs font-bold uppercase tracking-wider w-fit">
+                <Lock className="w-3.5 h-3.5 text-[#0D9488]" />
                 Authorized Access Only
               </div>
-              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight leading-snug">
+              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
                 Enter Your Access Token
               </DialogTitle>
-              <DialogDescription className="text-xs sm:text-sm text-stone-500 font-medium leading-relaxed">
+              <DialogDescription className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
                 Enter the access token provided by your school to explore career reports and guidance resources.
               </DialogDescription>
             </DialogHeader>
@@ -290,8 +290,8 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
 
             <form onSubmit={handleVerifySchool} className="space-y-3 pt-1">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0D4F80]" />
                   School Access Token *
                 </label>
                 <Input
@@ -300,9 +300,9 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   value={inputSchoolId}
                   onChange={(e) => setInputSchoolId(e.target.value)}
                   placeholder="Enter your school token"
-                  className="h-11 rounded-xl text-sm font-bold bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-11 rounded-xl text-sm font-bold bg-slate-50 border-slate-200 focus:bg-white"
                 />
-                <p className="text-[11px] text-stone-400 font-medium">
+                <p className="text-[11px] text-slate-400 font-medium">
                   Contact your school coordinator if you have not received your access token.
                 </p>
               </div>
@@ -311,14 +311,14 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                 <Button
                   type="submit"
                   disabled={isVerifyingSchool || !inputSchoolId.trim()}
-                  className="w-full h-11 rounded-xl font-bold text-xs sm:text-sm bg-stone-900 text-white hover:bg-stone-800 shadow-md cursor-pointer transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full h-11 rounded-xl font-bold text-xs sm:text-sm bg-[#0F2B4A] text-white hover:bg-[#163B63] shadow-md cursor-pointer transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
                 >
                   {isVerifyingSchool ? (
                     <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
                       <span>Verify Access</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-[#5EEAD4]" />
                     </>
                   )}
                 </Button>
@@ -328,7 +328,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
             <div className="flex flex-col items-center gap-2 pt-1">
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-500 hover:text-stone-900 transition-colors cursor-pointer py-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer py-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Home</span>
@@ -339,25 +339,25 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
           /* ── STAGE 1: GOOGLE SIGN-IN REQUIRED ── */
           <div className="space-y-4 text-left">
             {/* Verified School Banner */}
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#EEF5FA] border border-[#D6E6F5]">
               <img
                 src={verifiedSchool.logo_url}
                 alt="School Logo"
-                className="h-8 max-w-[70px] object-contain rounded-md shrink-0 bg-white p-1 border border-amber-100 shadow-2xs"
+                className="h-8 max-w-[70px] object-contain rounded-md shrink-0 bg-white p-1 border border-slate-200 shadow-2xs"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-800">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                <div className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#0D4F80]">
+                  <CheckCircle2 className="w-3 h-3 text-[#0D9488]" />
                   <span>Verified &amp; Active</span>
                 </div>
-                <div className="text-xs font-extrabold text-stone-900 truncate">
+                <div className="text-xs font-extrabold text-slate-900 truncate">
                   {verifiedSchool.school_name || verifiedSchool.school_id}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleResetSchool}
-                className="text-[11px] font-bold text-stone-400 hover:text-stone-800 underline shrink-0 cursor-pointer"
+                className="text-[11px] font-bold text-slate-500 hover:text-slate-900 underline shrink-0 cursor-pointer"
                 title="Change School ID"
               >
                 Change
@@ -365,10 +365,10 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
             </div>
 
             <DialogHeader className="space-y-1.5 text-left">
-              <DialogTitle className="text-lg sm:text-xl font-extrabold text-stone-900 tracking-tight leading-snug">
+              <DialogTitle className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-snug">
                 Sign in to Continue
               </DialogTitle>
-              <DialogDescription className="text-xs text-stone-500 font-medium leading-relaxed">
+              <DialogDescription className="text-xs text-slate-500 font-medium leading-relaxed">
                 Sign in with your Google account to access career reports and guidance resources.
               </DialogDescription>
             </DialogHeader>
@@ -386,10 +386,10 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={isGoogleLoading}
-                className="w-full h-12 rounded-2xl font-bold text-sm bg-white hover:bg-stone-50 text-stone-800 border-2 border-stone-200 hover:border-stone-400 shadow-sm cursor-pointer transition-all flex items-center justify-center gap-3 hover:scale-[1.01] active:scale-[0.99]"
+                className="w-full h-12 rounded-2xl font-bold text-sm bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 hover:border-[#0D4F80]/50 shadow-sm cursor-pointer transition-all flex items-center justify-center gap-3 hover:scale-[1.01] active:scale-[0.99]"
               >
                 {isGoogleLoading ? (
-                  <div className="w-5 h-5 border-2 border-stone-400 border-t-stone-900 rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-slate-400 border-t-[#0F2B4A] rounded-full animate-spin" />
                 ) : (
                   <svg className="w-5 h-5" viewBox="0 0 24 24">
                     <path
@@ -417,7 +417,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
             <div className="flex flex-col items-center gap-1 pt-1">
               <Link
                 to="/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-500 hover:text-stone-900 transition-colors cursor-pointer py-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors cursor-pointer py-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Return to Home</span>
@@ -428,24 +428,24 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
           /* ── STAGE 2: MANDATORY STUDENT ONBOARDING FORM ── */
           <div className="space-y-4 text-left">
             {/* Verified School Pill */}
-            <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+            <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5]">
               <img
                 src={verifiedSchool.logo_url}
                 alt="School Logo"
-                className="h-8 max-w-[70px] object-contain rounded shrink-0 bg-white p-0.5 border border-amber-100"
+                className="h-8 max-w-[70px] object-contain rounded shrink-0 bg-white p-0.5 border border-slate-200"
               />
               <div className="min-w-0 flex-1">
-                <span className="text-[9px] font-black uppercase tracking-wider text-amber-800 block">
+                <span className="text-[9px] font-black uppercase tracking-wider text-[#0D4F80] block">
                   Enrolled School &amp; Background Active
                 </span>
-                <span className="text-xs font-bold text-stone-900 truncate block">
+                <span className="text-xs font-bold text-slate-900 truncate block">
                   {verifiedSchool.school_name || verifiedSchool.school_id}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleResetSchool}
-                className="text-[11px] font-bold text-stone-400 hover:text-stone-800 underline shrink-0 cursor-pointer"
+                className="text-[11px] font-bold text-slate-500 hover:text-slate-900 underline shrink-0 cursor-pointer"
                 title="Change School ID"
               >
                 Change
@@ -458,7 +458,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   <img
                     src={user.user_metadata.avatar_url}
                     alt="Google Profile"
-                    className="w-7 h-7 rounded-full border border-stone-200"
+                    className="w-7 h-7 rounded-full border border-slate-200"
                   />
                 )}
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
@@ -466,10 +466,10 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   Google Verified
                 </div>
               </div>
-              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight mt-1">
+              <DialogTitle className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1">
                 Welcome! Complete Your Profile
               </DialogTitle>
-              <DialogDescription className="text-xs text-stone-500 font-medium">
+              <DialogDescription className="text-xs text-slate-500 font-medium">
                 Please provide your student details to proceed to Explore Careers. All fields are mandatory.
               </DialogDescription>
             </DialogHeader>
@@ -483,8 +483,8 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
 
             <form onSubmit={handleProfileSubmit} className="space-y-3 pt-1">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <UserIcon className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <UserIcon className="w-3.5 h-3.5 text-[#0D4F80]" />
                   Student Name *
                 </label>
                 <Input
@@ -492,13 +492,13 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
                   placeholder="Full student name"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <GraduationCap className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#0D4F80]" />
                   Class / Year *
                 </label>
                 <Input
@@ -506,13 +506,13 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   value={studentClass}
                   onChange={(e) => setStudentClass(e.target.value)}
                   placeholder="e.g. 10th, 11th MPC, 12th BiPC, Degree"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#0D4F80]" />
                   Location / City *
                 </label>
                 <Input
@@ -520,13 +520,13 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   value={studentLocation}
                   onChange={(e) => setStudentLocation(e.target.value)}
                   placeholder="e.g. Kakinada, Rajahmundry, Visakhapatnam"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-[#0D4F80]" />
                   Contact Number (WhatsApp / Mobile) *
                 </label>
                 <Input
@@ -535,7 +535,7 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                   value={studentPhone}
                   onChange={(e) => setStudentPhone(e.target.value)}
                   placeholder="10-digit mobile number"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
 
@@ -543,14 +543,14 @@ export const StudentAuthGateModal: React.FC<StudentAuthGateModalProps> = ({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-11 rounded-xl font-bold text-xs sm:text-sm bg-stone-900 text-white hover:bg-stone-800 shadow-md cursor-pointer transition-all flex items-center justify-center gap-2"
+                  className="w-full h-11 rounded-xl font-bold text-xs sm:text-sm bg-[#0F2B4A] text-white hover:bg-[#163B63] shadow-md cursor-pointer transition-all flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                   ) : (
                     <>
                       <span>Save &amp; Explore Careers</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 text-[#5EEAD4]" />
                     </>
                   )}
                 </Button>

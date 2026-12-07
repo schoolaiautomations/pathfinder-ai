@@ -231,22 +231,22 @@ const RoadmapForm = () => {
   };
 
   return (
-    <main className="min-h-screen font-sans text-stone-900 flex flex-col justify-between" style={{ background: "#FAF8F5" }}>
+    <main className="min-h-screen font-sans text-slate-900 flex flex-col justify-between bg-[#F8FAFC]">
       
       {/* ─── NAVBAR ─────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 border-b border-stone-200/70" style={{ background: "rgba(250,248,245,0.92)", backdropFilter: "blur(16px)" }}>
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <img
               src={wabiLogo}
               alt="Wabi"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm shrink-0 border border-slate-200"
             />
             <div className="min-w-0">
-              <span className="font-normal uppercase tracking-wider text-xs sm:text-base text-stone-900 block leading-none truncate">
+              <span className="font-semibold uppercase tracking-wider text-xs sm:text-base text-slate-900 block leading-none truncate group-hover:text-[#0D4F80] transition-colors">
                 Wabi Career Guidance
               </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-stone-400 tracking-widest uppercase block mt-0.5 truncate">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 tracking-widest uppercase block mt-0.5 truncate">
                 Career Counselling
               </span>
             </div>
@@ -254,7 +254,7 @@ const RoadmapForm = () => {
 
           <Link
             to="/"
-            className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all shadow-2xs shrink-0"
+            className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F2B4A] px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 transition-all shadow-2xs shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Home</span>
@@ -264,11 +264,11 @@ const RoadmapForm = () => {
 
       {/* ─── FORM CONTENT ──────────────────────────────────────────────────── */}
       <div className="relative overflow-hidden py-6 sm:py-10 px-4 sm:px-6 flex-1">
-        {/* Warm ambient background glow */}
+        {/* Atmospheric background glow */}
         <div
           className="absolute inset-0 -z-10 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 70% 50% at 50% 0%, #E8DFD0 0%, transparent 70%)",
+            background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(13, 79, 128, 0.08) 0%, transparent 70%)",
           }}
         />
 
@@ -277,86 +277,73 @@ const RoadmapForm = () => {
           {/* Header (Compact) */}
           <div className="text-center mb-6 space-y-2">
             {rawCounsellor ? (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11.5px] font-bold tracking-wider" style={{ background: "#F0EBE1", color: "#4A3B32", border: "1px solid #C9A97A" }}>
-                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#7C5C3E" }} />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11.5px] font-bold tracking-wider bg-[#EEF5FA] text-[#0F2B4A] border border-[#D6E6F5]">
+                <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-[#0D9488]" />
                 <span>Counsellor:</span>
-                <span className="font-mono text-[#7C5C3E] font-extrabold">{rawCounsellor}</span>
+                <span className="font-mono text-[#0D4F80] font-extrabold">{rawCounsellor}</span>
               </div>
             ) : (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase" style={{ background: "#F0EBE1", color: "#78645A", border: "1px solid #DDD3C5" }}>
-                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#B5956A" }} />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-white text-[#0D4F80] border border-slate-200 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-[#0D9488]" />
                 Structured Pathway &amp; 4-Circle Evaluation
               </div>
             )}
             
             <h1
-              className="font-extrabold leading-tight tracking-tight"
-              style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.3rem)", color: "#1C1917" }}
+              className="font-display font-semibold leading-tight tracking-tight text-[#0F172A]"
+              style={{ fontSize: "clamp(1.7rem, 3.5vw, 2.4rem)" }}
             >
               Career Roadmap &amp;{" "}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #B5956A 0%, #7C5C3E 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
+              <span className="italic font-medium bg-gradient-to-r from-[#0D4F80] to-[#0D9488] bg-clip-text text-transparent">
                 Fit Check
               </span>
             </h1>
             
-            <p className="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-medium" style={{ color: "#6B5E53" }}>
+            <p className="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-medium text-slate-600">
               Enter student details and choose your career goal to view step-by-step stream choices, entrance exam timelines, and honest fit evaluations.
             </p>
           </div>
 
           {/* Form Card (Wide 2-Column Layout) */}
-          <div
-            className="rounded-3xl p-5 sm:p-7 shadow-sm transition-all"
-            style={{ background: "#F5F1EC", border: "1.5px solid #E0D6CA" }}
-          >
+          <div className="rounded-3xl p-5 sm:p-7 shadow-sm transition-all bg-white border border-slate-200/90">
             <form onSubmit={handleSubmit} className="grid lg:grid-cols-12 gap-6 items-start">
               
               {/* Left Column: Student Details Box */}
-              <div
-                className="lg:col-span-5 rounded-2xl p-4 sm:p-5 space-y-3.5"
-                style={{ background: "#F0EBE1", border: "1px solid #DDD3C5" }}
-              >
-                <div className="text-xs font-bold uppercase tracking-wider flex items-center justify-between" style={{ color: "#7C5C3E" }}>
+              <div className="lg:col-span-5 rounded-2xl p-4 sm:p-5 space-y-3.5 bg-[#F1F5F9]/80 border border-slate-200/80">
+                <div className="text-xs font-bold uppercase tracking-wider flex items-center justify-between text-[#0D4F80]">
                   <span className="flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5" style={{ color: "#B5956A" }} />
+                    <User className="w-3.5 h-3.5 text-[#0D9488]" />
                     Student Profile
                   </span>
-                  <span className="text-[10px] text-stone-400 font-normal">All fields required</span>
+                  <span className="text-[10px] text-slate-400 font-normal">All fields required</span>
                 </div>
 
                 <div className="space-y-3">
                   {/* Full Name */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-900">
-                      Student Name <span className="text-amber-800">*</span>
+                    <label className="text-xs font-bold text-slate-900">
+                      Student Name <span className="text-[#0D9488]">*</span>
                     </label>
                     <Input
                       type="text"
                       placeholder="e.g. Rahul Sharma"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                      className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                     />
                   </div>
 
                   {/* Class / Education Level & Section Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-900">
-                        Current Class / Stage <span className="text-amber-800">*</span>
+                      <label className="text-xs font-bold text-slate-900">
+                        Current Class / Stage <span className="text-[#0D9488]">*</span>
                       </label>
                       <Select
                         value={form.currentClass}
                         onValueChange={(v) => setForm({ ...form, currentClass: v })}
                       >
-                        <SelectTrigger className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900">
+                        <SelectTrigger className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]">
                           <SelectValue placeholder="Select current class" />
                         </SelectTrigger>
                         <SelectContent>
@@ -370,7 +357,7 @@ const RoadmapForm = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-stone-900">
+                      <label className="text-xs font-bold text-slate-900">
                         Section
                       </label>
                       {customisation?.sections && customisation.sections.length > 0 ? (
@@ -378,7 +365,7 @@ const RoadmapForm = () => {
                           value={form.section || ""}
                           onValueChange={(v) => setForm({ ...form, section: v })}
                         >
-                          <SelectTrigger className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900">
+                          <SelectTrigger className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]">
                             <SelectValue placeholder="Select section" />
                           </SelectTrigger>
                           <SelectContent>
@@ -395,7 +382,7 @@ const RoadmapForm = () => {
                           placeholder="e.g. A, B or C"
                           value={form.section || ""}
                           onChange={(e) => setForm({ ...form, section: e.target.value })}
-                          className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                          className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                         />
                       )}
                     </div>
@@ -403,8 +390,8 @@ const RoadmapForm = () => {
 
                   {/* School / College Name */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-900">
-                      School / College Name <span className="text-amber-800">*</span>
+                    <label className="text-xs font-bold text-slate-900">
+                      School / College Name <span className="text-[#0D9488]">*</span>
                     </label>
                     {customisation?.school_names && customisation.school_names.length > 0 ? (
                       <div className="space-y-2">
@@ -420,7 +407,7 @@ const RoadmapForm = () => {
                             }
                           }}
                         >
-                          <SelectTrigger className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900">
+                          <SelectTrigger className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]">
                             <SelectValue placeholder="Select your school / college" />
                           </SelectTrigger>
                           <SelectContent>
@@ -438,7 +425,7 @@ const RoadmapForm = () => {
                             placeholder="Enter your school or college name"
                             value={form.school}
                             onChange={(e) => setForm({ ...form, school: e.target.value })}
-                            className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                            className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                             autoFocus
                           />
                         )}
@@ -449,36 +436,36 @@ const RoadmapForm = () => {
                         placeholder="e.g. ZP High School, Kakinada"
                         value={form.school}
                         onChange={(e) => setForm({ ...form, school: e.target.value })}
-                        className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                        className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                       />
                     )}
                   </div>
 
                   {/* Location */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-900">
-                      Location / City <span className="text-amber-800">*</span>
+                    <label className="text-xs font-bold text-slate-900">
+                      Location / City <span className="text-[#0D9488]">*</span>
                     </label>
                     <Input
                       type="text"
                       placeholder="e.g. Kakinada, Andhra Pradesh"
                       value={form.location}
                       onChange={(e) => setForm({ ...form, location: e.target.value })}
-                      className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                      className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                     />
                   </div>
 
                   {/* Phone Number */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-900">
-                      Phone Number <span className="text-amber-800">*</span>
+                    <label className="text-xs font-bold text-slate-900">
+                      Phone Number <span className="text-[#0D9488]">*</span>
                     </label>
                     <Input
                       type="tel"
                       placeholder="e.g. 9876543210"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                      className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                     />
                   </div>
                 </div>
@@ -487,11 +474,11 @@ const RoadmapForm = () => {
               {/* Right Column: Career Goal Selection & Submit */}
               <div className="lg:col-span-7 space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                    <Briefcase className="w-3.5 h-3.5" style={{ color: "#B5956A" }} />
-                    Select Your Career Goal <span className="text-amber-800">*</span>
+                  <label className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                    <Briefcase className="w-3.5 h-3.5 text-[#0D9488]" />
+                    Select Your Career Goal <span className="text-[#0D9488]">*</span>
                   </label>
-                  <span className="text-[10.5px] font-semibold text-stone-500 uppercase tracking-wider">
+                  <span className="text-[10.5px] font-semibold text-slate-500 uppercase tracking-wider">
                     {DEFAULT_CAREER_OPTIONS.length} Curated Blueprints
                   </span>
                 </div>
@@ -508,16 +495,11 @@ const RoadmapForm = () => {
                         onClick={() => handleSelectDefault(opt)}
                         className={`flex items-center gap-2 p-2 sm:p-2.5 min-h-[40px] rounded-xl border text-left transition-all cursor-pointer select-none relative ${
                           isSelected
-                            ? "shadow-sm scale-[1.01]"
+                            ? "bg-[#0F2B4A] text-white border-[#0F2B4A] shadow-sm scale-[1.01]"
                             : isNotDecided
-                            ? "hover:scale-[1.01] shadow-2xs"
-                            : "hover:scale-[1.01]"
+                            ? "bg-[#EEF5FA] text-[#0D4F80] border-[#D6E6F5] hover:scale-[1.01] shadow-2xs"
+                            : "bg-[#F8FAFC] text-slate-800 border-slate-200 hover:border-[#0D4F80]/50 hover:scale-[1.01]"
                         }`}
-                        style={{
-                          background: isSelected ? "#1C1917" : isNotDecided ? "#FDF8F0" : "#FAF8F5",
-                          color: isSelected ? "#FAF8F5" : isNotDecided ? "#7C5C3E" : "#2E2520",
-                          borderColor: isSelected ? "#1C1917" : isNotDecided ? "#C9A97A" : "#E0D6CA",
-                        }}
                       >
                         <span className="text-sm sm:text-base shrink-0">{opt.icon}</span>
                         <div className="flex-1 min-w-0 flex items-center justify-between gap-1">
@@ -525,12 +507,12 @@ const RoadmapForm = () => {
                             {opt.label}
                           </span>
                           {isNotDecided && !isSelected && (
-                            <span className="text-[8.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0 border border-amber-300/70">
+                            <span className="text-[8.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-white text-[#0D4F80] shrink-0 border border-[#D6E6F5]">
                               Guide
                             </span>
                           )}
                         </div>
-                        {isSelected && <Check className="w-3 h-3 shrink-0" style={{ color: "#C9A97A" }} />}
+                        {isSelected && <Check className="w-3 h-3 shrink-0 text-[#5EEAD4]" />}
                       </button>
                     );
                   })}
@@ -538,7 +520,7 @@ const RoadmapForm = () => {
 
                 {/* Custom Goal Input */}
                 <div className="pt-1 space-y-1.5">
-                  <div className="text-[11px] font-semibold" style={{ color: "#7C6C62" }}>
+                  <div className="text-[11px] font-semibold text-slate-500">
                     Or enter another custom career direction:
                   </div>
                   <Input
@@ -546,31 +528,27 @@ const RoadmapForm = () => {
                     placeholder="e.g. Data Scientist, Civil Judge, Commercial Diver, Animator..."
                     value={form.careerGoal}
                     onChange={(e) => handleCustomGoalChange(e.target.value)}
-                    className="h-10 rounded-xl border-[#D5C9BE] text-xs sm:text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                    className="h-10 rounded-xl border-slate-200 text-xs sm:text-sm bg-white font-medium focus:border-[#0F2B4A] focus:ring-[#0F2B4A]"
                   />
 
                   {/* Dynamic Book Session Banner if Custom Career entered */}
                   {isCustomCareer && (
-                    <div
-                      className="p-3 rounded-2xl border transition-all animate-fade-in flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 shadow-2xs"
-                      style={{ background: "#F0EBE1", borderColor: "#C9A97A" }}
-                    >
+                    <div className="p-3 rounded-2xl border transition-all animate-fade-in flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 shadow-2xs bg-[#EEF5FA] border-[#D6E6F5]">
                       <div className="space-y-0.5">
-                        <div className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+                        <div className="text-xs font-bold text-[#0F2B4A] flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
                           Exploring "{form.careerGoal}"?
                         </div>
-                        <p className="text-[11px] text-stone-600 leading-tight">
+                        <p className="text-[11px] text-slate-600 leading-tight">
                           Book a 1-on-1 session with our certified counsellors to get deeper personalized insights on this pathway.
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={handleOpenBookingModal}
-                        className="shrink-0 px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer shadow-sm hover:shadow transition-all flex items-center gap-1.5 active:scale-95"
-                        style={{ background: "#1C1917", color: "#FAF8F5" }}
+                        className="shrink-0 px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer shadow-sm hover:shadow transition-all flex items-center gap-1.5 active:scale-95 bg-[#0F2B4A] text-white hover:bg-[#163B63]"
                       >
-                        <Calendar className="w-3.5 h-3.5 text-[#C9A97A]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#5EEAD4]" />
                         Book Guidance Session
                       </button>
                     </div>
@@ -581,14 +559,13 @@ const RoadmapForm = () => {
                 <button
                   type="submit"
                   disabled={isCustomCareer}
-                  className={`w-full rounded-2xl h-11 sm:h-12 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 mt-2 ${
+                  className={`w-full rounded-2xl h-11 sm:h-12 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 mt-2 bg-[#0F2B4A] text-white hover:bg-[#163B63] ${
                     isCustomCareer
                       ? "opacity-40 cursor-not-allowed"
                       : "cursor-pointer shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
                   }`}
-                  style={{ background: "#1C1917", color: "#FAF8F5" }}
                 >
-                  <Sparkles className="w-4 h-4" style={{ color: "#C9A97A" }} />
+                  <Sparkles className="w-4 h-4 text-[#5EEAD4]" />
                   {isCustomCareer ? "Book a Guidance Session for this career ↑" : "Generate Learning Roadmap & Fit Report"}
                 </button>
               </div>
@@ -601,17 +578,17 @@ const RoadmapForm = () => {
 
       {/* ─── BOOK COUNSELLING SESSION MODAL (MOBILE-OPTIMIZED) ─────────────── */}
       <Dialog open={isBookingOpen} onOpenChange={setIsBookingOpen}>
-        <DialogContent className="max-w-md w-[92vw] sm:w-full max-h-[88vh] overflow-y-auto bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-zinc-200 shadow-2xl">
+        <DialogContent className="max-w-md w-[92vw] sm:w-full max-h-[88vh] overflow-y-auto bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-2xl">
           <DialogHeader className="text-left space-y-0.5 pb-1">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7E6A2E] uppercase tracking-wider">
-              <Sparkles className="w-3 h-3 text-black" />
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0D4F80] uppercase tracking-wider">
+              <Sparkles className="w-3 h-3 text-[#0D9488]" />
               Wabi Career Mentorship
             </div>
-            <DialogTitle className="text-lg sm:text-xl font-extrabold text-zinc-950">
+            <DialogTitle className="text-lg sm:text-xl font-extrabold text-slate-900">
               Book a Career Guidance Session
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-500">
-              Get personalized 1-on-1 guidance for <strong className="text-zinc-900">{form.careerGoal || "your career direction"}</strong>.
+            <DialogDescription className="text-xs text-slate-500">
+              Get personalized 1-on-1 guidance for <strong className="text-slate-900">{form.careerGoal || "your career direction"}</strong>.
             </DialogDescription>
           </DialogHeader>
 
@@ -620,15 +597,15 @@ const RoadmapForm = () => {
               <div className="w-10 h-10 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-extrabold text-zinc-950">Thank You, {bookingData.name || "Student"}!</h4>
-              <p className="text-xs text-zinc-600 max-w-xs mx-auto leading-relaxed">
+              <h4 className="text-base font-extrabold text-slate-900">Thank You, {bookingData.name || "Student"}!</h4>
+              <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
                 We have received your guidance request for <strong>{form.careerGoal}</strong>. Our counselor will contact you at <strong>{bookingData.phone}</strong> shortly.
               </p>
               <div className="pt-2">
                 <Button
                   type="button"
                   onClick={() => setIsBookingOpen(false)}
-                  className="bg-black text-white rounded-xl px-5 h-9 text-xs font-bold cursor-pointer"
+                  className="bg-[#0F2B4A] hover:bg-[#163B63] text-white rounded-xl px-5 h-9 text-xs font-bold cursor-pointer"
                 >
                   Done
                 </Button>
@@ -638,7 +615,7 @@ const RoadmapForm = () => {
             <form onSubmit={handleConfirmBooking} className="space-y-2.5 pt-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="space-y-0.5">
-                  <label className="text-[11px] font-bold text-zinc-800">Student Name *</label>
+                  <label className="text-[11px] font-bold text-slate-800">Student Name *</label>
                   <Input
                     required
                     value={bookingData.name}
@@ -648,7 +625,7 @@ const RoadmapForm = () => {
                   />
                 </div>
                 <div className="space-y-0.5">
-                  <label className="text-[11px] font-bold text-zinc-800">Phone Number *</label>
+                  <label className="text-[11px] font-bold text-slate-800">Phone Number *</label>
                   <Input
                     required
                     type="tel"
@@ -662,7 +639,7 @@ const RoadmapForm = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div className="space-y-0.5">
-                  <label className="text-[11px] font-bold text-zinc-800">Current Class</label>
+                  <label className="text-[11px] font-bold text-slate-800">Current Class</label>
                   <Input
                     value={bookingData.currentClass}
                     onChange={(e) => setBookingData({ ...bookingData, currentClass: e.target.value })}
@@ -671,7 +648,7 @@ const RoadmapForm = () => {
                   />
                 </div>
                 <div className="space-y-0.5">
-                  <label className="text-[11px] font-bold text-zinc-800">Location / City</label>
+                  <label className="text-[11px] font-bold text-slate-800">Location / City</label>
                   <Input
                     value={bookingData.location}
                     onChange={(e) => setBookingData({ ...bookingData, location: e.target.value })}
@@ -682,7 +659,7 @@ const RoadmapForm = () => {
               </div>
 
               <div className="space-y-0.5">
-                <label className="text-[11px] font-bold text-zinc-800">School / College Name</label>
+                <label className="text-[11px] font-bold text-slate-800">School / College Name</label>
                 <Input
                   value={bookingData.school}
                   onChange={(e) => setBookingData({ ...bookingData, school: e.target.value })}
@@ -692,7 +669,7 @@ const RoadmapForm = () => {
               </div>
 
               <div className="space-y-0.5">
-                <label className="text-[11px] font-bold text-zinc-800">Any specific question or doubt?</label>
+                <label className="text-[11px] font-bold text-slate-800">Any specific question or doubt?</label>
                 <Input
                   value={bookingData.query}
                   onChange={(e) => setBookingData({ ...bookingData, query: e.target.value })}
@@ -720,9 +697,9 @@ const RoadmapForm = () => {
                 <Button
                   type="submit"
                   disabled={isBookingSubmitting}
-                  className="bg-black text-white hover:bg-zinc-800 rounded-xl h-9 px-4 text-xs font-bold shadow cursor-pointer disabled:opacity-50"
+                  className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl h-9 px-4 text-xs font-bold shadow cursor-pointer disabled:opacity-50"
                 >
-                  <Send className="w-3 h-3 mr-1.5" />
+                  <Send className="w-3 h-3 mr-1.5 text-[#5EEAD4]" />
                   {isBookingSubmitting ? "Checking & Submitting..." : "Confirm Booking Request"}
                 </Button>
               </div>
@@ -732,14 +709,14 @@ const RoadmapForm = () => {
       </Dialog>
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
-      <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-5 text-xs font-semibold text-stone-500">
-          <ContactUsSection variant="warm" />
-          <div className="pt-4 border-t border-[#E0D6CA] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-5 text-xs font-semibold text-slate-500">
+          <ContactUsSection variant="light" />
+          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
             <div className="flex items-center gap-4">
-              <Link to="/" className="hover:text-stone-900 transition-colors">Home</Link>
-              <Link to="/form" className="hover:text-stone-900 transition-colors">AI Career Test</Link>
+              <Link to="/" className="hover:text-[#0F2B4A] transition-colors">Home</Link>
+              <Link to="/form" className="hover:text-[#0F2B4A] transition-colors">AI Career Test</Link>
             </div>
           </div>
         </div>

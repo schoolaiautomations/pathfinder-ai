@@ -140,7 +140,7 @@ function triggerConfetti(canvas: HTMLCanvasElement | null) {
     alpha: number;
   }> = [];
 
-  const colors = ["#C9A97A", "#1C1917", "#10B981", "#3B82F6", "#F59E0B", "#8B5CF6"];
+  const colors = ["#5EEAD4", "#0F2B4A", "#10B981", "#0D4F80", "#38BDF8", "#0D9488"];
 
   for (let i = 0; i < 90; i++) {
     particles.push({
@@ -347,16 +347,16 @@ export default function CareerGamePage() {
 
   // Rank title tailored for school students
   const getRankBadge = () => {
-    if (score >= 900) return { title: `Master of ${game.title}!`, badge: "🏆 Roadmap Master", color: "bg-[#1C1917] text-[#C9A97A]" };
-    if (score >= 700) return { title: `High-Potential Future Specialist!`, badge: "💡 Super Clear Pathway", color: "bg-stone-900 text-[#C9A97A]" };
+    if (score >= 900) return { title: `Master of ${game.title}!`, badge: "🏆 Roadmap Master", color: "bg-[#0F2B4A] text-[#5EEAD4]" };
+    if (score >= 700) return { title: `High-Potential Future Specialist!`, badge: "💡 Super Clear Pathway", color: "bg-[#0F2B4A] text-[#5EEAD4]" };
     if (score >= 500) return { title: `Promising Aspirant in the Making!`, badge: "👍 Good Roadmap Knowledge", color: "bg-emerald-900 text-emerald-100" };
-    return { title: "Career Explorer (Great Beginning!)", badge: "📖 Ready to Learn", color: "bg-stone-800 text-stone-200" };
+    return { title: "Career Explorer (Great Beginning!)", badge: "📖 Ready to Learn", color: "bg-slate-800 text-slate-200" };
   };
 
   const rank = getRankBadge();
 
   return (
-    <main className="min-h-screen font-sans text-stone-900 relative overflow-x-hidden flex flex-col" style={{ background: "#FAF8F5" }}>
+    <main className="min-h-screen font-sans text-slate-900 relative overflow-x-hidden flex flex-col bg-[#F8FAFC]">
       {/* ── Background School Logo Watermark across Quiz ── */}
       {verifiedSchool?.logo_url && (
         <div
@@ -377,11 +377,8 @@ export default function CareerGamePage() {
         className="fixed inset-0 pointer-events-none z-50 w-full h-full"
       />
 
-      {/* ─── Top Navbar (Website Warm Theme) ─────────────────────────────────── */}
-      <header
-        className="sticky top-0 z-40 border-b border-stone-200/80"
-        style={{ background: "rgba(250,248,245,0.92)", backdropFilter: "blur(16px)" }}
-      >
+      {/* ─── Top Navbar ──────────────────────────────────────────────────────── */}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className={`w-full mx-auto px-4 sm:px-6 h-16 flex items-center justify-between transition-all ${
           gameMode === "lobby" ? "max-w-7xl" : "max-w-4xl"
         }`}>
@@ -389,7 +386,7 @@ export default function CareerGamePage() {
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-stone-200 text-stone-700 hover:text-stone-900 text-xs font-bold transition-all shadow-2xs hover:bg-stone-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-[#0F2B4A] text-xs font-bold transition-all shadow-2xs hover:bg-slate-50 cursor-pointer"
               title="Go Back"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -397,7 +394,7 @@ export default function CareerGamePage() {
             </button>
 
             {verifiedSchool?.logo_url && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-stone-200 shadow-2xs">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-slate-200 shadow-2xs">
                 <img
                   src={verifiedSchool.logo_url}
                   alt={verifiedSchool.school_name || verifiedSchool.school_id}
@@ -410,15 +407,15 @@ export default function CareerGamePage() {
               <button
                 type="button"
                 onClick={handleBack}
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#F5F1EC] border border-[#E0D6CA] text-xs font-bold text-stone-800 hover:bg-stone-200/60 cursor-pointer transition-colors"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-xs font-bold text-[#0F2B4A] hover:bg-[#DCEBFA] cursor-pointer transition-colors"
               >
-                <Gamepad2 className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <Gamepad2 className="w-3.5 h-3.5 text-[#0D4F80]" />
                 <span>Switch Career</span>
               </button>
             ) : (
-              <div className="flex items-center gap-2 pl-2 border-l border-stone-300">
-                <Gamepad2 className="w-5 h-5 text-[#7C5C3E]" />
-                <span className="text-xs sm:text-sm font-extrabold text-stone-900 tracking-wide">
+              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+                <Gamepad2 className="w-5 h-5 text-[#0D4F80]" />
+                <span className="text-xs sm:text-sm font-extrabold text-slate-900 tracking-wide">
                   Career Roadmap Quiz (For Classes 8th–10th)
                 </span>
               </div>
@@ -436,8 +433,8 @@ export default function CareerGamePage() {
 
             {/* Score Pill */}
             {gameMode === "playing" && (
-              <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-stone-900 text-[#FAF8F5] text-xs font-black shadow-2xs">
-                <Zap className="w-3.5 h-3.5 text-[#C9A97A] fill-current" />
+              <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0F2B4A] text-white text-xs font-black shadow-2xs">
+                <Zap className="w-3.5 h-3.5 text-[#5EEAD4] fill-current" />
                 <span>{score} pts</span>
               </div>
             )}
@@ -446,10 +443,10 @@ export default function CareerGamePage() {
             <button
               type="button"
               onClick={() => setSoundOn(!soundOn)}
-              className="p-2 rounded-xl bg-white border border-stone-200 text-stone-600 hover:text-stone-900 cursor-pointer transition-colors shadow-2xs"
+              className="p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#0F2B4A] cursor-pointer transition-colors shadow-2xs"
               title={soundOn ? "Mute Game Audio" : "Unmute Game Audio"}
             >
-              {soundOn ? <Volume2 className="w-4 h-4 text-emerald-600" /> : <VolumeX className="w-4 h-4 text-stone-400" />}
+              {soundOn ? <Volume2 className="w-4 h-4 text-[#0D9488]" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
             </button>
           </div>
         </div>
@@ -467,16 +464,16 @@ export default function CareerGamePage() {
           <div className="space-y-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Hero Banner */}
             <div className="text-center space-y-3 max-w-2xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-                <Gamepad2 className="w-3.5 h-3.5 text-[#C9A97A]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0F2B4A] text-white">
+                <Gamepad2 className="w-3.5 h-3.5 text-[#5EEAD4]" />
                 Career Roadmap Game &bull; Classes 8th, 9th &amp; 10th
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 Pick Your Career Quiz!
               </h1>
 
-              <p className="text-xs sm:text-base text-stone-600 font-medium leading-relaxed">
+              <p className="text-xs sm:text-base text-slate-600 font-medium leading-relaxed">
                 Step into a school student's shoes! Make the right decisions: pick intermediate streams, understand course years, choose key school subjects, and build real skills!
               </p>
             </div>
@@ -490,21 +487,21 @@ export default function CareerGamePage() {
                     key={trk.id}
                     className={`rounded-3xl border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${
                       isReady
-                        ? "bg-white border-stone-900 shadow-md hover:shadow-xl hover:-translate-y-1 cursor-pointer"
-                        : "bg-[#F5F1EC]/70 border-[#E0D6CA] opacity-65"
+                        ? "bg-white border-slate-200 hover:border-[#0D4F80] shadow-sm hover:shadow-xl hover:-translate-y-1 cursor-pointer"
+                        : "bg-slate-100/80 border-slate-200 opacity-65"
                     }`}
                     onClick={() => isReady && handleStartCareerQuiz(trk.id)}
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-[#F5F1EC] border border-[#E0D6CA] inline-block">
+                        <span className="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] inline-block">
                           {trk.icon}
                         </span>
                         <span
                           className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
                             isReady
-                              ? "bg-stone-900 text-[#FAF8F5] border-stone-900"
-                              : "bg-stone-100 border-stone-200 text-stone-500"
+                              ? "bg-[#0F2B4A] text-white border-[#0F2B4A]"
+                              : "bg-slate-100 border-slate-200 text-slate-500"
                           }`}
                         >
                           {trk.badge}
@@ -512,30 +509,30 @@ export default function CareerGamePage() {
                       </div>
 
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#7C5C3E]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">
                           {trk.targetAudience}
                         </span>
-                        <h3 className="text-base sm:text-lg font-extrabold text-stone-900 leading-snug">
+                        <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                           {trk.title}
                         </h3>
                       </div>
                     </div>
 
-                    <div className="pt-5 mt-4 border-t border-stone-100 flex items-center justify-between">
-                      <span className="text-xs text-stone-500 font-semibold font-mono">
+                    <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
+                      <span className="text-xs text-slate-500 font-semibold font-mono">
                         {trk.questionsCount} Roadmap Steps
                       </span>
 
                       {isReady ? (
                         <button
                           type="button"
-                          className="px-4 py-2 rounded-xl text-xs font-black bg-[#1C1917] text-[#FAF8F5] hover:bg-stone-800 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
+                          className="px-4 py-2 rounded-xl text-xs font-black bg-[#0F2B4A] text-white hover:bg-[#163B63] shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
                         >
                           <span>Start Quiz</span>
-                          <Play className="w-3 h-3 fill-current text-[#C9A97A]" />
+                          <Play className="w-3 h-3 fill-current text-[#5EEAD4]" />
                         </button>
                       ) : (
-                        <div className="flex items-center gap-1 text-[11px] text-stone-400 font-medium">
+                        <div className="flex items-center gap-1 text-[11px] text-slate-400 font-medium">
                           <Lock className="w-3 h-3" />
                           <span>Locked</span>
                         </div>
@@ -555,43 +552,43 @@ export default function CareerGamePage() {
           <div className="space-y-3.5 sm:space-y-5 animate-in fade-in zoom-in-95 duration-200">
             {/* Roadmap Level Header */}
             <div className="space-y-1.5 sm:space-y-2">
-              <div className="flex flex-wrap items-center justify-between text-[11px] sm:text-xs font-bold text-stone-700 gap-1.5">
+              <div className="flex flex-wrap items-center justify-between text-[11px] sm:text-xs font-bold text-slate-700 gap-1.5">
                 <span className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="px-2 py-0.5 rounded-md bg-stone-900 text-[#FAF8F5] font-mono text-[10px] sm:text-[11px]">
+                  <span className="px-2 py-0.5 rounded-md bg-[#0F2B4A] text-[#5EEAD4] font-mono text-[10px] sm:text-[11px]">
                     {question.roadmapStage}
                   </span>
-                  <span className="text-stone-500">Step {currentIdx + 1} of {totalQ}</span>
+                  <span className="text-slate-500">Step {currentIdx + 1} of {totalQ}</span>
                 </span>
-                <span className="text-stone-900 font-mono font-extrabold text-[11px] sm:text-xs">
+                <span className="text-[#0F2B4A] font-mono font-extrabold text-[11px] sm:text-xs">
                   {Math.round(((currentIdx + 1) / totalQ) * 100)}% Roadmap Explored
                 </span>
               </div>
 
               {/* Progress Segment Bar */}
-              <div className="w-full bg-stone-200 rounded-full h-1.5 sm:h-2 overflow-hidden p-0.5 border border-stone-300">
+              <div className="w-full bg-slate-200 rounded-full h-1.5 sm:h-2 overflow-hidden p-0.5 border border-slate-300">
                 <div
-                  className="bg-stone-900 h-full rounded-full transition-all duration-500 ease-out shadow-sm"
+                  className="bg-gradient-to-r from-[#0D4F80] to-[#0D9488] h-full rounded-full transition-all duration-500 ease-out shadow-sm"
                   style={{ width: `${((currentIdx + 1) / totalQ) * 100}%` }}
                 />
               </div>
             </div>
 
             {/* Question Card Box */}
-            <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#E5DDD2] shadow-sm p-3.5 sm:p-6 space-y-3 sm:space-y-4 relative overflow-hidden">
+            <div className="rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm p-3.5 sm:p-6 space-y-3 sm:space-y-4 relative overflow-hidden">
               {/* Category Pill & XP */}
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold border bg-[#F5F1EC] text-stone-800 border-[#E0D6CA]">
-                  <Milestone className="w-3 h-3 text-[#7C5C3E]" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold border bg-[#EEF5FA] text-[#0F2B4A] border-[#D6E6F5]">
+                  <Milestone className="w-3 h-3 text-[#0D9488]" />
                   {question.category}
                 </span>
 
-                <span className="text-[10px] sm:text-xs text-stone-900 font-bold font-mono bg-stone-100 px-2 py-0.5 rounded-md border border-stone-200">
+                <span className="text-[10px] sm:text-xs text-[#0D4F80] font-bold font-mono bg-[#EEF5FA] px-2 py-0.5 rounded-md border border-[#D6E6F5]">
                   +100 XP
                 </span>
               </div>
 
               {/* Question Text */}
-              <h2 className="text-sm sm:text-lg font-extrabold text-stone-900 leading-snug">
+              <h2 className="text-sm sm:text-lg font-extrabold text-slate-900 leading-snug">
                 {question.question}
               </h2>
 
@@ -602,8 +599,8 @@ export default function CareerGamePage() {
                   const isSelected = selectedOption === oIdx;
                   const isCorrect = oIdx === question.correctIndex;
 
-                  let cardStyle = "bg-white hover:bg-[#FAF8F5] border-[#E5DDD2] hover:border-stone-400 text-stone-800 shadow-2xs hover:scale-[1.01]";
-                  let badgeStyle = "bg-[#F5F1EC] text-stone-700 border border-[#E0D6CA]";
+                  let cardStyle = "bg-white hover:bg-[#F8FAFC] border-slate-200 hover:border-[#0D4F80] text-slate-800 shadow-2xs hover:scale-[1.01]";
+                  let badgeStyle = "bg-[#EEF5FA] text-[#0F2B4A] border border-[#D6E6F5]";
 
                   if (isAnswered) {
                     if (isCorrect) {
@@ -613,8 +610,8 @@ export default function CareerGamePage() {
                       cardStyle = "bg-rose-50 border-rose-400 text-rose-950";
                       badgeStyle = "bg-rose-600 text-white border-rose-600";
                     } else {
-                      cardStyle = "bg-stone-50 border-stone-200 text-stone-400 opacity-60";
-                      badgeStyle = "bg-stone-100 text-stone-400";
+                      cardStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                      badgeStyle = "bg-slate-100 text-slate-400";
                     }
                   }
 
@@ -646,7 +643,7 @@ export default function CareerGamePage() {
                           </div>
                         )}
                         {opt.badge && (
-                          <span className="inline-block text-[9.5px] sm:text-[10px] font-bold text-stone-600 bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200">
+                          <span className="inline-block text-[9.5px] sm:text-[10px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
                             {opt.badge}
                           </span>
                         )}
@@ -677,12 +674,12 @@ export default function CareerGamePage() {
                         </>
                       )}
                     </div>
-                    <p className="text-[11.5px] sm:text-xs leading-relaxed text-stone-800 font-medium">
+                    <p className="text-[11.5px] sm:text-xs leading-relaxed text-slate-800 font-medium">
                       {question.explanation}
                     </p>
 
-                    <div className="mt-2 pt-2 border-t border-stone-200 flex items-start gap-1.5 text-[11px] sm:text-xs text-stone-700 font-medium">
-                      <Sparkles className="w-3.5 h-3.5 text-[#7C5C3E] shrink-0 mt-0.5" />
+                    <div className="mt-2 pt-2 border-t border-slate-200 flex items-start gap-1.5 text-[11px] sm:text-xs text-slate-700 font-medium">
+                      <Sparkles className="w-3.5 h-3.5 text-[#0D4F80] shrink-0 mt-0.5" />
                       <span><strong>Student Pro Tip: </strong>{question.proTip}</span>
                     </div>
                   </div>
@@ -692,10 +689,10 @@ export default function CareerGamePage() {
                     <button
                       type="button"
                       onClick={handleNextQuestion}
-                      className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm bg-[#1C1917] hover:bg-stone-800 text-[#FAF8F5] shadow-md transition-all hover:scale-102 active:scale-98 cursor-pointer flex items-center gap-1.5"
+                      className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm bg-[#0F2B4A] hover:bg-[#163B63] text-white shadow-md transition-all hover:scale-102 active:scale-98 cursor-pointer flex items-center gap-1.5"
                     >
                       <span>{currentIdx + 1 < totalQ ? "Next Roadmap Step" : "See Final Score"}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#C9A97A]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5EEAD4]" />
                     </button>
                   </div>
                 </div>
@@ -708,70 +705,70 @@ export default function CareerGamePage() {
         {/* VIEW C: GAME OVER / CELEBRATION RESULT VIEW                           */}
         {/* ══════════════════════════════════════════════════════════════════════ */}
         {gameMode === "finished" && (
-          <div className="rounded-3xl bg-white border border-[#E5DDD2] shadow-xl p-6 sm:p-10 text-center space-y-8 animate-in zoom-in-95 duration-300 relative overflow-hidden">
+          <div className="rounded-3xl bg-white border border-slate-200 shadow-xl p-6 sm:p-10 text-center space-y-8 animate-in zoom-in-95 duration-300 relative overflow-hidden">
             {/* Trophy Icon */}
             <div className="relative w-28 h-28 mx-auto flex items-center justify-center">
-              <div className="w-24 h-24 rounded-3xl bg-[#1C1917] flex items-center justify-center shadow-lg">
-                <Trophy className="w-12 h-12 text-[#C9A97A] animate-bounce" />
+              <div className="w-24 h-24 rounded-3xl bg-[#0F2B4A] flex items-center justify-center shadow-lg">
+                <Trophy className="w-12 h-12 text-[#5EEAD4] animate-bounce" />
               </div>
             </div>
 
             {/* Score & Rank Header */}
             <div className="space-y-3 max-w-lg mx-auto">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-stone-900 text-[#C9A97A] shadow-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#0F2B4A] text-[#5EEAD4] shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
                 {rank.badge}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight">
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
                 {rank.title}
               </h1>
 
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
                 Awesome work! You completed the {game.title}. Here is how well you understand the pathway:
               </p>
             </div>
 
             {/* Score Highlights Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-w-xl mx-auto">
-              <div className="p-4 rounded-2xl bg-[#F5F1EC] border border-[#E0D6CA] space-y-1">
-                <span className="text-[10px] font-bold text-stone-500 uppercase">Roadmap Score</span>
-                <div className="text-2xl sm:text-3xl font-black text-stone-900 font-mono">
+              <div className="p-4 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] space-y-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">Roadmap Score</span>
+                <div className="text-2xl sm:text-3xl font-black text-[#0F2B4A] font-mono">
                   {score}
                 </div>
-                <span className="text-[11px] text-stone-500 font-semibold">XP Earned</span>
+                <span className="text-[11px] text-slate-500 font-semibold">XP Earned</span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F5F1EC] border border-[#E0D6CA] space-y-1">
-                <span className="text-[10px] font-bold text-stone-500 uppercase">Steps Mastered</span>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-700 font-mono">
+              <div className="p-4 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] space-y-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">Steps Mastered</span>
+                <div className="text-2xl sm:text-3xl font-black text-[#0D9488] font-mono">
                   {correctCount} / {totalQ}
                 </div>
-                <span className="text-[11px] text-stone-500 font-semibold">
+                <span className="text-[11px] text-slate-500 font-semibold">
                   {Math.round((correctCount / totalQ) * 100)}% Accurate
                 </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F5F1EC] border border-[#E0D6CA] space-y-1 col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-bold text-stone-500 uppercase">Max Streak</span>
+              <div className="p-4 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] space-y-1 col-span-2 sm:col-span-1">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">Max Streak</span>
                 <div className="text-2xl sm:text-3xl font-black text-orange-600 font-mono flex items-center justify-center gap-1">
                   <Flame className="w-6 h-6 fill-current" />
                   {maxStreak}
                 </div>
-                <span className="text-[11px] text-stone-500 font-semibold">In a Row</span>
+                <span className="text-[11px] text-slate-500 font-semibold">In a Row</span>
               </div>
             </div>
 
             {/* Complete 10-Step Roadmap Summary for the Student */}
-            <div className="max-w-xl mx-auto space-y-3 text-left p-5 rounded-2xl bg-[#FAF8F5] border border-[#E5DDD2] text-xs">
-              <h3 className="font-extrabold text-stone-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                <Milestone className="w-4 h-4 text-[#7C5C3E]" />
+            <div className="max-w-xl mx-auto space-y-3 text-left p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-xs">
+              <h3 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
+                <Milestone className="w-4 h-4 text-[#0D4F80]" />
                 <span>Your 1-Minute {game.title} Cheat Sheet:</span>
               </h3>
-              <ul className="space-y-2 text-stone-700 font-medium">
+              <ul className="space-y-2 text-slate-700 font-medium">
                 {game.cheatSheet?.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <Check className="w-3.5 h-3.5 text-[#0D9488] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -779,11 +776,11 @@ export default function CareerGamePage() {
             </div>
 
             {/* Next Steps & Action Buttons */}
-            <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleRestart}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-white border border-stone-300 text-stone-800 hover:bg-stone-50 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 transition-all cursor-pointer flex items-center justify-center gap-2 shadow-2xs"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Play Again</span>
@@ -792,17 +789,17 @@ export default function CareerGamePage() {
               <button
                 type="button"
                 onClick={() => setGameMode("lobby")}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#F5F1EC] hover:bg-stone-200/60 border border-[#E0D6CA] text-stone-900 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#EEF5FA] hover:bg-[#DCEBFA] border border-[#D6E6F5] text-[#0F2B4A] transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <Gamepad2 className="w-4 h-4 text-[#7C5C3E]" />
+                <Gamepad2 className="w-4 h-4 text-[#0D4F80]" />
                 <span>Choose Another Career</span>
               </button>
 
               <Link
                 to={game.blueprintUrl || `/career-reports?career=${game.id}`}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#1C1917] hover:bg-stone-800 text-[#FAF8F5] shadow-sm transition-all hover:scale-103 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm bg-[#0F2B4A] hover:bg-[#163B63] text-white shadow-sm transition-all hover:scale-103 cursor-pointer flex items-center justify-center gap-2"
               >
-                <FileText className="w-4 h-4 text-[#C9A97A]" />
+                <FileText className="w-4 h-4 text-[#5EEAD4]" />
                 <span>Read Full Blueprint</span>
               </Link>
             </div>
@@ -811,7 +808,7 @@ export default function CareerGamePage() {
 
       </div>
 
-      <ContactUsSection variant="warm" withWrapperFooter />
+      <ContactUsSection variant="light" withWrapperFooter />
     </main>
   );
 }

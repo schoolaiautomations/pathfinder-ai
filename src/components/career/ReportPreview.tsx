@@ -15,22 +15,22 @@ const items = [
 export const ReportPreview = () => (
   <section className="max-w-6xl mx-auto px-4 py-12">
     <div className="text-center mb-10">
-      <span className="inline-block px-4 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs font-bold tracking-wider uppercase">
+      <span className="font-mono-label inline-block px-4 py-1.5 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-[#0D4F80] text-xs font-semibold tracking-wider uppercase">
         What you'll get
       </span>
-      <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-950 mt-4">Your AI report will include</h2>
-      <p className="text-zinc-500 text-base mt-3 max-w-xl mx-auto font-medium">
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-slate-900 mt-4">Your AI report will include</h2>
+      <p className="text-slate-600 text-base mt-3 max-w-xl mx-auto font-normal">
         A complete, personalised guide to help you decide your next step with confidence.
       </p>
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {items.map(({ icon: Icon, title, desc }) => (
-        <Card key={title} className="p-5 rounded-2xl border border-zinc-200 bg-white shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
-          <div className="w-11 h-11 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center mb-3 text-black">
-            <Icon className="w-5 h-5 text-black" />
+        <Card key={title} className="p-5 rounded-2xl border-[1.5px] border-[#CBD5E1] hover:border-[#0D4F80] bg-white shadow-sm hover:shadow-md transition-all hover:-translate-y-1">
+          <div className="w-11 h-11 rounded-xl bg-[#EEF5FA] border border-[#D6E6F5] flex items-center justify-center mb-3 text-[#0D4F80]">
+            <Icon className="w-5 h-5 text-[#0D4F80]" />
           </div>
-          <h3 className="font-bold text-zinc-950">{title}</h3>
-          <p className="text-sm text-zinc-500 mt-1">{desc}</p>
+          <h3 className="font-semibold text-slate-900">{title}</h3>
+          <p className="text-sm text-slate-600 mt-1">{desc}</p>
         </Card>
       ))}
     </div>

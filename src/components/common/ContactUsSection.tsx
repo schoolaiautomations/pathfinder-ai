@@ -29,26 +29,26 @@ export const ContactUsSection: React.FC<ContactUsSectionProps> = ({
   const isWarm = variant === "warm";
 
   const cardClasses = isDark
-    ? "bg-stone-800/80 border-stone-700 text-stone-100"
+    ? "bg-[#163B63]/70 border-[#285380] text-white"
     : isWarm
-    ? "bg-[#FAF8F5] border-[#E0D6CA] text-stone-900"
-    : "bg-stone-50 border-stone-200 text-stone-900";
+    ? "bg-[#F8FAFC] border-slate-200 text-slate-900"
+    : "bg-[#F8FAFC] border-slate-200 text-slate-900";
 
   const roleClasses = isDark
-    ? "text-stone-300"
+    ? "text-sky-200/80"
     : isWarm
-    ? "text-[#6B5E53]"
-    : "text-stone-600";
+    ? "text-slate-600"
+    : "text-slate-600";
 
   const phoneClasses = isDark
-    ? "text-emerald-400 hover:text-emerald-300"
-    : "text-emerald-700 hover:text-emerald-800";
+    ? "text-[#5EEAD4] hover:text-teal-200"
+    : "text-[#0D9488] hover:text-[#0F766E]";
 
   const headingClasses = isDark
-    ? "text-stone-300"
+    ? "text-sky-200/90"
     : isWarm
-    ? "text-[#7C6C62]"
-    : "text-stone-500";
+    ? "text-[#0D4F80]"
+    : "text-slate-500";
 
   const content = (
     <div className={`space-y-2.5 ${className}`}>
@@ -92,10 +92,10 @@ export const ContactUsSection: React.FC<ContactUsSectionProps> = ({
     <footer
       className={`mt-auto print:hidden no-print ${
         isDark
-          ? "bg-[#1C1917] text-[#FAF8F5] border-t border-stone-800"
+          ? "bg-[#0F2B4A] text-white border-t border-[#1E446E]"
           : isWarm
-          ? "bg-[#F0EBE1] border-t border-[#E0D6CA]"
-          : "bg-white border-t border-stone-200"
+          ? "bg-white border-t border-slate-200"
+          : "bg-white border-t border-slate-200"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 space-y-4">
@@ -103,10 +103,10 @@ export const ContactUsSection: React.FC<ContactUsSectionProps> = ({
         <div
           className={`pt-3 border-t text-center text-[11px] font-semibold ${
             isDark
-              ? "border-stone-800 text-stone-400"
+              ? "border-[#1E446E] text-sky-200/75"
               : isWarm
-              ? "border-[#E0D6CA] text-[#7C6C62]"
-              : "border-stone-200 text-stone-500"
+              ? "border-slate-200/80 text-slate-500"
+              : "border-slate-200 text-slate-500"
           }`}
         >
           © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance

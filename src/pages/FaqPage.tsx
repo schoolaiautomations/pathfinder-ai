@@ -219,30 +219,21 @@ const FaqPage = () => {
   };
 
   return (
-    <main
-      className="min-h-screen font-sans text-stone-900 flex flex-col"
-      style={{ background: "#FAF8F5" }}
-    >
+    <main className="min-h-screen font-sans text-slate-900 flex flex-col bg-[#F8FAFC]">
       {/* ─── NAVBAR ─────────────────────────────────────────────────────────── */}
-      <header
-        className="sticky top-0 z-50 border-b border-stone-200/70"
-        style={{
-          background: "rgba(250,248,245,0.92)",
-          backdropFilter: "blur(16px)",
-        }}
-      >
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <img
               src={wabiLogo}
               alt="Wabi"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm shrink-0"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm shrink-0 border border-slate-200"
             />
             <div className="min-w-0">
-              <span className="font-normal uppercase tracking-wider text-xs sm:text-base text-stone-900 block leading-none truncate">
+              <span className="font-semibold uppercase tracking-wider text-xs sm:text-base text-slate-900 block leading-none truncate group-hover:text-[#0D4F80] transition-colors">
                 Wabi Career Guidance
               </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-stone-400 tracking-widest uppercase block mt-0.5 truncate">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 tracking-widest uppercase block mt-0.5 truncate">
                 Career Counselling
               </span>
             </div>
@@ -250,7 +241,7 @@ const FaqPage = () => {
 
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all shadow-2xs shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F2B4A] px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 transition-all shadow-2xs shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
@@ -263,32 +254,20 @@ const FaqPage = () => {
         <div className="max-w-3xl mx-auto space-y-8">
           {/* Page Header */}
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase"
-              style={{ background: "#F0EBE1", color: "#78645A", border: "1px solid #DDD3C5" }}
-            >
-              <HelpCircle className="w-3.5 h-3.5" style={{ color: "#B5956A" }} />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white border border-slate-200 text-[#0D4F80] shadow-2xs">
+              <HelpCircle className="w-3.5 h-3.5 text-[#0D9488]" />
               Frequently Asked Questions
             </div>
             <h1
-              className="font-extrabold leading-tight tracking-tight"
-              style={{ fontSize: "clamp(1.5rem, 4vw, 2.4rem)", color: "#1C1917" }}
+              className="font-display font-semibold leading-tight tracking-tight text-[#0F172A]"
+              style={{ fontSize: "clamp(1.65rem, 4vw, 2.55rem)" }}
             >
               Career Questions{" "}
-              <span
-                style={{
-                  background: "linear-gradient(135deg, #B5956A 0%, #7C5C3E 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
+              <span className="italic font-medium bg-gradient-to-r from-[#0D4F80] to-[#0D9488] bg-clip-text text-transparent">
                 Answered
               </span>
             </h1>
-            <p
-              className="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-medium"
-              style={{ color: "#6B5E53" }}
-            >
+            <p className="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed font-medium text-slate-600">
               Common doubts students and parents have about careers, exams,
               scholarships, and more — answered honestly and simply.
             </p>
@@ -297,10 +276,7 @@ const FaqPage = () => {
           {/* FAQ Categories */}
           {FAQ_DATA.map((category, catIdx) => (
             <div key={catIdx} className="space-y-3">
-              <h2
-                className="text-xs font-extrabold uppercase tracking-widest px-1"
-                style={{ color: "#B5956A" }}
-              >
+              <h2 className="font-mono-label text-xs font-bold uppercase tracking-widest px-1 text-[#0D4F80]">
                 {category.category}
               </h2>
               <div className="space-y-2">
@@ -310,29 +286,30 @@ const FaqPage = () => {
                   return (
                     <div
                       key={key}
-                      className="rounded-2xl border transition-all"
-                      style={{
-                        background: isOpen ? "#F5F1EC" : "#FFFFFF",
-                        borderColor: isOpen ? "#D5C9BE" : "#E5DDD2",
-                      }}
+                      className={`rounded-2xl border transition-all ${
+                        isOpen
+                          ? "bg-[#EEF5FA]/70 border-[#BFD8EE]"
+                          : "bg-white border-slate-200/90 hover:border-slate-300"
+                      }`}
                     >
                       <button
                         onClick={() => toggle(key)}
                         className="w-full flex items-start gap-3 p-4 sm:p-5 text-left cursor-pointer"
                       >
                         <span
-                          className="shrink-0 mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center"
-                          style={{ background: isOpen ? "#1C1917" : "#F0EBE1" }}
+                          className={`shrink-0 mt-0.5 w-6 h-6 rounded-lg flex items-center justify-center ${
+                            isOpen ? "bg-[#0F2B4A]" : "bg-[#EEF5FA]"
+                          }`}
                         >
                           {isOpen ? (
-                            <ChevronUp className="w-3.5 h-3.5 text-[#FAF8F5]" />
+                            <ChevronUp className="w-3.5 h-3.5 text-[#5EEAD4]" />
                           ) : (
-                            <ChevronDown className="w-3.5 h-3.5" style={{ color: "#7C5C3E" }} />
+                            <ChevronDown className="w-3.5 h-3.5 text-[#0D4F80]" />
                           )}
                         </span>
                         <span
                           className={`text-sm sm:text-base font-bold leading-snug ${
-                            isOpen ? "text-stone-900" : "text-stone-800"
+                            isOpen ? "text-[#0F2B4A]" : "text-slate-800"
                           }`}
                         >
                           {item.question}
@@ -340,25 +317,12 @@ const FaqPage = () => {
                       </button>
                       {isOpen && (
                         <div className="px-4 sm:px-5 pb-4 sm:pb-5 pl-[3.25rem] space-y-3 animate-in fade-in-0 slide-in-from-top-1 duration-200">
-                          <p
-                            className="text-xs sm:text-sm leading-relaxed"
-                            style={{ color: "#4A3B32" }}
-                          >
+                          <p className="text-xs sm:text-sm leading-relaxed text-slate-700">
                             {item.answer}
                           </p>
                           {item.showNote && (
-                            <div
-                              className="flex items-start gap-2.5 p-3 rounded-xl text-xs leading-relaxed font-medium"
-                              style={{
-                                background: "#F0EBE1",
-                                color: "#6B5E53",
-                                border: "1px solid #DDD3C5",
-                              }}
-                            >
-                              <MessageCircle
-                                className="w-4 h-4 shrink-0 mt-0.5"
-                                style={{ color: "#B5956A" }}
-                              />
+                            <div className="flex items-start gap-2.5 p-3 rounded-xl text-xs leading-relaxed font-medium bg-white border border-[#D6E6F5] text-slate-600">
+                              <MessageCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#0D9488]" />
                               <span>{PERSONAL_NOTE}</span>
                             </div>
                           )}
@@ -372,23 +336,19 @@ const FaqPage = () => {
           ))}
 
           {/* Bottom CTA */}
-          <div
-            className="rounded-2xl p-6 sm:p-8 text-center space-y-3"
-            style={{ background: "#F0EBE1", border: "1px solid #E0D6CA" }}
-          >
-            <h3 className="text-base sm:text-lg font-extrabold text-stone-900">
+          <div className="rounded-2xl p-6 sm:p-8 text-center space-y-3 bg-[#F1F5F9] border border-slate-200">
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
               Still have questions?
             </h3>
-            <p className="text-xs sm:text-sm font-medium" style={{ color: "#6B5E53" }}>
+            <p className="text-xs sm:text-sm font-medium text-slate-600">
               Every student's situation is unique. Book a free 1-on-1 session with our career
               counsellor for personalised guidance.
             </p>
             <button
               onClick={() => navigate("/career-reports")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm cursor-pointer transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
-              style={{ background: "#1C1917", color: "#FAF8F5" }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm cursor-pointer transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 bg-[#0F2B4A] hover:bg-[#163B63] text-white"
             >
-              <Map className="w-4 h-4" />
+              <Map className="w-4 h-4 text-[#5EEAD4]" />
               Explore Careers
             </button>
           </div>
@@ -396,28 +356,25 @@ const FaqPage = () => {
       </div>
 
       {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
-      <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
+      <footer className="border-t border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-6">
-          <ContactUsSection variant="warm" />
-          <div className="pt-4 border-t border-[#E0D6CA] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <ContactUsSection variant="light" />
+          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
                 src={wabiLogo}
                 alt="Wabi"
-                className="w-7 h-7 rounded-full object-cover opacity-80"
+                className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200"
               />
-              <span className="text-xs font-semibold" style={{ color: "#7C6C62" }}>
+              <span className="text-xs font-semibold text-slate-500">
                 © {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance
               </span>
             </div>
-            <div
-              className="flex items-center gap-5 text-xs font-semibold"
-              style={{ color: "#9B8B7E" }}
-            >
-              <Link to="/career-reports" className="hover:text-stone-900 transition-colors">
+            <div className="flex items-center gap-5 text-xs font-semibold text-slate-500">
+              <Link to="/career-reports" className="hover:text-[#0F2B4A] transition-colors">
                 Explore Careers
               </Link>
-              <Link to="/faq" className="hover:text-stone-900 transition-colors">
+              <Link to="/faq" className="hover:text-[#0F2B4A] transition-colors">
                 FAQ
               </Link>
             </div>

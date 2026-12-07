@@ -68,7 +68,7 @@ export const CourseCurriculumView = () => {
       case "Advanced / Project":
         return "bg-purple-100 text-purple-800 border-purple-300";
       default:
-        return "bg-stone-100 text-stone-700 border-stone-300";
+        return "bg-slate-100 text-slate-700 border-slate-300";
     }
   };
 
@@ -76,19 +76,18 @@ export const CourseCurriculumView = () => {
     <div className="space-y-6">
       {/* ── HEADER BANNER ── */}
       <div
-        className="rounded-3xl p-5 sm:p-7 text-stone-900 shadow-sm border relative overflow-hidden print:hidden"
-        style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}
+        className="rounded-3xl p-5 sm:p-7 text-slate-900 shadow-sm border border-[#D6E6F5] bg-[#EEF5FA] relative overflow-hidden print:hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-              <BookOpen className="w-3.5 h-3.5 text-[#C9A97A]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#0F2B4A] text-white">
+              <BookOpen className="w-3.5 h-3.5 text-[#5EEAD4]" />
               Career Curriculum &amp; Practical Topics
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               What Do Students Actually Study in Each Career?
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl leading-relaxed">
               12–14 crisp, single-liner topics showing what students study in college/training, what practical labs they do, and hands-on skills acquired across all {ALL_18_CAREER_CURRICULA.length} career paths after intermediate.
             </p>
           </div>
@@ -96,17 +95,17 @@ export const CourseCurriculumView = () => {
           <div className="flex items-center gap-2 self-start sm:self-center">
             <button
               onClick={handleCopySummary}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border border-stone-200 text-stone-800 text-xs font-bold hover:bg-stone-50 transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 transition-all shadow-xs cursor-pointer"
               title="Copy topics to clipboard"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#7C5C3E]" />}
+              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#0D4F80]" />}
               <span>{copied ? "Copied!" : "Copy List"}</span>
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border border-stone-200 text-stone-800 text-xs font-bold hover:bg-stone-50 transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-50 transition-all shadow-xs cursor-pointer"
             >
-              <Printer className="w-4 h-4 text-[#7C5C3E]" />
+              <Printer className="w-4 h-4 text-[#0D4F80]" />
               <span>Print</span>
             </button>
           </div>
@@ -115,22 +114,20 @@ export const CourseCurriculumView = () => {
 
       {/* ── ALL 18 CAREER OPTIONS SELECTOR ── */}
       <div
-        className="p-4 rounded-3xl border bg-white shadow-2xs space-y-3.5 print:hidden"
-        style={{ borderColor: "#E0D6CA" }}
+        className="p-4 rounded-3xl border border-slate-200 bg-white shadow-2xs space-y-3.5 print:hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span className="text-xs font-black uppercase tracking-wider text-stone-600">
+          <span className="text-xs font-black uppercase tracking-wider text-slate-600">
             Select Any of the 18 Career Paths:
           </span>
           <div className="relative min-w-[220px]">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search by career or subject..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl border bg-stone-50 text-xs font-bold text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-400"
-              style={{ borderColor: "#DDD3C5" }}
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0D4F80]"
             />
           </div>
         </div>
@@ -145,8 +142,8 @@ export const CourseCurriculumView = () => {
                 onClick={() => setSelectedCareerId(c.id)}
                 className={`px-3 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-stone-900 text-white shadow-sm scale-102"
-                    : "bg-stone-100 text-stone-800 hover:bg-stone-200 border border-stone-200/60"
+                    ? "bg-[#0F2B4A] text-white shadow-sm scale-102"
+                    : "bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-200/80"
                 }`}
               >
                 <span>{c.icon}</span>
@@ -159,37 +156,36 @@ export const CourseCurriculumView = () => {
 
       {/* ── ACTIVE CAREER SUMMARY HEADER ── */}
       <div
-        className="p-5 sm:p-6 rounded-3xl border bg-white shadow-xs space-y-3"
-        style={{ borderColor: "#E0D6CA" }}
+        className="p-5 sm:p-6 rounded-3xl border border-slate-200 bg-white shadow-xs space-y-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap mb-1">
               <span className="text-xl">{activeCareer.icon}</span>
-              <h1 className="text-lg sm:text-xl font-black text-stone-900">
+              <h1 className="text-lg sm:text-xl font-black text-slate-900">
                 {activeCareer.title}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#F0EBE1] text-[#7C5C3E] border border-[#DDD3C5]">
+              <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]">
                 {activeCareer.category}
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-stone-600 font-semibold flex-wrap">
-              <span>Degree / Track: <strong className="text-stone-900">{activeCareer.degreeTrack}</strong></span>
+            <div className="flex items-center gap-3 text-xs text-slate-600 font-semibold flex-wrap">
+              <span>Degree / Track: <strong className="text-slate-900">{activeCareer.degreeTrack}</strong></span>
               <span>&bull;</span>
-              <span>Duration: <strong className="text-stone-900">{activeCareer.duration}</strong></span>
+              <span>Duration: <strong className="text-slate-900">{activeCareer.duration}</strong></span>
             </div>
           </div>
 
-          <div className="text-xs text-stone-700 bg-[#FAF8F5] p-3 rounded-2xl border border-[#E0D6CA] max-w-md">
-            <span className="font-bold text-stone-900">Eligibility After 10+2: </span>
+          <div className="text-xs text-slate-700 bg-[#F8FAFC] p-3 rounded-2xl border border-slate-200 max-w-md">
+            <span className="font-bold text-slate-900">Eligibility After 10+2: </span>
             {activeCareer.eligibilityAfterInter}
           </div>
         </div>
 
         {/* 1-Line Summary Banner */}
-        <div className="p-3.5 rounded-2xl bg-[#F0EBE1]/60 border border-[#DDD3C5] text-xs font-semibold text-stone-900 flex items-start gap-2.5">
-          <Sparkles className="w-4 h-4 text-[#7C5C3E] shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] text-xs font-semibold text-slate-900 flex items-start gap-2.5">
+          <Sparkles className="w-4 h-4 text-[#0D4F80] shrink-0 mt-0.5" />
           <span>{activeCareer.oneLineSummary}</span>
         </div>
       </div>
@@ -197,16 +193,16 @@ export const CourseCurriculumView = () => {
       {/* ── 12-14 CRISP TOPICS LIST ── */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-sm sm:text-base font-black text-stone-900 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#7C5C3E]" />
+          <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[#0D4F80]" />
             What Students Study &amp; Practice ({activeCareer.topics.length} Core Areas):
           </h3>
-          <div className="flex items-center gap-2 text-[11px] font-bold text-stone-500">
+          <div className="flex items-center gap-2 text-[11px] font-bold text-slate-500">
             <span className="inline-flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Lab &amp; Practical
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-stone-500" /> Core Theory
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-500" /> Core Theory
             </span>
           </div>
         </div>
@@ -215,8 +211,7 @@ export const CourseCurriculumView = () => {
           {activeCareer.topics.map((topic) => (
             <div
               key={topic.id}
-              className="p-4 rounded-2xl border bg-white shadow-2xs hover:border-stone-400 hover:shadow-xs transition-all flex items-start gap-3 group"
-              style={{ borderColor: "#E0D6CA" }}
+              className="p-4 rounded-2xl border border-slate-200 bg-white shadow-2xs hover:border-[#0D4F80]/40 hover:shadow-xs transition-all flex items-start gap-3 group"
             >
               {/* Number Badge */}
               <div className={`w-8 h-8 rounded-xl font-black text-xs flex items-center justify-center shrink-0 mt-0.5 ${
@@ -224,7 +219,7 @@ export const CourseCurriculumView = () => {
                   ? "bg-emerald-100 text-emerald-900 border border-emerald-200"
                   : topic.category === "Advanced / Project"
                   ? "bg-purple-100 text-purple-900 border border-purple-200"
-                  : "bg-[#F0EBE1] text-[#7C5C3E] border border-[#DDD3C5]"
+                  : "bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]"
               }`}>
                 {topic.id}
               </div>
@@ -232,7 +227,7 @@ export const CourseCurriculumView = () => {
               {/* Topic Info */}
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-xs sm:text-sm font-extrabold text-stone-900 leading-tight">
+                  <h4 className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
                     {topic.title}
                   </h4>
                   <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border shrink-0 ${getCategoryBadge(topic.category)}`}>
@@ -240,7 +235,7 @@ export const CourseCurriculumView = () => {
                   </span>
                 </div>
 
-                <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                <p className="text-xs text-slate-600 font-medium leading-relaxed">
                   {topic.description}
                 </p>
               </div>

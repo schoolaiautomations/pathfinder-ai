@@ -706,20 +706,20 @@ const CounsellorDashboard = () => {
   };
 
   return (
-    <main className="min-h-screen font-sans text-stone-900 flex flex-col" style={{ background: "#FAF8F5" }}>
+    <main className="min-h-screen font-sans text-[#0F172A] flex flex-col bg-[#F8FAFC]">
       {/* ─── NAVBAR ─────────────────────────────────────────────────────────── */}
       <header
-        className="sticky top-0 z-50 border-b border-stone-200/70"
-        style={{ background: "rgba(250,248,245,0.92)", backdropFilter: "blur(16px)" }}
+        className="sticky top-0 z-50 border-b border-slate-200/80"
+        style={{ background: "rgba(255,255,255,0.88)", backdropFilter: "blur(16px)" }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <img src={wabiLogo} alt="Wabi" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm shrink-0" />
             <div className="min-w-0">
-              <span className="font-normal uppercase tracking-wider text-xs sm:text-base text-stone-900 block leading-none truncate">
+              <span className="font-normal uppercase tracking-wider text-xs sm:text-base text-slate-900 block leading-none truncate">
                 Wabi Career Guidance
               </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-stone-400 tracking-widest uppercase block mt-0.5 truncate">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-[#0D4F80] tracking-widest uppercase block mt-0.5 truncate">
                 Counsellor Dashboard
               </span>
             </div>
@@ -737,24 +737,24 @@ const CounsellorDashboard = () => {
                   setResetConfirmPassword("");
                   setIsResetPasswordOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all cursor-pointer shadow-2xs shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0F2B4A] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all cursor-pointer shadow-2xs shrink-0"
               >
-                <Lock className="w-3.5 h-3.5 text-stone-500" />
+                <Lock className="w-3.5 h-3.5 text-slate-500" />
                 <span className="hidden sm:inline">Change Password</span>
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 px-3.5 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all cursor-pointer shadow-2xs shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#0F2B4A] px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all cursor-pointer shadow-2xs shrink-0"
               >
-                <LogOut className="w-3.5 h-3.5 text-stone-500" />
+                <LogOut className="w-3.5 h-3.5 text-slate-500" />
                 <span>Logout</span>
               </button>
             </div>
           ) : (
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 transition-all shadow-2xs shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F2B4A] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-all shadow-2xs shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Home</span>
@@ -769,44 +769,43 @@ const CounsellorDashboard = () => {
             /* ─── LOGIN FORM ──────────────────────────────────────────────── */
             <div className="flex items-center justify-center min-h-[60vh]">
               <div
-                className="w-full max-w-sm rounded-3xl p-6 sm:p-8 shadow-sm"
-                style={{ background: "#F5F1EC", border: "1.5px solid #E0D6CA" }}
+                className="w-full max-w-sm rounded-3xl p-6 sm:p-8 shadow-sm bg-white border border-slate-200/90"
               >
                 <div className="text-center mb-6">
-                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ background: "#E8DFD0" }}>
-                    <Lock className="w-6 h-6" style={{ color: "#7C5C3E" }} />
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 bg-[#EEF5FA] border border-[#D6E6F5]">
+                    <Lock className="w-6 h-6 text-[#0D4F80]" />
                   </div>
-                  <h2 className="text-xl font-extrabold text-stone-900">Counsellor Login</h2>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <h2 className="text-xl font-extrabold text-slate-900">Counsellor Login</h2>
+                  <p className="text-xs text-slate-500 mt-1">
                     Enter your counsellor name (same as your URL slug) and password.
                   </p>
                 </div>
 
                 <form onSubmit={handleLogin} className="space-y-3.5">
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-800">Username (Counsellor Name)</label>
+                    <label className="text-xs font-bold text-slate-800">Username (Counsellor Name)</label>
                     <Input
                       type="text"
                       placeholder="Enter username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="h-10 rounded-xl border-[#D5C9BE] text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900"
+                      className="h-10 rounded-xl border-slate-200 text-sm bg-white font-medium focus:border-[#0D4F80] focus:ring-[#0D4F80]"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-stone-800">Password</label>
+                    <label className="text-xs font-bold text-slate-800">Password</label>
                     <div className="relative">
                       <Input
                         type={showPassword ? "text" : "password"}
                         placeholder="Enter password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="h-10 rounded-xl border-[#D5C9BE] text-sm bg-white font-medium focus:border-stone-900 focus:ring-stone-900 pr-10"
+                        className="h-10 rounded-xl border-slate-200 text-sm bg-white font-medium focus:border-[#0D4F80] focus:ring-[#0D4F80] pr-10"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -820,8 +819,7 @@ const CounsellorDashboard = () => {
                   <Button
                     type="submit"
                     disabled={isLoggingIn}
-                    className="w-full h-11 rounded-xl font-bold text-sm shadow cursor-pointer disabled:opacity-60"
-                    style={{ background: "#1C1917", color: "#FAF8F5" }}
+                    className="w-full h-11 rounded-xl font-bold text-sm shadow cursor-pointer disabled:opacity-60 bg-[#0F2B4A] hover:bg-[#163B63] text-white"
                   >
                     {isLoggingIn ? (
                       <>
@@ -852,7 +850,7 @@ const CounsellorDashboard = () => {
                       setResetConfirmPassword("");
                       setIsResetPasswordOpen(true);
                     }}
-                    className="text-xs font-semibold text-stone-500 hover:text-[#7C5C3E] underline underline-offset-2 cursor-pointer transition-colors"
+                    className="text-xs font-semibold text-slate-500 hover:text-[#0D4F80] underline underline-offset-2 cursor-pointer transition-colors"
                   >
                     Forgot / Reset Password?
                   </button>
@@ -868,13 +866,13 @@ const CounsellorDashboard = () => {
                   {/* Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+                      <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                         Dashboard —{" "}
-                        <span style={{ color: "#7C5C3E" }}>{username}</span>
+                        <span className="text-[#0D4F80]">{username}</span>
                       </h1>
-                      <p className="text-xs text-stone-500 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         Submissions received through referral link:{" "}
-                        <code className="bg-stone-100 px-1.5 py-0.5 rounded text-[11px] font-mono">/roadmap/{username}</code>
+                        <code className="bg-slate-100 px-1.5 py-0.5 rounded text-[11px] font-mono text-slate-700">/roadmap/{username}</code>
                       </p>
                     </div>
                     
@@ -882,7 +880,7 @@ const CounsellorDashboard = () => {
                       <button
                         onClick={loadData}
                         disabled={loading}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-stone-50 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
                         Refresh
@@ -895,203 +893,203 @@ const CounsellorDashboard = () => {
                     {/* Card 1: Student Profile (FIRST) */}
                     <div
                       onClick={() => setActiveModule("student_profile")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <UserCheck className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             Session Tool
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Student Profile
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Fill in student diagnostic questionnaire and export session summary to PDF.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>Fill Profile</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 2: Career Requests & Submissions */}
                     <div
                       onClick={() => setActiveModule("requests")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <ClipboardList className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             {submissions.length + bookings.length} Total
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Career Requests &amp; Submissions
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             View all roadmap student leads and 1-on-1 career guidance booking requests.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>Open Submissions</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 3: Detailed Report of Career */}
                     <div
                       onClick={() => setActiveModule("detailed_reports")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <FileText className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             {DEFAULT_CAREER_OPTIONS.length} Blueprints
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Detailed Report of Career
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Generate full AI student assessments and browse complete 4-circle blueprints.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>Explore Blueprints</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 4: Compare Careers */}
                     <div
                       onClick={() => setActiveModule("compare")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <ArrowLeftRight className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             Side-by-Side
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Compare Careers
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Compare two career paths across streams, study costs, salaries, and plan B backups.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>Compare Paths</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 5: A daily life of a career */}
                     <div
                       onClick={() => setActiveModule("daily_life")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <Clock className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             Hour-by-Hour
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             A daily life of a career
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Real workday routines, hour-by-hour schedules, challenges, and workplace settings.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>View Daily Life</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 6: Career Analytics & Insights */}
                     <div
                       onClick={() => setActiveModule("analytics")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <PieChart className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             Pie &amp; Trends
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Career Analytics &amp; Insights
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Visual pie charts, most selected careers, class-wise trends, and school comparison.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>View Visual Analytics</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
 
                     {/* Card 7: Course Curriculum, Syllabus & Labs */}
                     <div
                       onClick={() => setActiveModule("curriculum")}
-                      className="p-5 rounded-3xl border bg-white text-stone-900 border-stone-200/90 hover:border-stone-400 hover:bg-stone-50/80 transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
+                      className="p-5 rounded-3xl border bg-white text-slate-900 border-slate-200/90 hover:border-[#0D4F80]/40 hover:bg-[#F8FAFC] transition-all cursor-pointer shadow-xs hover:shadow-md hover:-translate-y-1 flex flex-col justify-between group min-h-[210px]"
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-stone-100 text-[#7C5C3E] group-hover:bg-stone-900 group-hover:text-[#C9A97A] transition-colors">
+                          <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#EEF5FA] text-[#0D4F80] group-hover:bg-[#0F2B4A] group-hover:text-[#5EEAD4] transition-colors">
                             <BookOpen className="w-5 h-5" />
                           </div>
-                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+                          <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                             Syllabus &amp; Labs
                           </span>
                         </div>
                         <div>
-                          <h3 className="font-extrabold text-base text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
+                          <h3 className="font-extrabold text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors leading-tight">
                             Course Syllabus &amp; Labs
                           </h3>
-                          <p className="text-xs mt-1.5 text-stone-500 line-clamp-2 leading-relaxed">
+                          <p className="text-xs mt-1.5 text-slate-500 line-clamp-2 leading-relaxed">
                             Year-by-year subjects, practical lab experiments, equipment, and skills across courses.
                           </p>
                         </div>
                       </div>
-                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-stone-900 border-t border-stone-100">
+                      <div className="pt-3.5 flex items-center justify-between text-xs font-bold text-slate-900 border-t border-slate-100">
                         <span>Explore Syllabus &amp; Labs</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </div>
@@ -1100,21 +1098,21 @@ const CounsellorDashboard = () => {
                 /* ─── DEDICATED SUB-SCREEN VIEW (WITH BACK BUTTON) ─── */
                 <div className="space-y-6 animate-in fade-in duration-150">
                   {/* Sub-Screen Top Bar */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-200/80 print:hidden">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 print:hidden">
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => setActiveModule(null)}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-stone-900 text-white hover:bg-stone-800 transition-all cursor-pointer shadow-xs"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-xs"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Back to Dashboard</span>
                       </button>
 
-                      <div className="h-4 w-px bg-stone-300 hidden sm:block" />
+                      <div className="h-4 w-px bg-slate-300 hidden sm:block" />
 
-                      <span className="text-xs font-bold text-stone-500 hidden sm:inline">
+                      <span className="text-xs font-bold text-slate-500 hidden sm:inline">
                         {username} /{" "}
-                        <span className="text-stone-900">
+                        <span className="text-slate-900">
                           {activeModule === "student_profile" && "Student Profile & Session Assessment"}
                           {activeModule === "requests" && "Career Requests & Submissions"}
                           {activeModule === "detailed_reports" && "Detailed Report of Career"}
@@ -1132,7 +1130,7 @@ const CounsellorDashboard = () => {
                         <button
                           onClick={loadData}
                           disabled={loading}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-stone-50 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer shadow-2xs disabled:opacity-50"
                         >
                           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
                           Refresh
@@ -1571,24 +1569,24 @@ const CounsellorDashboard = () => {
   <style>
     @page { size: A4 portrait; margin: 14mm; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2937; margin: 0; padding: 12px; }
-    .header { border-bottom: 2px solid #1c1917; padding-bottom: 14px; margin-bottom: 16px; }
-    .badge { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #7c5c3e; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .title { font-size: 20px; font-weight: 800; color: #111827; margin: 0 0 4px 0; }
-    .subtitle { font-size: 13px; color: #4b5563; margin: 0 0 10px 0; font-weight: 500; }
+    .header { border-bottom: 2px solid #0F2B4A; padding-bottom: 14px; margin-bottom: 16px; }
+    .badge { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #0D4F80; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .title { font-size: 20px; font-weight: 800; color: #0F172A; margin: 0 0 4px 0; }
+    .subtitle { font-size: 13px; color: #475569; margin: 0 0 10px 0; font-weight: 500; }
     .meta-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 12px; }
-    .meta-item { background: #f5f1ec; padding: 6px 12px; border-radius: 8px; border: 1px solid #e0d6ca; }
-    .meta-item strong { color: #111827; }
+    .meta-item { background: #EEF5FA; padding: 6px 12px; border-radius: 8px; border: 1px solid #D6E6F5; }
+    .meta-item strong { color: #0F172A; }
     .summary-cards { display: flex; gap: 12px; margin: 16px 0; }
-    .card { flex: 1; padding: 12px 14px; border-radius: 8px; background: #fafaf9; border: 1px solid #e7e5e4; }
-    .card-title { font-size: 10px; text-transform: uppercase; color: #78716c; font-weight: 700; letter-spacing: 0.05em; }
-    .card-val { font-size: 18px; font-weight: 800; color: #1c1917; margin-top: 2px; }
+    .card { flex: 1; padding: 12px 14px; border-radius: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+    .card-title { font-size: 10px; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.05em; }
+    .card-val { font-size: 18px; font-weight: 800; color: #0F2B4A; margin-top: 2px; }
     table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
-    th { background: #f5f1ec; color: #44403c; text-align: left; padding: 10px 14px; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; border-bottom: 2px solid #d6d3d1; }
-    .footer { margin-top: 40px; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; color: #6b7280; }
+    th { background: #F1F5F9; color: #475569; text-align: left; padding: 10px 14px; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; border-bottom: 2px solid #CBD5E1; }
+    .footer { margin-top: 40px; padding-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 12px; color: #64748B; }
     .sig-box { text-align: center; min-width: 240px; }
-    .sig-line { border-top: 1px dashed #9ca3af; margin-top: 45px; padding-top: 6px; font-weight: 700; color: #111827; font-size: 12px; }
+    .sig-line { border-top: 1px dashed #94A3B8; margin-top: 45px; padding-top: 6px; font-weight: 700; color: #0F172A; font-size: 12px; }
     .no-print { margin-bottom: 16px; }
-    .btn { background: #1c1917; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .btn { background: #0F2B4A; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
     @media print { .no-print { display: none !important; } body { padding: 0; } }
   </style>
 </head>
@@ -1673,13 +1671,13 @@ const CounsellorDashboard = () => {
                       <div className="space-y-6">
                         {/* Stats */}
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="rounded-2xl p-4" style={{ background: "#F0EBE1", border: "1px solid #DDD3C5" }}>
-                            <div className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">Roadmap Submissions</div>
-                            <div className="text-2xl font-extrabold text-stone-900">{submissions.length}</div>
+                          <div className="rounded-2xl p-4 bg-[#EEF5FA] border border-[#D6E6F5]">
+                            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Roadmap Submissions</div>
+                            <div className="text-2xl font-extrabold text-slate-900">{submissions.length}</div>
                           </div>
-                          <div className="rounded-2xl p-4" style={{ background: "#F0EBE1", border: "1px solid #DDD3C5" }}>
-                            <div className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1">Booking Requests</div>
-                            <div className="text-2xl font-extrabold text-stone-900">{bookings.length}</div>
+                          <div className="rounded-2xl p-4 bg-[#EEF5FA] border border-[#D6E6F5]">
+                            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Booking Requests</div>
+                            <div className="text-2xl font-extrabold text-slate-900">{bookings.length}</div>
                           </div>
                         </div>
 
@@ -1687,18 +1685,17 @@ const CounsellorDashboard = () => {
                         <div className={`grid grid-cols-1 ${isKaranamRaviteja ? "lg:grid-cols-2" : ""} gap-3.5`}>
                           {/* Card 1: Career Analytics & Pie Charts */}
                           <div
-                            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 p-4 sm:p-5 rounded-3xl border shadow-xs bg-white"
-                            style={{ borderColor: "#E0D6CA" }}
+                            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs bg-white"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-11 h-11 rounded-2xl bg-[#7C5C3E] text-white flex items-center justify-center shrink-0 shadow-xs">
+                              <div className="w-11 h-11 rounded-2xl bg-[#0D4F80] text-white flex items-center justify-center shrink-0 shadow-xs">
                                 <PieChart className="w-5 h-5" />
                               </div>
                               <div className="min-w-0">
-                                <div className="text-sm font-black text-stone-900 truncate">
+                                <div className="text-sm font-black text-slate-900 truncate">
                                   Career Analytics &amp; Pie Charts
                                 </div>
-                                <p className="text-xs text-stone-500 font-medium mt-0.5 truncate">
+                                <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
                                   Most selected careers, class trends &amp; school stats
                                 </p>
                               </div>
@@ -1707,28 +1704,27 @@ const CounsellorDashboard = () => {
                             <button
                               type="button"
                               onClick={() => setIsAnalyticsModalOpen(true)}
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#7C5C3E] text-white hover:bg-[#634830] transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98 shrink-0"
+                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#0D4F80] text-white hover:bg-[#093A5E] transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98 shrink-0"
                             >
                               <span>View Analytics</span>
-                              <ChevronRight className="w-3.5 h-3.5 text-[#C9A97A]" />
+                              <ChevronRight className="w-3.5 h-3.5 text-[#5EEAD4]" />
                             </button>
                           </div>
 
 {/* Card 2: Single Unified Class Teachers & School Rosters Card (karanam-raviteja only) */}
                           {isKaranamRaviteja && (
                           <div
-                            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 p-4 sm:p-5 rounded-3xl border shadow-xs bg-white"
-                            style={{ borderColor: "#E0D6CA" }}
+                            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5 p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs bg-white"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <div className="w-11 h-11 rounded-2xl bg-stone-900 text-[#C9A97A] flex items-center justify-center shrink-0 shadow-xs">
+                              <div className="w-11 h-11 rounded-2xl bg-[#0F2B4A] text-[#5EEAD4] flex items-center justify-center shrink-0 shadow-xs">
                                 <GraduationCap className="w-5 h-5" />
                               </div>
                               <div className="min-w-0">
-                                <div className="text-sm font-black text-stone-900 truncate">
+                                <div className="text-sm font-black text-slate-900 truncate">
                                   Class Teachers &amp; School Rosters
                                 </div>
-                                <p className="text-xs text-stone-500 font-medium mt-0.5 truncate">
+                                <p className="text-xs text-slate-500 font-medium mt-0.5 truncate">
                                   Lingamparthi &bull; Jeddangi &bull; Yeleswaram (Girls) &bull; GHS Yeleswaram &bull; Tirumali &bull; Peddanapalli &bull; Vommangi &bull; Prathipadu &bull; Lampakalova &bull; Dharmavaram &bull; Received: <strong>{combinedReceived}</strong> / {combinedEnrolled} ({combinedOverallPct}%)
                                 </p>
                               </div>
@@ -1750,10 +1746,10 @@ const CounsellorDashboard = () => {
                               <button
                                 type="button"
                                 onClick={() => setIsRosterModalOpen(true)}
-                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-stone-900 text-white hover:bg-stone-800 transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98"
+                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-sm hover:scale-102 active:scale-98"
                               >
                                 <span>Roster</span>
-                                <ChevronRight className="w-3.5 h-3.5 text-[#C9A97A]" />
+                                <ChevronRight className="w-3.5 h-3.5 text-[#5EEAD4]" />
                               </button>
                             </div>
                           </div>
@@ -1763,8 +1759,7 @@ const CounsellorDashboard = () => {
                         {/* ── DIALOG POPUP: CAREER ANALYTICS & PIE CHARTS ── */}
                         <Dialog open={isAnalyticsModalOpen} onOpenChange={setIsAnalyticsModalOpen}>
                           <DialogContent
-                            className="max-w-4xl max-h-[92vh] flex flex-col p-0 rounded-3xl overflow-hidden border shadow-2xl bg-[#FAF8F5]"
-                            style={{ borderColor: "#E0D6CA" }}
+                            className="max-w-4xl max-h-[92vh] flex flex-col p-0 rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-[#F8FAFC]"
                           >
                             <div className="p-4 sm:p-6 overflow-y-auto flex-1">
                               <CareerAnalyticsView
@@ -1782,17 +1777,16 @@ const CounsellorDashboard = () => {
                         <Dialog open={isRosterModalOpen} onOpenChange={setIsRosterModalOpen}>
                           <DialogContent
                             showCloseButton={false}
-                            className="max-w-xl max-h-[90vh] flex flex-col p-0 rounded-3xl overflow-hidden border shadow-2xl bg-[#FAF8F5]"
-                            style={{ borderColor: "#E0D6CA" }}
+                            className="max-w-xl max-h-[90vh] flex flex-col p-0 rounded-3xl overflow-hidden border border-slate-200 shadow-2xl bg-[#F8FAFC]"
                           >
                             {/* School Switcher Dropdown Bar */}
-                            <div className="px-4 sm:px-5 py-3 bg-[#F0EBE1] border-b border-[#DDD3C5] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+                            <div className="px-4 sm:px-5 py-3 bg-[#F1F5F9] border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
                               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                                <div className="w-8 h-8 rounded-xl bg-stone-900 text-[#C9A97A] flex items-center justify-center shrink-0 shadow-2xs">
+                                <div className="w-8 h-8 rounded-xl bg-[#0F2B4A] text-[#5EEAD4] flex items-center justify-center shrink-0 shadow-2xs">
                                   <School className="w-4 h-4" />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <label htmlFor="school-roster-select" className="text-[10px] font-black uppercase tracking-wider text-stone-500 block mb-0.5">
+                                  <label htmlFor="school-roster-select" className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-0.5">
                                     Select School Roster
                                   </label>
                                   <div className="relative">
@@ -1800,7 +1794,7 @@ const CounsellorDashboard = () => {
                                       id="school-roster-select"
                                       value={activeRosterSchoolId}
                                       onChange={(e) => setActiveRosterSchoolId(e.target.value as SchoolRosterId)}
-                                      className="w-full bg-white border border-[#DDD3C5] rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-stone-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-stone-900 cursor-pointer appearance-none pr-8"
+                                      className="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-slate-900 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0D4F80] cursor-pointer appearance-none pr-8"
                                     >
                                       <option value="lingamparthi">
                                         ZPHS Lingamparthi ({lingamparthiData.totalRosterReceived}/{lingamparthiData.totalEnrolled})
@@ -1833,7 +1827,7 @@ const CounsellorDashboard = () => {
                                         ZPHS Dharmavaram ({dharmavaramData.totalRosterReceived}/{dharmavaramData.totalEnrolled})
                                       </option>
                                     </select>
-                                    <ChevronDown className="w-4 h-4 text-stone-600 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                                    <ChevronDown className="w-4 h-4 text-slate-600 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                                   </div>
                                 </div>
                               </div>
@@ -1861,28 +1855,28 @@ const CounsellorDashboard = () => {
                             </div>
 
                             {/* Top Header with Close/Cancel button and Print PDF option */}
-                            <div className="p-4 sm:p-5 border-b border-stone-200 bg-white flex items-start justify-between gap-3 shrink-0">
+                            <div className="p-4 sm:p-5 border-b border-slate-200 bg-white flex items-start justify-between gap-3 shrink-0">
                               <div>
                                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-                                    <GraduationCap className="w-3.5 h-3.5 text-[#C9A97A]" />
+                                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0F2B4A] text-white">
+                                    <GraduationCap className="w-3.5 h-3.5 text-[#5EEAD4]" />
                                     {currentRosterData.config.badgeName} Roster
                                   </div>
-                                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E8DFD0] text-stone-900 border border-[#DDD3C5]">
-                                    <UserCheck className="w-3 h-3 text-[#7C5C3E]" />
-                                    Headmaster: <span className="font-black text-stone-900">{currentRosterData.config.headmasterName}</span>
+                                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF5FA] text-slate-900 border border-[#D6E6F5]">
+                                    <UserCheck className="w-3 h-3 text-[#0D4F80]" />
+                                    Headmaster: <span className="font-black text-slate-900">{currentRosterData.config.headmasterName}</span>
                                     {currentRosterData.config.headmasterPhone && (
-                                      <span className="text-[10px] text-stone-600 font-semibold ml-0.5">({currentRosterData.config.headmasterPhone})</span>
+                                      <span className="text-[10px] text-slate-600 font-semibold ml-0.5">({currentRosterData.config.headmasterPhone})</span>
                                     )}
                                   </div>
                                 </div>
-                                <DialogTitle className="text-base sm:text-lg font-black text-stone-900">
+                                <DialogTitle className="text-base sm:text-lg font-black text-slate-900">
                                   Class Teachers &amp; Submission Coverage
                                 </DialogTitle>
-                                <DialogDescription className="text-xs text-stone-500 font-medium mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                                  <span>Classes 8–10 (Total Strength: <strong className="text-stone-900">{currentRosterData.totalEnrolled} students</strong>)</span>
+                                <DialogDescription className="text-xs text-slate-500 font-medium mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                  <span>Classes 8–10 (Total Strength: <strong className="text-slate-900">{currentRosterData.totalEnrolled} students</strong>)</span>
                                   <span>&bull;</span>
-                                  <span>Headmaster: <strong className="text-stone-900">{currentRosterData.config.headmasterName}</strong></span>
+                                  <span>Headmaster: <strong className="text-slate-900">{currentRosterData.config.headmasterName}</strong></span>
                                   <span>&bull;</span>
                                   <span>Targets: <span className="text-rose-600 font-bold">&lt;70% Red</span> &bull; <span className="text-amber-600 font-bold">70–90% Orange</span> &bull; <span className="text-emerald-700 font-bold">&gt;90% Green</span></span>
                                 </DialogDescription>
@@ -1892,17 +1886,17 @@ const CounsellorDashboard = () => {
                                 <button
                                   type="button"
                                   onClick={() => handlePrintRosterPDF(currentRosterData)}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-white hover:bg-stone-800 transition-all cursor-pointer shadow-xs hover:scale-102 active:scale-98"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-xs hover:scale-102 active:scale-98"
                                   title="Print or Save PDF"
                                 >
-                                  <Printer className="w-3.5 h-3.5 text-[#C9A97A]" />
+                                  <Printer className="w-3.5 h-3.5 text-[#5EEAD4]" />
                                   <span>Print PDF</span>
                                 </button>
 
                                 <button
                                   type="button"
                                   onClick={() => setIsRosterModalOpen(false)}
-                                  className="p-2 rounded-xl text-stone-500 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer shrink-0"
+                                  className="p-2 rounded-xl text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
                                   aria-label="Close"
                                 >
                                   <X className="w-4 h-4" />
@@ -1911,9 +1905,9 @@ const CounsellorDashboard = () => {
                             </div>
 
                             {/* Summary Status Strip */}
-                            <div className="px-4 sm:px-5 py-2.5 bg-[#F0EBE1] border-b border-[#DDD3C5] flex items-center justify-between text-xs font-bold text-stone-700 shrink-0">
+                            <div className="px-4 sm:px-5 py-2.5 bg-[#F1F5F9] border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-700 shrink-0">
                               <span>
-                                Received: <strong className="text-stone-900">{currentRosterData.totalRosterReceived}</strong> / {currentRosterData.totalEnrolled} ({currentRosterData.overallPercentage}%)
+                                Received: <strong className="text-slate-900">{currentRosterData.totalRosterReceived}</strong> / {currentRosterData.totalEnrolled} ({currentRosterData.overallPercentage}%)
                               </span>
                               <div className="flex items-center gap-2">
                                 {currentRosterData.belowThresholdCount > 0 && (
@@ -1964,7 +1958,7 @@ const CounsellorDashboard = () => {
                                   }`}
                                 >
                                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-black bg-stone-900 text-white tracking-wide">
+                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#0F2B4A] text-white tracking-wide">
                                       {item.gradeLabel} - Section {item.section}
                                     </span>
 
@@ -1990,7 +1984,7 @@ const CounsellorDashboard = () => {
 
                                   {/* Teacher Name */}
                                   <div className="my-1.5">
-                                    <div className="text-[10px] uppercase font-bold text-stone-500 tracking-wider">Class Teacher</div>
+                                    <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">Class Teacher</div>
                                     <div
                                       className={`text-sm tracking-tight flex items-center gap-1.5 mt-0.5 ${
                                         item.tier === "red"
@@ -2007,7 +2001,7 @@ const CounsellorDashboard = () => {
                                       />
                                       <span className="truncate">{item.teacherName}</span>
                                        {item.subject && (
-                                         <span className="text-[10px] font-bold text-stone-600 bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200 shrink-0">
+                                         <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
                                            {item.subject}
                                          </span>
                                        )}
@@ -2015,7 +2009,7 @@ const CounsellorDashboard = () => {
                                          <a
                                            href={`tel:${item.phone}`}
                                            onClick={(e) => e.stopPropagation()}
-                                           className="inline-flex items-center gap-1 text-[11px] font-bold text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 px-1.5 py-0.5 rounded transition-colors ml-1 shrink-0"
+                                           className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-1.5 py-0.5 rounded transition-colors ml-1 shrink-0"
                                            title={`Call ${item.teacherName}: ${item.phone}`}
                                          >
                                            <Phone className="w-3 h-3 text-emerald-600" />
@@ -2041,7 +2035,7 @@ const CounsellorDashboard = () => {
                                   </div>
 
                                   {/* Submissions & Strength Count */}
-                                  <div className="flex items-center justify-between text-xs text-stone-600 font-semibold mb-1.5 pt-1 border-t border-stone-100">
+                                  <div className="flex items-center justify-between text-xs text-slate-600 font-semibold mb-1.5 pt-1 border-t border-slate-200/60">
                                     <span>
                                       Submissions:{" "}
                                       <strong
@@ -2057,11 +2051,11 @@ const CounsellorDashboard = () => {
                                       </strong>{" "}
                                       / {item.totalStrength} students
                                     </span>
-                                    <span className="text-[11px] text-stone-400">Total: {item.totalStrength}</span>
+                                    <span className="text-[11px] text-slate-400">Total: {item.totalStrength}</span>
                                   </div>
 
                                   {/* Progress Bar */}
-                                  <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+                                  <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                                     <div
                                       className={`h-full transition-all duration-500 rounded-full ${
                                         item.tier === "red" ? "bg-rose-500" : item.tier === "orange" ? "bg-amber-500" : "bg-emerald-600"
@@ -2077,7 +2071,7 @@ const CounsellorDashboard = () => {
                         )}
 
                         {/* Tabs */}
-                        <div className="flex gap-1 p-1 rounded-xl" style={{ background: "#E8DFD0" }}>
+                        <div className="flex gap-1 p-1 rounded-xl bg-slate-200/70">
                           <button
                             onClick={() => {
                               setActiveTab("submissions");
@@ -2087,8 +2081,8 @@ const CounsellorDashboard = () => {
                             }}
                             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                               activeTab === "submissions"
-                                ? "bg-white shadow-sm text-stone-900"
-                                : "text-stone-500 hover:text-stone-700"
+                                ? "bg-white shadow-sm text-[#0F2B4A]"
+                                : "text-slate-500 hover:text-slate-700"
                             }`}
                           >
                             <ClipboardList className="w-3.5 h-3.5" />
@@ -2103,8 +2097,8 @@ const CounsellorDashboard = () => {
                             }}
                             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                               activeTab === "bookings"
-                                ? "bg-white shadow-sm text-stone-900"
-                                : "text-stone-500 hover:text-stone-700"
+                                ? "bg-white shadow-sm text-[#0F2B4A]"
+                                : "text-slate-500 hover:text-slate-700"
                             }`}
                           >
                             <Calendar className="w-3.5 h-3.5" />
@@ -2114,20 +2108,18 @@ const CounsellorDashboard = () => {
 
                         {/* ── Filter Bar: School, Class, Section Dropdowns + Search Input ── */}
                         <div
-                          className="flex flex-col gap-3 p-3.5 rounded-2xl border bg-white shadow-2xs"
-                          style={{ borderColor: "#E0D6CA" }}
+                          className="flex flex-col gap-3 p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs"
                         >
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                             {/* School Dropdown */}
                             <div
-                              className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-stone-50 min-w-0"
-                              style={{ borderColor: "#DDD3C5" }}
+                              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 min-w-0"
                             >
-                              <School className="w-4 h-4 text-[#7C5C3E] shrink-0" />
+                              <School className="w-4 h-4 text-[#0D4F80] shrink-0" />
                               <select
                                 value={schoolFilter}
                                 onChange={(e) => setSchoolFilter(e.target.value)}
-                                className="w-full bg-transparent text-xs font-bold text-stone-900 focus:outline-none cursor-pointer truncate"
+                                className="w-full bg-transparent text-xs font-bold text-slate-900 focus:outline-none cursor-pointer truncate"
                               >
                                 <option value="ALL">All Schools</option>
                                 {uniqueSchools.map((sch) => (
@@ -2140,14 +2132,13 @@ const CounsellorDashboard = () => {
 
                             {/* Class Dropdown */}
                             <div
-                              className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-stone-50 min-w-0"
-                              style={{ borderColor: "#DDD3C5" }}
+                              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 min-w-0"
                             >
-                              <GraduationCap className="w-4 h-4 text-[#7C5C3E] shrink-0" />
+                              <GraduationCap className="w-4 h-4 text-[#0D4F80] shrink-0" />
                               <select
                                 value={classFilter}
                                 onChange={(e) => setClassFilter(e.target.value)}
-                                className="w-full bg-transparent text-xs font-bold text-stone-900 focus:outline-none cursor-pointer truncate"
+                                className="w-full bg-transparent text-xs font-bold text-slate-900 focus:outline-none cursor-pointer truncate"
                               >
                                 <option value="ALL">All Classes</option>
                                 {uniqueClasses.map((cls) => (
@@ -2160,14 +2151,13 @@ const CounsellorDashboard = () => {
 
                             {/* Section Dropdown (customisation + data) */}
                             <div
-                              className="flex items-center gap-2 px-3 py-2 rounded-xl border bg-stone-50 min-w-0"
-                              style={{ borderColor: "#DDD3C5" }}
+                              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 min-w-0"
                             >
-                              <Users className="w-4 h-4 text-[#7C5C3E] shrink-0" />
+                              <Users className="w-4 h-4 text-[#0D4F80] shrink-0" />
                               <select
                                 value={sectionFilter}
                                 onChange={(e) => setSectionFilter(e.target.value)}
-                                className="w-full bg-transparent text-xs font-bold text-stone-900 focus:outline-none cursor-pointer truncate"
+                                className="w-full bg-transparent text-xs font-bold text-slate-900 focus:outline-none cursor-pointer truncate"
                               >
                                 <option value="ALL">All Sections</option>
                                 {uniqueSections.map((sec) => (
@@ -2180,19 +2170,18 @@ const CounsellorDashboard = () => {
 
                             {/* Search Input */}
                             <div className="relative min-w-0">
-                              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                               <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search name, phone..."
-                                className="w-full h-9 pl-8 pr-8 text-xs rounded-xl border bg-stone-50 font-medium text-stone-800 placeholder:text-stone-400 focus:outline-none focus:bg-white transition-colors"
-                                style={{ borderColor: "#DDD3C5" }}
+                                className="w-full h-9 pl-8 pr-8 text-xs rounded-xl border border-slate-200 bg-slate-50 font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#0D4F80] transition-colors"
                               />
                               {searchQuery && (
                                 <button
                                   onClick={() => setSearchQuery("")}
-                                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
                                 >
                                   <X className="w-3.5 h-3.5" />
                                 </button>
@@ -2202,8 +2191,8 @@ const CounsellorDashboard = () => {
 
                           {/* Filter Status & Reset */}
                           {hasActiveFilters && (
-                            <div className="flex items-center justify-between pt-1 border-t border-stone-100">
-                              <span className="text-[11px] font-bold text-stone-600 bg-stone-100 px-2.5 py-1 rounded-lg border border-stone-200">
+                            <div className="flex items-center justify-between pt-1 border-t border-slate-100">
+                              <span className="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
                                 Showing {currentDisplayed.length} of {activeList.length} matching students
                               </span>
                               <button
@@ -2224,65 +2213,64 @@ const CounsellorDashboard = () => {
 
                         {/* Data Table */}
                         {loading ? (
-                          <div className="py-16 text-center text-sm text-stone-400 font-semibold">Loading data...</div>
+                          <div className="py-16 text-center text-sm text-slate-400 font-semibold">Loading data...</div>
                         ) : activeTab === "submissions" ? (
                           /* ── SUBMISSIONS TABLE ── */
                           submissions.length === 0 ? (
-                            <div className="py-16 text-center rounded-2xl border" style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}>
-                              <Users className="w-10 h-10 mx-auto text-stone-300 mb-3" />
-                              <p className="text-sm font-bold text-stone-500">No submissions found</p>
-                              <p className="text-xs text-stone-400 mt-1">
-                                Share your referral link <code className="bg-stone-100 px-1.5 py-0.5 rounded text-[11px] font-mono">/roadmap/{username}</code> to start receiving submissions.
+                            <div className="py-16 text-center rounded-2xl border border-slate-200 bg-white">
+                              <Users className="w-10 h-10 mx-auto text-slate-300 mb-3" />
+                              <p className="text-sm font-bold text-slate-500">No submissions found</p>
+                              <p className="text-xs text-slate-400 mt-1">
+                                Share your referral link <code className="bg-slate-100 px-1.5 py-0.5 rounded text-[11px] font-mono">/roadmap/{username}</code> to start receiving submissions.
                               </p>
                             </div>
                           ) : displayedSubmissions.length === 0 ? (
-                            <div className="py-12 text-center rounded-2xl border bg-white" style={{ borderColor: "#E0D6CA" }}>
-                              <School className="w-8 h-8 mx-auto text-stone-300 mb-2" />
-                              <p className="text-xs font-bold text-stone-600">No submissions match the current school / search filter</p>
+                            <div className="py-12 text-center rounded-2xl border border-slate-200 bg-white">
+                              <School className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                              <p className="text-xs font-bold text-slate-600">No submissions match the current school / search filter</p>
                               <button
                                 onClick={() => { setSchoolFilter("ALL"); setSearchQuery(""); }}
-                                className="mt-2 text-xs text-blue-600 hover:underline font-bold cursor-pointer"
+                                className="mt-2 text-xs text-[#0D4F80] hover:underline font-bold cursor-pointer"
                               >
                                 Clear filters
                               </button>
                             </div>
                           ) : (
-                            <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "#E0D6CA" }}>
+                            <div className="rounded-2xl border border-slate-200 overflow-hidden bg-white">
                               <div className="overflow-x-auto">
                                 <table className="w-full text-xs">
                                   <thead>
-                                    <tr style={{ background: "#F0EBE1" }}>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">#</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Student Name</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Phone</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Class</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Section</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">School</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Location</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Career Opted</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Date</th>
+                                    <tr className="bg-[#F1F5F9]">
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">#</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Student Name</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Phone</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Class</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Section</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">School</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Location</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Career Opted</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Date</th>
                                     </tr>
                                   </thead>
                                   <tbody>
                                     {displayedSubmissions.map((row, i) => (
                                       <tr
                                         key={row.id}
-                                        className="border-t hover:bg-stone-50/50 transition-colors"
-                                        style={{ borderColor: "#E8DFD0" }}
+                                        className="border-t border-slate-200 hover:bg-slate-50/70 transition-colors"
                                       >
-                                        <td className="px-3 py-2.5 font-mono text-stone-400">{i + 1}</td>
-                                        <td className="px-3 py-2.5 font-bold text-stone-900">{row.student_name || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700">{row.student_phone || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700">{row.student_class || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700 font-medium">{row.student_section || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700 whitespace-normal break-words leading-relaxed min-w-[140px] max-w-[240px]">{row.student_school || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700 whitespace-normal break-words leading-relaxed min-w-[120px] max-w-[200px]">{row.student_location || "—"}</td>
+                                        <td className="px-3 py-2.5 font-mono text-slate-400">{i + 1}</td>
+                                        <td className="px-3 py-2.5 font-bold text-slate-900">{row.student_name || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700">{row.student_phone || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700">{row.student_class || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700 font-medium">{row.student_section || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700 whitespace-normal break-words leading-relaxed min-w-[140px] max-w-[240px]">{row.student_school || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700 whitespace-normal break-words leading-relaxed min-w-[120px] max-w-[200px]">{row.student_location || "—"}</td>
                                         <td className="px-3 py-2.5">
-                                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "#E8DFD0", color: "#7C5C3E" }}>
+                                          <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]">
                                             {row.career_opted || "—"}
                                           </span>
                                         </td>
-                                        <td className="px-3 py-2.5 text-stone-400 text-[10px] whitespace-nowrap">{formatDate(row.created_at)}</td>
+                                        <td className="px-3 py-2.5 text-slate-400 text-[10px] whitespace-nowrap">{formatDate(row.created_at)}</td>
                                       </tr>
                                     ))}
                                   </tbody>
@@ -2293,67 +2281,66 @@ const CounsellorDashboard = () => {
                         ) : (
                           /* ── BOOKINGS TABLE ── */
                           bookings.length === 0 ? (
-                            <div className="py-16 text-center rounded-2xl border" style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}>
-                              <Calendar className="w-10 h-10 mx-auto text-stone-300 mb-3" />
-                              <p className="text-sm font-bold text-stone-500">No booking requests found</p>
-                              <p className="text-xs text-stone-400 mt-1">
+                            <div className="py-16 text-center rounded-2xl border border-slate-200 bg-white">
+                              <Calendar className="w-10 h-10 mx-auto text-slate-300 mb-3" />
+                              <p className="text-sm font-bold text-slate-500">No booking requests found</p>
+                              <p className="text-xs text-slate-400 mt-1">
                                 Booking requests from students using your link will appear here.
                               </p>
                             </div>
                           ) : displayedBookings.length === 0 ? (
-                            <div className="py-12 text-center rounded-2xl border bg-white" style={{ borderColor: "#E0D6CA" }}>
-                              <School className="w-8 h-8 mx-auto text-stone-300 mb-2" />
-                              <p className="text-xs font-bold text-stone-600">No booking requests match the current school / search filter</p>
+                            <div className="py-12 text-center rounded-2xl border border-slate-200 bg-white">
+                              <School className="w-8 h-8 mx-auto text-slate-300 mb-2" />
+                              <p className="text-xs font-bold text-slate-600">No booking requests match the current school / search filter</p>
                               <button
                                 onClick={() => { setSchoolFilter("ALL"); setSearchQuery(""); }}
-                                className="mt-2 text-xs text-blue-600 hover:underline font-bold cursor-pointer"
+                                className="mt-2 text-xs text-[#0D4F80] hover:underline font-bold cursor-pointer"
                               >
                                 Clear filters
                               </button>
                             </div>
                           ) : (
-                            <div className="rounded-2xl border overflow-hidden" style={{ borderColor: "#E0D6CA" }}>
+                            <div className="rounded-2xl border border-slate-200 overflow-hidden bg-white">
                               <div className="overflow-x-auto">
                                 <table className="w-full text-xs">
                                   <thead>
-                                    <tr style={{ background: "#F0EBE1" }}>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">#</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Student Name</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Phone</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Class</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">School</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Location</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Career Opted</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Query</th>
-                                      <th className="text-left px-3 py-2.5 font-bold text-stone-600 uppercase tracking-wider text-[10px]">Date</th>
+                                    <tr className="bg-[#F1F5F9]">
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">#</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Student Name</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Phone</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Class</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">School</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Location</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Career Opted</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Query</th>
+                                      <th className="text-left px-3 py-2.5 font-bold text-slate-600 uppercase tracking-wider text-[10px]">Date</th>
                                     </tr>
                                   </thead>
                                   <tbody>
                                     {displayedBookings.map((row, i) => (
                                       <tr
                                         key={row.id}
-                                        className="border-t hover:bg-stone-50/50 transition-colors"
-                                        style={{ borderColor: "#E8DFD0" }}
+                                        className="border-t border-slate-200 hover:bg-slate-50/70 transition-colors"
                                       >
-                                        <td className="px-3 py-2.5 font-mono text-stone-400">{i + 1}</td>
-                                        <td className="px-3 py-2.5 font-bold text-stone-900">{row.student_name || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700">{row.student_phone || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700">{row.student_class || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700 whitespace-normal break-words leading-relaxed min-w-[140px] max-w-[240px]">{row.student_school || "—"}</td>
-                                        <td className="px-3 py-2.5 text-stone-700 whitespace-normal break-words leading-relaxed min-w-[120px] max-w-[200px]">{row.student_location || "—"}</td>
+                                        <td className="px-3 py-2.5 font-mono text-slate-400">{i + 1}</td>
+                                        <td className="px-3 py-2.5 font-bold text-slate-900">{row.student_name || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700">{row.student_phone || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700">{row.student_class || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700 whitespace-normal break-words leading-relaxed min-w-[140px] max-w-[240px]">{row.student_school || "—"}</td>
+                                        <td className="px-3 py-2.5 text-slate-700 whitespace-normal break-words leading-relaxed min-w-[120px] max-w-[200px]">{row.student_location || "—"}</td>
                                         <td className="px-3 py-2.5">
                                           {row.career_opted ? (
-                                            <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "#E8DFD0", color: "#7C5C3E" }}>
+                                            <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]">
                                               {row.career_opted}
                                             </span>
                                           ) : (
-                                            <span className="text-stone-400">—</span>
+                                            <span className="text-slate-400">—</span>
                                           )}
                                         </td>
-                                        <td className="px-3 py-2.5 text-stone-700 min-w-[180px] max-w-[400px] whitespace-normal break-words leading-relaxed">
+                                        <td className="px-3 py-2.5 text-slate-700 min-w-[180px] max-w-[400px] whitespace-normal break-words leading-relaxed">
                                           {row.query_description || "—"}
                                         </td>
-                                        <td className="px-3 py-2.5 text-stone-400 text-[10px] whitespace-nowrap">{formatDate(row.created_at)}</td>
+                                        <td className="px-3 py-2.5 text-slate-400 text-[10px] whitespace-nowrap">{formatDate(row.created_at)}</td>
                                       </tr>
                                     ))}
                                   </tbody>
@@ -2373,10 +2360,10 @@ const CounsellorDashboard = () => {
       </div>
 
       {/* ─── FOOTER ───────────────────────────────────────────────────────── */}
-      <footer style={{ borderTop: "1px solid #E0D6CA", background: "#F0EBE1" }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-4 text-xs font-semibold text-stone-500">
-          <ContactUsSection variant="warm" />
-          <div className="pt-3 border-t border-[#E0D6CA] text-center">
+      <footer className="border-t border-slate-200 bg-[#F1F5F9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-6 space-y-4 text-xs font-semibold text-slate-500">
+          <ContactUsSection variant="light" />
+          <div className="pt-3 border-t border-slate-200 text-center">
             <span>© {new Date().getFullYear()} Wabi Resolutions &amp; Career Guidance</span>
           </div>
         </div>
@@ -2384,11 +2371,11 @@ const CounsellorDashboard = () => {
 
       {/* ─── RESET PASSWORD DIALOG ─── */}
       <Dialog open={isResetPasswordOpen} onOpenChange={setIsResetPasswordOpen}>
-        <DialogContent className="sm:max-w-md rounded-2xl" style={{ background: "#FAF8F5" }}>
+        <DialogContent className="sm:max-w-md rounded-2xl bg-[#F8FAFC] border border-slate-200">
           <DialogHeader>
-            <DialogTitle className="text-lg font-extrabold text-stone-900">Reset Password</DialogTitle>
-            <DialogDescription className="text-xs text-stone-500">
-              Change password for counsellor <code className="font-mono bg-stone-100 px-1 py-0.5 rounded text-[11px] text-[#7C5C3E] font-bold">{username || "your account"}</code>
+            <DialogTitle className="text-lg font-extrabold text-slate-900">Reset Password</DialogTitle>
+            <DialogDescription className="text-xs text-slate-500">
+              Change password for counsellor <code className="font-mono bg-slate-100 px-1 py-0.5 rounded text-[11px] text-[#0D4F80] font-bold">{username || "your account"}</code>
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleResetPassword} className="space-y-3 mt-2">
@@ -2406,19 +2393,19 @@ const CounsellorDashboard = () => {
             )}
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700">Current Password</label>
+              <label className="text-xs font-bold text-slate-700">Current Password</label>
               <div className="relative">
                 <Input
                   type={showResetOld ? "text" : "password"}
                   value={resetOldPassword}
                   onChange={(e) => setResetOldPassword(e.target.value)}
                   placeholder="Enter current password"
-                  className="h-10 rounded-xl border-stone-300 text-sm pr-10"
+                  className="h-10 rounded-xl border-slate-200 bg-white text-sm pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowResetOld(!showResetOld)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
                   {showResetOld ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -2426,19 +2413,19 @@ const CounsellorDashboard = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700">New Password</label>
+              <label className="text-xs font-bold text-slate-700">New Password</label>
               <div className="relative">
                 <Input
                   type={showResetNew ? "text" : "password"}
                   value={resetNewPassword}
                   onChange={(e) => setResetNewPassword(e.target.value)}
                   placeholder="Enter new password (min 6 characters)"
-                  className="h-10 rounded-xl border-stone-300 text-sm pr-10"
+                  className="h-10 rounded-xl border-slate-200 bg-white text-sm pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowResetNew(!showResetNew)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                 >
                   {showResetNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -2446,13 +2433,13 @@ const CounsellorDashboard = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700">Confirm New Password</label>
+              <label className="text-xs font-bold text-slate-700">Confirm New Password</label>
               <Input
                 type="password"
                 value={resetConfirmPassword}
                 onChange={(e) => setResetConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="h-10 rounded-xl border-stone-300 text-sm"
+                className="h-10 rounded-xl border-slate-200 bg-white text-sm"
               />
             </div>
 
@@ -2468,8 +2455,7 @@ const CounsellorDashboard = () => {
               <Button
                 type="submit"
                 disabled={isResetting}
-                className="flex-1 h-10 rounded-xl text-xs font-bold cursor-pointer"
-                style={{ background: "#1C1917", color: "#FAF8F5" }}
+                className="flex-1 h-10 rounded-xl text-xs font-bold cursor-pointer bg-[#0F2B4A] hover:bg-[#163B63] text-white"
               >
                 {isResetting ? (
                   <>

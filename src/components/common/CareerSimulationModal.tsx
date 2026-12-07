@@ -1153,19 +1153,19 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
   const remoteUrl = `${SUPABASE_STORAGE_BASE}/${folder}/${encodeURIComponent(current.filename)}`;
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
-      <div className="w-full max-w-lg bg-[#FAF8F5] border border-stone-200/90 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col relative overflow-hidden max-h-[95vh] sm:max-h-[92vh] text-stone-900">
+    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
+      <div className="w-full max-w-lg bg-[#F8FAFC] border border-slate-200/90 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col relative overflow-hidden max-h-[95vh] sm:max-h-[92vh] text-slate-900">
         {/* ── Top Bar ── */}
-        <div className="bg-[#F4EFEA] border-b border-[#E6DDD1] px-3 py-2 sm:px-4 sm:py-3 flex items-center justify-between z-20 shrink-0">
+        <div className="bg-white border-b border-slate-200 px-3 py-2 sm:px-4 sm:py-3 flex items-center justify-between z-20 shrink-0">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 text-xs sm:text-sm font-bold shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#EEF5FA] border border-[#D6E6F5] flex items-center justify-center text-[#0D4F80] text-xs sm:text-sm font-bold shrink-0">
               {iconNode}
             </div>
             <div className="min-w-0">
-              <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-emerald-700 truncate">
+              <div className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#0D9488] truncate">
                 {isTe ? "కెరీర్ సిమ్యులేషన్" : "Career Simulation"}
               </div>
-              <div className="text-[11px] sm:text-xs font-bold text-stone-900 truncate">
+              <div className="text-[11px] sm:text-xs font-bold text-slate-900 truncate">
                 {titleObj[lang]}
               </div>
             </div>
@@ -1175,16 +1175,16 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
             <button
               type="button"
               onClick={() => setLang(isTe ? "en" : "te")}
-              className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white hover:bg-stone-100 text-stone-700 text-[10px] sm:text-[11px] font-bold border border-stone-200 shadow-2xs cursor-pointer active:scale-95 transition-all flex items-center gap-1"
+              className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-bold border border-slate-200 shadow-2xs cursor-pointer active:scale-95 transition-all flex items-center gap-1"
             >
-              <Languages className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600" />
+              <Languages className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#0D9488]" />
               <span>{isTe ? "English" : "తెలుగు"}</span>
             </button>
 
             <button
               type="button"
               onClick={handleReset}
-              className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white hover:bg-stone-100 border border-stone-200 text-xs flex items-center justify-center text-stone-600 hover:text-stone-900 shadow-2xs cursor-pointer"
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs flex items-center justify-center text-slate-600 hover:text-slate-900 shadow-2xs cursor-pointer"
               title="Reset"
             >
               <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -1193,7 +1193,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white hover:bg-rose-50 hover:text-rose-600 border border-stone-200 text-xs flex items-center justify-center text-stone-600 shadow-2xs cursor-pointer transition-colors"
+              className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white hover:bg-rose-50 hover:text-rose-600 border border-slate-200 text-xs flex items-center justify-center text-slate-600 shadow-2xs cursor-pointer transition-colors"
               title="Close"
             >
               <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -1205,8 +1205,8 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
         {!isCompleted ? (
           <div className="flex-1 overflow-y-auto p-3 sm:p-5 flex flex-col justify-between space-y-2.5 sm:space-y-4">
             {/* Step Progress Tracker */}
-            <div className="flex items-center justify-between text-stone-500 font-semibold px-0.5">
-              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-emerald-700">
+            <div className="flex items-center justify-between text-slate-500 font-semibold px-0.5">
+              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-[#0D4F80]">
                 {isTe ? `పరిస్థితి ${current.id} / ${totalSituations}` : `Situation ${current.id} of ${totalSituations}`}
               </span>
               <div className="flex items-center gap-1 sm:gap-1.5">
@@ -1215,10 +1215,10 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
                     key={s.id}
                     className={`h-1 sm:h-1.5 rounded-full transition-all ${
                       idx === currentIndex
-                        ? "w-4 sm:w-5 bg-emerald-600"
+                        ? "w-4 sm:w-5 bg-[#0D4F80]"
                         : idx < currentIndex
-                        ? "w-1.5 sm:w-2 bg-emerald-300"
-                        : "w-1.5 sm:w-2 bg-stone-200"
+                        ? "w-1.5 sm:w-2 bg-[#5EEAD4]"
+                        : "w-1.5 sm:w-2 bg-slate-200"
                     }`}
                   />
                 ))}
@@ -1226,7 +1226,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
             </div>
 
             {/* Situation Image (Compact on mobile so full content fits without scrolling) */}
-            <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-xs flex items-center justify-center p-1 sm:p-2">
+            <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs flex items-center justify-center p-1 sm:p-2">
               <img
                 src={localFallbackUrl}
                 alt={current.situation[lang]}
@@ -1241,11 +1241,11 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
             </div>
 
             {/* Description Text Under Image */}
-            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#E8DFD3] shadow-2xs space-y-0.5 sm:space-y-1.5 text-left">
-              <h3 className="text-xs sm:text-base font-extrabold text-stone-900 leading-tight">
+            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-0.5 sm:space-y-1.5 text-left">
+              <h3 className="text-xs sm:text-base font-extrabold text-slate-900 leading-tight">
                 {current.situation[lang]}
               </h3>
-              <p className="text-[11px] sm:text-sm text-stone-600 font-medium leading-snug sm:leading-relaxed">
+              <p className="text-[11px] sm:text-sm text-slate-600 font-medium leading-snug sm:leading-relaxed">
                 {current.description[lang]}
               </p>
             </div>
@@ -1256,7 +1256,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 font-bold text-xs uppercase cursor-pointer transition-all flex items-center gap-1 sm:gap-1.5 shadow-2xs"
+                  className="px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs uppercase cursor-pointer transition-all flex items-center gap-1 sm:gap-1.5 shadow-2xs"
                 >
                   <ArrowLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   <span>{isTe ? "వెనక్కి" : "Previous"}</span>
@@ -1266,7 +1266,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
               <button
                 type="button"
                 onClick={handleNext}
-                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg cursor-pointer active:scale-98 transition-all flex items-center justify-center gap-1.5 sm:gap-2"
+                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#0F2B4A] hover:bg-[#163B63] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg cursor-pointer active:scale-98 transition-all flex items-center justify-center gap-1.5 sm:gap-2"
               >
                 <span>
                   {currentIndex === totalSituations - 1
@@ -1277,7 +1277,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
                     ? "కొనసాగించండి"
                     : "Continue"}
                 </span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5EEAD4]" />
               </button>
             </div>
           </div>
@@ -1292,7 +1292,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
               <span className="text-[9px] sm:text-[10px] font-black tracking-widest uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-emerald-300">
                 {isTe ? "సిమ్యులేషన్ విజయవంతంగా పూర్తయింది" : "SIMULATION SUCCESSFULLY COMPLETED"}
               </span>
-              <h2 className="text-sm sm:text-xl font-extrabold text-stone-900 tracking-tight mt-1.5 sm:mt-2.5 leading-snug">
+              <h2 className="text-sm sm:text-xl font-extrabold text-slate-900 tracking-tight mt-1.5 sm:mt-2.5 leading-snug">
                 {completionTitleObj[lang]}
               </h2>
             </div>
@@ -1313,7 +1313,7 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-stone-100 text-stone-800 font-bold text-xs uppercase border border-stone-200 shadow-2xs cursor-pointer transition-all flex items-center justify-center gap-1 sm:gap-1.5"
+                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs uppercase border border-slate-200 shadow-2xs cursor-pointer transition-all flex items-center justify-center gap-1 sm:gap-1.5"
               >
                 <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>{isTe ? "మళ్లీ చూడండి" : "Replay"}</span>
@@ -1325,9 +1325,9 @@ export const CareerSimulationModal: React.FC<CareerSimulationModalProps> = ({
                   onClose();
                   onOpenBooking();
                 }}
-                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs uppercase cursor-pointer transition-all flex items-center justify-center gap-1 sm:gap-1.5 shadow-md hover:shadow-lg"
+                className="flex-1 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#0F2B4A] hover:bg-[#163B63] text-white font-extrabold text-xs uppercase cursor-pointer transition-all flex items-center justify-center gap-1 sm:gap-1.5 shadow-md hover:shadow-lg"
               >
-                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5EEAD4]" />
                 <span>{isTe ? "కౌన్సెలింగ్ బుక్ చేయండి" : "Book Guidance"}</span>
               </button>
             </div>

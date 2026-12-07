@@ -112,20 +112,20 @@ const Analyzing = () => {
   }, [active, apiDone, navigate]);
 
   return (
-    <main className="min-h-screen bg-background flex flex-col">
+    <main className="min-h-screen bg-[#F8FAFC] flex flex-col">
       <div className="flex-1 flex items-center justify-center px-4 py-12">
-      <div className="max-w-lg w-full bg-white border border-zinc-200 rounded-3xl shadow-card p-8 sm:p-10 text-center animate-scale-in">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-black flex items-center justify-center text-white shadow-md mb-6">
+      <div className="max-w-lg w-full bg-white border-[1.5px] border-[#CBD5E1] rounded-3xl shadow-card p-8 sm:p-10 text-center animate-scale-in">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#0F2B4A] flex items-center justify-center text-white shadow-md mb-6">
           {apiError ? (
-            <AlertCircle className="w-8 h-8 text-white" />
+            <AlertCircle className="w-8 h-8 text-[#5EEAD4]" />
           ) : (
-            <Loader2 className="w-8 h-8 text-white animate-spin" />
+            <Loader2 className="w-8 h-8 text-[#5EEAD4] animate-spin" />
           )}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-950">
+        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-slate-900">
           {apiError ? "Something went wrong" : "Analyzing your profile"}
         </h1>
-        <p className="text-zinc-500 text-sm mt-3 leading-relaxed">
+        <p className="text-slate-500 text-sm mt-3 leading-relaxed">
           {apiError
             ? apiError
             : active >= steps.length && !apiDone
@@ -135,10 +135,10 @@ const Analyzing = () => {
 
         {apiError && (
           <div className="mt-6 flex flex-col gap-3 items-center">
-            <Button size="lg" className="bg-black text-white hover:bg-zinc-800 rounded-xl px-6" onClick={callApi}>
+            <Button size="lg" className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl px-6" onClick={callApi}>
               <RefreshCw className="w-4 h-4" /> Try Again
             </Button>
-            <Button variant="outline" size="lg" className="rounded-xl border-zinc-300" onClick={() => navigate("/")}>
+            <Button variant="outline" size="lg" className="rounded-xl border-slate-300" onClick={() => navigate("/")}>
               Go Back to Form
             </Button>
           </div>
@@ -153,19 +153,19 @@ const Analyzing = () => {
               return (
                 <div key={s.label} className={cn(
                   "flex items-center gap-3 p-3.5 rounded-2xl border transition-all",
-                  done && "bg-zinc-100/80 border-zinc-300",
-                  current && "bg-white border-black shadow-sm ring-1 ring-black/10",
-                  !done && !current && "border-zinc-200 bg-zinc-50/50 opacity-40"
+                  done && "bg-[#EEF5FA] border-[#D6E6F5]",
+                  current && "bg-white border-[#0D4F80] shadow-sm ring-1 ring-[#0D4F80]/15",
+                  !done && !current && "border-slate-200 bg-slate-50/50 opacity-45"
                 )}>
                   <div className={cn(
-                    "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-bold",
-                    done && "bg-zinc-900 text-white",
-                    current && "bg-black text-white shadow-sm",
-                    !done && !current && "bg-zinc-200 text-zinc-500"
+                    "w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-semibold",
+                    done && "bg-[#0D9488] text-white",
+                    current && "bg-[#0F2B4A] text-[#5EEAD4] shadow-sm",
+                    !done && !current && "bg-slate-200 text-slate-500"
                   )}>
                     {done ? <Check className="w-4 h-4" /> : current ? <Loader2 className="w-4 h-4 animate-spin" /> : <Icon className="w-4 h-4" />}
                   </div>
-                  <span className={cn("text-sm font-semibold", current ? "text-black" : done ? "text-zinc-800" : "text-zinc-500")}>{s.label}</span>
+                  <span className={cn("text-sm font-semibold", current ? "text-[#0F2B4A]" : done ? "text-slate-800" : "text-slate-500")}>{s.label}</span>
                 </div>
               );
             })}
@@ -174,8 +174,8 @@ const Analyzing = () => {
 
         {/* Show waiting indicator when animation is done but API is still running */}
         {!apiError && active >= steps.length && !apiDone && (
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-zinc-500 font-medium">
-            <Loader2 className="w-4 h-4 animate-spin text-zinc-800" />
+          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500 font-medium">
+            <Loader2 className="w-4 h-4 animate-spin text-[#0D4F80]" />
             <span>Finalizing your AI career report…</span>
           </div>
         )}

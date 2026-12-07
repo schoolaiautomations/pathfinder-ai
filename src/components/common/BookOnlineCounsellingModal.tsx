@@ -116,16 +116,16 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-md bg-white border border-stone-200 text-stone-900 rounded-3xl p-6 sm:p-7 shadow-2xl">
+      <DialogContent className="max-w-md bg-white border-[1.5px] border-[#CBD5E1] text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl">
         <DialogHeader className="space-y-1.5 text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F1EC] border border-[#E0D6CA] text-[#7C5C3E] text-xs font-bold uppercase tracking-wider w-fit">
-            <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEF5FA] border border-[#D6E6F5] text-[#0D4F80] text-xs font-semibold uppercase tracking-wider w-fit">
+            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
             1-on-1 Guidance Session
           </div>
-          <DialogTitle className="text-xl sm:text-2xl font-extrabold text-stone-900 tracking-tight">
+          <DialogTitle className="text-xl sm:text-2xl font-semibold text-[#0F172A] tracking-tight">
             Book Online Counselling
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm text-stone-500 font-medium">
+          <DialogDescription className="text-xs sm:text-sm text-slate-600 font-normal">
             Speak directly with our expert career counsellor. We will call you to schedule your personalized session.
           </DialogDescription>
         </DialogHeader>
@@ -136,17 +136,17 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-extrabold text-lg text-stone-900">Request Confirmed!</h3>
-              <p className="text-xs sm:text-sm text-stone-600 max-w-xs mx-auto leading-relaxed">
+              <h3 className="font-semibold text-lg text-[#0F172A]">Request Confirmed!</h3>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xs mx-auto leading-relaxed">
                 Thank you, <strong>{form.name}</strong>. Our senior counsellor will call you at{" "}
-                <strong className="text-stone-900">{form.phone}</strong> soon
+                <strong className="text-slate-900">{form.phone}</strong> soon
                 {form.careerOpted ? <> regarding <strong>{form.careerOpted}</strong>.</> : "."}
               </p>
             </div>
             <Button
               type="button"
               onClick={handleClose}
-              className="bg-stone-900 text-white hover:bg-stone-800 rounded-xl px-6 h-10 text-xs font-bold cursor-pointer transition-all"
+              className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl px-6 h-10 text-xs font-bold cursor-pointer transition-all"
             >
               Done
             </Button>
@@ -154,8 +154,8 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3 pt-2">
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5 text-[#0D4F80]" />
                 Student Name *
               </label>
               <Input
@@ -163,13 +163,13 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Enter full name"
-                className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#0D4F80]" />
                 Mobile / WhatsApp Number *
               </label>
               <Input
@@ -178,14 +178,14 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="10-digit phone number"
-                className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
               />
             </div>
 
             {/* Interested Career Option (maps to career_opted) */}
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5 text-[#0D4F80]" />
                 Interested Career Option
               </label>
               <Input
@@ -193,7 +193,7 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
                 onChange={(e) => setForm({ ...form, careerOpted: e.target.value })}
                 placeholder="Interested career option"
                 list="career-options-list"
-                className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
               />
               <datalist id="career-options-list">
                 {DEFAULT_CAREER_OPTIONS.map((c) => (
@@ -206,8 +206,8 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
 
             <div className="grid grid-cols-2 gap-2.5">
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <GraduationCap className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <GraduationCap className="w-3.5 h-3.5 text-[#0D4F80]" />
                   Class / Year *
                 </label>
                 <Input
@@ -215,12 +215,12 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
                   value={form.currentClass}
                   onChange={(e) => setForm({ ...form, currentClass: e.target.value })}
                   placeholder="e.g. 10th / Inter"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#7C5C3E]" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#0D4F80]" />
                   City / Town *
                 </label>
                 <Input
@@ -228,21 +228,21 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   placeholder="e.g. Kakinada"
-                  className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                  className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <HelpCircle className="w-3.5 h-3.5 text-[#0D4F80]" />
                 Any specific question or doubt?
               </label>
               <Input
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="e.g. Confused between MPC or BiPC / College options"
-                className="h-10 rounded-xl text-xs bg-stone-50 border-stone-200 focus:bg-white"
+                className="h-10 rounded-xl text-xs bg-slate-50 border-slate-200 focus:bg-white"
               />
             </div>
 
@@ -265,9 +265,9 @@ export const BookOnlineCounsellingModal: React.FC<BookOnlineCounsellingModalProp
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-stone-900 text-white hover:bg-stone-800 rounded-xl h-10 px-5 text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
+                className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl h-10 px-5 text-xs font-bold shadow-sm cursor-pointer disabled:opacity-50"
               >
-                <Send className="w-3.5 h-3.5 mr-1.5" />
+                <Send className="w-3.5 h-3.5 mr-1.5 text-[#5EEAD4]" />
                 {isSubmitting ? "Submitting..." : "Confirm Booking"}
               </Button>
             </div>

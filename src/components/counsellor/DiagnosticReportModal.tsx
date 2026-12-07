@@ -163,19 +163,19 @@ export const DiagnosticReportModal = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto print:p-0 print:bg-white">
-      <div className="bg-white rounded-3xl shadow-2xl border border-stone-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-[#0F2B4A]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto print:p-0 print:bg-white">
+      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-stone-200 flex items-center justify-between gap-4 bg-stone-50/70 shrink-0">
+        <div className="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-4 bg-[#EEF5FA]/70 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-stone-900 text-[#FAF8F5] flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 text-[#C9A97A]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#0F2B4A] text-white flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-[#5EEAD4]" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-extrabold text-stone-900 truncate">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 truncate">
                 AI Career Guidance Report
               </h2>
-              <p className="text-xs text-stone-500 font-medium truncate">
+              <p className="text-xs text-slate-500 font-medium truncate">
                 Powered by Pathfinder AI multi-dimensional psychometric analysis
               </p>
             </div>
@@ -183,7 +183,7 @@ export const DiagnosticReportModal = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors cursor-pointer shrink-0"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -193,11 +193,11 @@ export const DiagnosticReportModal = ({
         <div className="p-5 sm:p-8 overflow-y-auto space-y-6 flex-1">
           {/* Profile & Career Selection Controls */}
           {!report && (
-            <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#E5DDD2] space-y-5">
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-5">
               {/* Profile Selector if multiple or none selected */}
               {savedProfiles.length > 0 && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-stone-900 block">
+                  <label className="text-xs font-bold text-slate-900 block">
                     1. Select Student Profile:
                   </label>
                   <select
@@ -213,7 +213,7 @@ export const DiagnosticReportModal = ({
                       setSelectedCareer("auto");
                       setCustomCareer("");
                     }}
-                    className="w-full h-11 px-3.5 text-xs rounded-xl bg-white border border-stone-300 font-bold text-stone-900 focus:ring-2 focus:ring-stone-900 outline-none"
+                    className="w-full h-11 px-3.5 text-xs rounded-xl bg-white border border-slate-200 font-bold text-slate-900 focus:ring-2 focus:ring-[#0D4F80] outline-none"
                   >
                     <option value="">-- Choose a Saved Student Profile --</option>
                     {savedProfiles.map((p) => (
@@ -234,29 +234,29 @@ export const DiagnosticReportModal = ({
                   );
 
                 return (
-                  <div className="p-4 rounded-xl bg-white border border-stone-200/80 space-y-2">
+                  <div className="p-4 rounded-xl bg-white border border-slate-200/90 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold text-stone-900">
+                      <span className="text-xs font-extrabold text-slate-900">
                         {selectedProfile.studentName}
                       </span>
-                      <span className="text-[11px] font-semibold text-stone-500">
+                      <span className="text-[11px] font-semibold text-slate-500">
                         {selectedProfile.studentClass ? `Class: ${selectedProfile.studentClass}` : ""}
                         {selectedProfile.section ? ` (${selectedProfile.section})` : ""} · {selectedProfile.school || "School"}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-2 text-[11px] text-stone-600 font-medium">
+                    <div className="flex flex-wrap gap-2 text-[11px] text-slate-600 font-medium">
                       {selectedProfile.likedSubjects?.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">
                           Likes: {selectedProfile.likedSubjects.join(", ")}
                         </span>
                       )}
                       {selectedProfile.difficultSubjects?.length > 0 && (
-                        <span className="px-2 py-0.5 rounded-md bg-stone-50 border border-stone-200 text-stone-500">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-slate-500">
                           Difficult: {selectedProfile.difficultSubjects.join(", ")}
                         </span>
                       )}
                       {hasValidDream ? (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-[#EEF5FA] border border-[#D6E6F5] text-[#0D4F80] font-bold">
                           Dream: {selectedProfile.careerOnMind}
                         </span>
                       ) : (
@@ -271,14 +271,14 @@ export const DiagnosticReportModal = ({
 
               {/* Career Focus Selection */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-stone-900 flex items-center justify-between">
+                <label className="text-xs font-bold text-slate-900 flex items-center justify-between">
                   <span>2. Career Exploration Mode:</span>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Unrestricted AI Freedom</span>
                 </label>
                 <select
                   value={selectedCareer}
                   onChange={(e) => setSelectedCareer(e.target.value)}
-                  className="w-full h-11 px-3.5 text-xs rounded-xl bg-white border border-stone-300 font-bold text-stone-900 focus:ring-2 focus:ring-stone-900 outline-none"
+                  className="w-full h-11 px-3.5 text-xs rounded-xl bg-white border border-slate-200 font-bold text-slate-900 focus:ring-2 focus:ring-[#0D4F80] outline-none"
                 >
                   <option value="auto">
                     ✨ Open Analysis (AI analyzes all 44 questions with complete freedom to suggest ANY viable career)
@@ -308,12 +308,12 @@ export const DiagnosticReportModal = ({
                       placeholder="Type any career (e.g. Wildlife Photographer, Ethical Hacker, Sound Engineer, etc.)"
                       value={customCareer}
                       onChange={(e) => setCustomCareer(e.target.value)}
-                      className="w-full h-10 px-3.5 text-xs rounded-xl bg-white border border-stone-300 font-semibold focus:ring-2 focus:ring-stone-900 outline-none"
+                      className="w-full h-10 px-3.5 text-xs rounded-xl bg-white border border-slate-200 font-semibold focus:ring-2 focus:ring-[#0D4F80] outline-none"
                     />
                   </div>
                 )}
 
-                <p className="text-[11px] text-stone-500 font-medium leading-relaxed">
+                <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
                   {selectedCareer === "auto"
                     ? "✨ The AI will read all 44 saved questions and recommend the 3 best-fitting careers from ANY field in India or the modern global economy."
                     : selectedCareer === "custom"
@@ -333,16 +333,16 @@ export const DiagnosticReportModal = ({
               <Button
                 disabled={loading || !selectedProfile}
                 onClick={handleGenerate}
-                className="w-full h-12 rounded-xl font-bold text-xs sm:text-sm bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 shadow-md cursor-pointer flex items-center justify-center gap-2"
+                className="w-full h-12 rounded-xl font-bold text-xs sm:text-sm bg-[#0F2B4A] text-white hover:bg-[#163B63] shadow-md cursor-pointer flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#C9A97A]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#5EEAD4]" />
                     <span>Generating AI Career Report...</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-[#C9A97A]" />
+                    <Sparkles className="w-4 h-4 text-[#5EEAD4]" />
                     <span>Generate Detailed Career Report</span>
                   </>
                 )}
@@ -350,10 +350,10 @@ export const DiagnosticReportModal = ({
 
               {/* Loading progress note */}
               {loading && (
-                <div className="p-4 rounded-xl bg-stone-100 text-center space-y-2 animate-pulse">
-                  <p className="text-xs font-bold text-stone-800">{loadingMessages[loadingStep]}</p>
-                  <div className="w-full bg-stone-200 rounded-full h-1.5 overflow-hidden">
-                    <div className="bg-stone-900 h-1.5 rounded-full transition-all duration-500 w-2/3 animate-indeterminate" />
+                <div className="p-4 rounded-xl bg-[#EEF5FA] text-center space-y-2 animate-pulse">
+                  <p className="text-xs font-bold text-[#0F2B4A]">{loadingMessages[loadingStep]}</p>
+                  <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                    <div className="bg-[#0D4F80] h-1.5 rounded-full transition-all duration-500 w-2/3 animate-indeterminate" />
                   </div>
                 </div>
               )}
@@ -364,19 +364,19 @@ export const DiagnosticReportModal = ({
           {report && (
             <div className="space-y-6">
               {/* Report Header Bar */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-stone-900 text-[#FAF8F5] shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#0F2B4A] text-white shadow-sm">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-stone-800 text-[#C9A97A] mb-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#163B63] text-[#5EEAD4] mb-1">
                     <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                     {selectedProfile?.generatedReportAt ? "Saved in Supabase · Report Ready" : "Diagnostic Analysis Complete"}
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold">
                     Career Blueprint for {selectedProfile?.studentName}
                   </h3>
-                  <p className="text-xs text-stone-300 font-medium">
+                  <p className="text-xs text-slate-300 font-medium">
                     {selectedProfile?.studentClass ? `Class: ${selectedProfile.studentClass}` : ""} · {selectedProfile?.school || "School"}
                     {selectedProfile?.generatedReportAt && (
-                      <span className="ml-2 text-stone-400">
+                      <span className="ml-2 text-slate-400">
                         (Saved: {new Date(selectedProfile.generatedReportAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })})
                       </span>
                     )}
@@ -387,7 +387,7 @@ export const DiagnosticReportModal = ({
                   <Button
                     onClick={handlePrintPDF}
                     variant="outline"
-                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-white text-stone-900 hover:bg-stone-100 border-none cursor-pointer"
+                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-white text-[#0F2B4A] hover:bg-slate-100 border-none cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5 mr-1.5" />
                     Print / PDF
@@ -395,7 +395,7 @@ export const DiagnosticReportModal = ({
                   <Button
                     onClick={handleOpenFullPage}
                     variant="outline"
-                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-[#C9A97A] text-stone-950 hover:bg-[#B89869] border-none cursor-pointer"
+                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-[#0D9488] text-white hover:bg-[#0F766E] border-none cursor-pointer"
                   >
                     <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
                     Full Screen Report
@@ -403,7 +403,7 @@ export const DiagnosticReportModal = ({
                   <Button
                     onClick={() => setReport(null)}
                     variant="outline"
-                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-stone-800 text-stone-200 hover:text-white border-stone-700 cursor-pointer flex items-center gap-1.5"
+                    className="h-9 px-3.5 rounded-xl text-xs font-bold bg-[#163B63] text-slate-200 hover:text-white border-white/15 cursor-pointer flex items-center gap-1.5"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Re-generate Report</span>
@@ -413,8 +413,8 @@ export const DiagnosticReportModal = ({
 
               {/* Section 1: Top 3 Matching Careers */}
               <div className="space-y-4">
-                <h4 className="text-sm font-extrabold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-[#7C5C3E]" />
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2">
+                  <Briefcase className="w-4 h-4 text-[#0D4F80]" />
                   Top Recommended Career Matches
                 </h4>
 
@@ -424,21 +424,21 @@ export const DiagnosticReportModal = ({
                     return (
                       <div
                         key={idx}
-                        className="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-2xs transition-all hover:border-stone-400"
+                        className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs transition-all hover:border-[#0D4F80]/40"
                       >
                         <div
                           onClick={() => toggleMatch(idx)}
-                          className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-stone-50/70 select-none"
+                          className="p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/70 select-none"
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
-                            <span className="w-7 h-7 rounded-xl bg-stone-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                            <span className="w-7 h-7 rounded-xl bg-[#0F2B4A] text-white font-black text-xs flex items-center justify-center shrink-0">
                               #{idx + 1}
                             </span>
                             <div className="min-w-0">
-                              <h5 className="text-sm sm:text-base font-extrabold text-stone-900 truncate">
+                              <h5 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
                                 {match.name}
                               </h5>
-                              <p className="text-xs text-stone-500 font-medium line-clamp-1">
+                              <p className="text-xs text-slate-500 font-medium line-clamp-1">
                                 {match.why}
                               </p>
                             </div>
@@ -449,22 +449,22 @@ export const DiagnosticReportModal = ({
                               {match.score}% Fit
                             </span>
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-stone-400" />
+                              <ChevronUp className="w-4 h-4 text-slate-400" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-stone-400" />
+                              <ChevronDown className="w-4 h-4 text-slate-400" />
                             )}
                           </div>
                         </div>
 
                         {isExpanded && (
-                          <div className="p-4 sm:p-5 border-t border-stone-100 bg-stone-50/50 space-y-4">
+                          <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/50 space-y-4">
                             {/* 1. 360° Fit Analysis */}
-                            <div className="p-3.5 rounded-xl bg-white border border-stone-200 text-xs space-y-1.5 shadow-2xs">
-                              <div className="flex items-center gap-1.5 font-extrabold text-stone-900 text-xs">
-                                <UserCheck className="w-4 h-4 text-blue-600" />
+                            <div className="p-3.5 rounded-xl bg-white border border-slate-200 text-xs space-y-1.5 shadow-2xs">
+                              <div className="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs">
+                                <UserCheck className="w-4 h-4 text-[#0D4F80]" />
                                 <span>360° Student Fit &amp; Diagnostic Rationale:</span>
                               </div>
-                              <p className="text-stone-700 leading-relaxed font-medium whitespace-pre-line">
+                              <p className="text-slate-700 leading-relaxed font-medium whitespace-pre-line">
                                 {match.why}
                               </p>
                             </div>
@@ -511,32 +511,32 @@ export const DiagnosticReportModal = ({
                             {/* Roadmap Stages */}
                             {match.roadmap && match.roadmap.length > 0 && (
                               <div className="space-y-2 pt-1">
-                                <h6 className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                                <h6 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                   Step-by-Step Educational Pathway
                                 </h6>
                                 <div className="space-y-2">
                                   {match.roadmap.map((step, sIdx) => (
                                     <div
                                       key={sIdx}
-                                      className="p-3 rounded-xl bg-white border border-stone-200 text-xs space-y-1"
+                                      className="p-3 rounded-xl bg-white border border-slate-200 text-xs space-y-1"
                                     >
                                       <div className="flex items-center justify-between gap-2">
-                                        <span className="font-extrabold text-stone-900">
+                                        <span className="font-extrabold text-slate-900">
                                           {step.stage}
                                         </span>
                                         {step.duration && (
-                                          <span className="text-[10px] font-bold text-stone-400 uppercase">
+                                          <span className="text-[10px] font-bold text-slate-400 uppercase">
                                             {step.duration}
                                           </span>
                                         )}
                                       </div>
-                                      <p className="text-stone-600 font-medium">{step.description}</p>
+                                      <p className="text-slate-600 font-medium">{step.description}</p>
                                       {step.institutes && step.institutes.length > 0 && (
                                         <div className="pt-1 flex flex-wrap gap-1.5">
                                           {step.institutes.map((inst, iIdx) => (
                                             <span
                                               key={iIdx}
-                                              className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-stone-100 text-stone-700"
+                                              className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700"
                                             >
                                               {inst}
                                             </span>
@@ -558,8 +558,8 @@ export const DiagnosticReportModal = ({
 
               {/* Section 2: 360° Diagnostic Insight Pillars */}
               <div className="space-y-4 pt-2">
-                <h4 className="text-sm font-extrabold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#7C5C3E]" />
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-[#0D4F80]" />
                   Strategic Guidance &amp; 360° Action Plan
                 </h4>
 
@@ -590,62 +590,62 @@ export const DiagnosticReportModal = ({
                     </div>
                   )}
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
-                      <BookOpen className="w-4 h-4 text-blue-600" />
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
+                      <BookOpen className="w-4 h-4 text-[#0D4F80]" />
                       Study Roadmap &amp; Subject Focus
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.studyRoadmap}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
                       <MapPin className="w-4 h-4 text-emerald-600" />
                       Where to Study (Institutions in India)
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.whereToStudy}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
-                      <Award className="w-4 h-4 text-amber-600" />
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
+                      <Award className="w-4 h-4 text-[#0D9488]" />
                       Skills to Start Building Today
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.skillsToBuild}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
                       <TrendingUp className="w-4 h-4 text-purple-600" />
                       Salary Outlook &amp; Market Demand
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.salaryAndDemand}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
                       <GraduationCap className="w-4 h-4 text-indigo-600" />
                       Immediate Next Academic Step
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.whatToStudyNext}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-stone-200 space-y-1.5 shadow-2xs">
-                    <div className="flex items-center gap-2 text-xs font-extrabold text-stone-900">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5 shadow-2xs">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900">
                       <Users className="w-4 h-4 text-rose-600" />
                       Parent &amp; Family Guidance
                     </div>
-                    <p className="text-xs text-stone-600 font-medium leading-relaxed">
+                    <p className="text-xs text-slate-600 font-medium leading-relaxed">
                       {report.insights.parentGuidance}
                     </p>
                   </div>

@@ -39,11 +39,11 @@ interface CareerAnalyticsViewProps {
 }
 
 const PALETTE = [
-  "#7C5C3E", // Warm brown
-  "#1C1917", // Dark stone
-  "#C9A97A", // Warm gold
-  "#0284C7", // Sky blue
+  "#0F2B4A", // Ocean navy
+  "#0D4F80", // Cerulean
   "#0D9488", // Teal
+  "#0284C7", // Sky blue
+  "#38BDF8", // Sky tint
   "#E11D48", // Rose red
   "#8B5CF6", // Purple
   "#F59E0B", // Amber
@@ -251,19 +251,18 @@ export const CareerAnalyticsView = ({
     <div className="space-y-6">
       {/* ── HEADER BANNER ── */}
       <div
-        className="rounded-3xl p-5 sm:p-7 text-stone-900 shadow-sm border relative overflow-hidden"
-        style={{ background: "#F5F1EC", borderColor: "#E0D6CA" }}
+        className="rounded-3xl p-5 sm:p-7 text-slate-900 shadow-sm border border-[#D6E6F5] bg-[#EEF5FA] relative overflow-hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5]">
-              <PieChartIcon className="w-3.5 h-3.5 text-[#C9A97A]" />
+            <div className="font-mono-label inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#0F2B4A] text-white">
+              <PieChartIcon className="w-3.5 h-3.5 text-[#5EEAD4]" />
               Visual Analytics Hub
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               Student Career Choices &amp; Submission Analytics
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-medium">
+            <p className="text-xs sm:text-sm text-slate-600 font-normal">
               In-depth breakdown of career aspirations, grade preferences, school rankings, and guidance demand.
             </p>
           </div>
@@ -271,7 +270,7 @@ export const CareerAnalyticsView = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="self-start sm:self-center p-2.5 rounded-2xl bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:bg-stone-50 transition-all cursor-pointer shadow-xs"
+              className="self-start sm:self-center p-2.5 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all cursor-pointer shadow-xs"
               aria-label="Close Analytics"
             >
               <X className="w-5 h-5" />
@@ -282,54 +281,54 @@ export const CareerAnalyticsView = ({
         {/* ── Top Summary Metric Pills ── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
           {/* Submissions Count */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E0D6CA] shadow-2xs">
-            <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#D6E6F5] shadow-2xs">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               <span>Roadmap Submissions</span>
-              <Compass className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <Compass className="w-3.5 h-3.5 text-[#0D4F80]" />
             </div>
-            <div className="text-2xl font-black text-stone-900 mt-1">{filteredSubmissions.length}</div>
-            <div className="text-[11px] text-stone-500 font-medium mt-0.5">
+            <div className="text-2xl font-semibold text-slate-900 mt-1">{filteredSubmissions.length}</div>
+            <div className="text-[11px] text-slate-500 font-normal mt-0.5">
               Analyzed in current filter
             </div>
           </div>
 
           {/* Top Opted Career */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E0D6CA] shadow-2xs">
-            <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#D6E6F5] shadow-2xs">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               <span>#1 Top Career Pick</span>
               <Award className="w-3.5 h-3.5 text-amber-600" />
             </div>
-            <div className="text-lg sm:text-xl font-black text-stone-900 truncate mt-1" title={topCareerOverall.name}>
+            <div className="text-lg sm:text-xl font-semibold text-slate-900 truncate mt-1" title={topCareerOverall.name}>
               {topCareerOverall.name}
             </div>
-            <div className="text-[11px] text-emerald-700 font-bold mt-0.5 flex items-center gap-1">
+            <div className="text-[11px] text-emerald-700 font-semibold mt-0.5 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               {topCareerOverall.count} students ({topCareerOverall.percentage}%)
             </div>
           </div>
 
           {/* Unique Career Options */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E0D6CA] shadow-2xs">
-            <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#D6E6F5] shadow-2xs">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               <span>Career Diversity</span>
-              <Sparkles className="w-3.5 h-3.5 text-[#C9A97A]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
             </div>
-            <div className="text-2xl font-black text-stone-900 mt-1">{totalUniqueCareers}</div>
-            <div className="text-[11px] text-stone-500 font-medium mt-0.5">
+            <div className="text-2xl font-semibold text-slate-900 mt-1">{totalUniqueCareers}</div>
+            <div className="text-[11px] text-slate-500 font-normal mt-0.5">
               Unique career options selected
             </div>
           </div>
 
           {/* Top Active School */}
-          <div className="p-3.5 rounded-2xl bg-white border border-[#E0D6CA] shadow-2xs">
-            <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+          <div className="p-3.5 rounded-2xl bg-white border border-[#D6E6F5] shadow-2xs">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               <span>Top Active School</span>
-              <School className="w-3.5 h-3.5 text-[#7C5C3E]" />
+              <School className="w-3.5 h-3.5 text-[#0D4F80]" />
             </div>
-            <div className="text-base font-black text-stone-900 truncate mt-1" title={topSchool.school}>
+            <div className="text-base font-semibold text-slate-900 truncate mt-1" title={topSchool.school}>
               {topSchool.school}
             </div>
-            <div className="text-[11px] text-stone-500 font-medium mt-0.5">
+            <div className="text-[11px] text-slate-500 font-normal mt-0.5">
               {topSchool.count} submissions recorded
             </div>
           </div>
@@ -338,17 +337,16 @@ export const CareerAnalyticsView = ({
 
       {/* ── FILTER & NAVIGATION BAR ── */}
       <div
-        className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 p-3.5 rounded-2xl border bg-white shadow-2xs"
-        style={{ borderColor: "#E0D6CA" }}
+        className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5 p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs"
       >
         {/* Navigation Tabs (Flex-wrap, no horizontal overflow scrollbar) */}
         <div className="flex items-center flex-wrap gap-1.5">
           <button
             onClick={() => setActiveTab("overview")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "overview"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:bg-stone-100"
+                ? "bg-[#0F2B4A] text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             <PieChartIcon className="w-3.5 h-3.5" />
@@ -356,10 +354,10 @@ export const CareerAnalyticsView = ({
           </button>
           <button
             onClick={() => setActiveTab("by_class")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "by_class"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:bg-stone-100"
+                ? "bg-[#0F2B4A] text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             <GraduationCap className="w-3.5 h-3.5" />
@@ -367,10 +365,10 @@ export const CareerAnalyticsView = ({
           </button>
           <button
             onClick={() => setActiveTab("by_school")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "by_school"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:bg-stone-100"
+                ? "bg-[#0F2B4A] text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             <School className="w-3.5 h-3.5" />
@@ -378,10 +376,10 @@ export const CareerAnalyticsView = ({
           </button>
           <button
             onClick={() => setActiveTab("locations")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "locations"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:bg-stone-100"
+                ? "bg-[#0F2B4A] text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             <MapPin className="w-3.5 h-3.5" />
@@ -389,10 +387,10 @@ export const CareerAnalyticsView = ({
           </button>
           <button
             onClick={() => setActiveTab("bookings")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === "bookings"
-                ? "bg-stone-900 text-white shadow-xs"
-                : "text-stone-600 hover:bg-stone-100"
+                ? "bg-[#0F2B4A] text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -403,12 +401,12 @@ export const CareerAnalyticsView = ({
         {/* Dynamic Filters */}
         <div className="flex items-center gap-2 flex-wrap shrink-0">
           {/* School Selector */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border bg-stone-50 text-xs font-bold text-stone-800" style={{ borderColor: "#DDD3C5" }}>
-            <School className="w-3.5 h-3.5 text-[#7C5C3E] shrink-0" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">
+            <School className="w-3.5 h-3.5 text-[#0D4F80] shrink-0" />
             <select
               value={selectedSchool}
               onChange={(e) => setSelectedSchool(e.target.value)}
-              className="bg-transparent focus:outline-none cursor-pointer text-xs font-bold max-w-[150px] truncate"
+              className="bg-transparent focus:outline-none cursor-pointer text-xs font-semibold max-w-[150px] truncate"
             >
               <option value="ALL">All Schools</option>
               {uniqueSchools.map((s) => (
@@ -418,12 +416,12 @@ export const CareerAnalyticsView = ({
           </div>
 
           {/* Class Selector */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border bg-stone-50 text-xs font-bold text-stone-800" style={{ borderColor: "#DDD3C5" }}>
-            <GraduationCap className="w-3.5 h-3.5 text-[#7C5C3E] shrink-0" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800">
+            <GraduationCap className="w-3.5 h-3.5 text-[#0D4F80] shrink-0" />
             <select
               value={selectedClass}
               onChange={(e) => setSelectedClass(e.target.value)}
-              className="bg-transparent focus:outline-none cursor-pointer text-xs font-bold max-w-[130px] truncate"
+              className="bg-transparent focus:outline-none cursor-pointer text-xs font-semibold max-w-[130px] truncate"
             >
               <option value="ALL">All Classes</option>
               {uniqueClasses.map((c) => (
@@ -452,26 +450,25 @@ export const CareerAnalyticsView = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Pie / Donut Chart */}
           <div
-            className="lg:col-span-6 rounded-3xl p-5 sm:p-6 border bg-white shadow-xs flex flex-col justify-between"
-            style={{ borderColor: "#E0D6CA" }}
+            className="lg:col-span-6 rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                  <PieChartIcon className="w-4 h-4 text-[#7C5C3E]" />
+                <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                  <PieChartIcon className="w-4 h-4 text-[#0D4F80]" />
                   Career Options Share (Pie Chart)
                 </h3>
-                <span className="text-[11px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
                   {filteredSubmissions.length} Responses
                 </span>
               </div>
-              <p className="text-xs text-stone-500 font-medium mb-4">
+              <p className="text-xs text-slate-500 font-normal mb-4">
                 Visualizing student career aspiration percentages for current selection.
               </p>
             </div>
 
             {filteredSubmissions.length === 0 ? (
-              <div className="py-16 text-center text-xs font-bold text-stone-400">
+              <div className="py-16 text-center text-xs font-semibold text-slate-400">
                 No submissions found for the selected filter.
               </div>
             ) : (
@@ -493,12 +490,12 @@ export const CareerAnalyticsView = ({
                           <text
                             x={x}
                             y={y}
-                            fill="#292524"
+                            fill="#0F172A"
                             textAnchor={textAnchor}
                             dominantBaseline="central"
                             style={{
                               fontSize: "10px",
-                              fontWeight: 700,
+                              fontWeight: 600,
                               fontFamily: "inherit",
                             }}
                           >
@@ -506,7 +503,7 @@ export const CareerAnalyticsView = ({
                           </text>
                         );
                       }}
-                      labelLine={{ stroke: "#C9A97A", strokeWidth: 1 }}
+                      labelLine={{ stroke: "#94A3B8", strokeWidth: 1 }}
                     >
                       {pieChartData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={PALETTE[index % PALETTE.length]} />
@@ -519,7 +516,7 @@ export const CareerAnalyticsView = ({
                       ]}
                       contentStyle={{
                         borderRadius: "12px",
-                        border: "1px solid #DDD3C5",
+                        border: "1px solid #CBD5E1",
                         backgroundColor: "#FFFFFF",
                         fontWeight: "600",
                         fontSize: "12px",
@@ -530,7 +527,7 @@ export const CareerAnalyticsView = ({
               </div>
             )}
 
-            <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500 font-medium">
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-normal">
               <span>*Hover over chart slices to inspect counts</span>
               <span>Total: {filteredSubmissions.length}</span>
             </div>
@@ -538,15 +535,14 @@ export const CareerAnalyticsView = ({
 
           {/* Ranked List & Progress Bars */}
           <div
-            className="lg:col-span-6 rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4"
-            style={{ borderColor: "#E0D6CA" }}
+            className="lg:col-span-6 rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4"
           >
             <div>
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <BarChart3 className="w-4 h-4 text-[#0D4F80]" />
                 Top Selected Careers (Ranked)
               </h3>
-              <p className="text-xs text-stone-500 font-medium mt-0.5">
+              <p className="text-xs text-slate-500 font-normal mt-0.5">
                 Detailed student count and percentage share per career choice.
               </p>
             </div>
@@ -555,39 +551,38 @@ export const CareerAnalyticsView = ({
               {careerDistribution.map((item, idx) => (
                 <div
                   key={item.name}
-                  className="p-3 rounded-2xl border bg-stone-50/50 hover:bg-stone-50 transition-all"
-                  style={{ borderColor: "#EFEAE3" }}
+                  className="p-3 rounded-2xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 transition-all"
                 >
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className={`w-5 h-5 rounded-md text-[10px] font-black flex items-center justify-center shrink-0 ${
+                        className={`w-5 h-5 rounded-md text-[10px] font-semibold flex items-center justify-center shrink-0 ${
                           idx === 0
-                            ? "bg-amber-500 text-white"
+                            ? "bg-[#0F2B4A] text-[#5EEAD4]"
                             : idx === 1
-                            ? "bg-stone-400 text-white"
+                            ? "bg-[#0D4F80] text-white"
                             : idx === 2
-                            ? "bg-[#C9A97A] text-white"
-                            : "bg-stone-200 text-stone-700"
+                            ? "bg-[#0D9488] text-white"
+                            : "bg-slate-200 text-slate-700"
                         }`}
                       >
                         {idx + 1}
                       </span>
-                      <span className="font-extrabold text-stone-900 truncate" title={item.name}>
+                      <span className="font-semibold text-slate-900 truncate" title={item.name}>
                         {item.name}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-black text-stone-900">{item.count} students</span>
-                      <span className="text-[11px] font-bold text-stone-500 bg-white px-2 py-0.5 rounded-full border border-stone-200">
+                      <span className="font-semibold text-slate-900">{item.count} students</span>
+                      <span className="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
                         {item.percentage}%
                       </span>
                     </div>
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{
@@ -607,15 +602,14 @@ export const CareerAnalyticsView = ({
       {activeTab === "by_class" && (
         <div className="space-y-6">
           <div
-            className="rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4"
-            style={{ borderColor: "#E0D6CA" }}
+            className="rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4"
           >
             <div>
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[#0D4F80]" />
                 Career Choices Across Classes (Class 8 vs 9 vs 10)
               </h3>
-              <p className="text-xs text-stone-500 font-medium mt-0.5">
+              <p className="text-xs text-slate-500 font-normal mt-0.5">
                 Compare how student career choices vary across 8th, 9th, and 10th grades.
               </p>
             </div>
@@ -623,13 +617,13 @@ export const CareerAnalyticsView = ({
             <div className="w-full h-[320px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={classBreakdownData} margin={{ top: 10, right: 20, left: 0, bottom: 10 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F0EBE1" />
-                  <XAxis dataKey="class" tick={{ fill: "#44403C", fontSize: 12, fontWeight: 700 }} />
-                  <YAxis tick={{ fill: "#78716C", fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="class" tick={{ fill: "#334155", fontSize: 12, fontWeight: 600 }} />
+                  <YAxis tick={{ fill: "#64748B", fontSize: 11 }} />
                   <Tooltip
                     contentStyle={{
                       borderRadius: "12px",
-                      border: "1px solid #DDD3C5",
+                      border: "1px solid #CBD5E1",
                       backgroundColor: "#FFFFFF",
                       fontWeight: "600",
                       fontSize: "12px",
@@ -666,28 +660,27 @@ export const CareerAnalyticsView = ({
               return (
                 <div
                   key={clsName}
-                  className="p-5 rounded-3xl border bg-white shadow-2xs space-y-3"
-                  style={{ borderColor: "#E0D6CA" }}
+                  className="p-5 rounded-3xl border border-slate-200 bg-white shadow-2xs space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-xl text-xs font-black bg-stone-900 text-white">
+                    <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-[#0F2B4A] text-white">
                       {clsName}
                     </span>
-                    <span className="text-xs font-bold text-stone-500">
+                    <span className="text-xs font-semibold text-slate-500">
                       {classSubs.length} Submissions
                     </span>
                   </div>
 
-                  <div className="space-y-2 pt-2 border-t border-stone-100">
-                    <div className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">
+                  <div className="space-y-2 pt-2 border-t border-slate-100">
+                    <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
                       Top Career Preferences:
                     </div>
                     {topInClass.slice(0, 4).map((c, idx) => (
                       <div key={c.name} className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-stone-800 truncate" title={c.name}>
+                        <span className="font-semibold text-slate-800 truncate" title={c.name}>
                           {idx + 1}. {c.name}
                         </span>
-                        <span className="font-black text-stone-900 bg-stone-100 px-2 py-0.5 rounded-lg text-[11px]">
+                        <span className="font-semibold text-[#0D4F80] bg-[#EEF5FA] px-2 py-0.5 rounded-lg text-[11px]">
                           {c.count} ({Math.round((c.count / (classSubs.length || 1)) * 100)}%)
                         </span>
                       </div>
@@ -704,15 +697,14 @@ export const CareerAnalyticsView = ({
       {activeTab === "by_school" && (
         <div className="space-y-6">
           <div
-            className="rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4"
-            style={{ borderColor: "#E0D6CA" }}
+            className="rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4"
           >
             <div>
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <School className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <School className="w-4 h-4 text-[#0D4F80]" />
                 School-wise Submissions &amp; Preferred Careers
               </h3>
-              <p className="text-xs text-stone-500 font-medium mt-0.5">
+              <p className="text-xs text-slate-500 font-normal mt-0.5">
                 Comparison of submission volumes and the leading career interest per school.
               </p>
             </div>
@@ -720,25 +712,25 @@ export const CareerAnalyticsView = ({
             <div className="w-full h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={schoolComparisonData.slice(0, 8)} margin={{ top: 10, right: 10, left: 0, bottom: 25 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F0EBE1" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                   <XAxis
                     dataKey="school"
-                    tick={{ fill: "#44403C", fontSize: 10, fontWeight: 700 }}
+                    tick={{ fill: "#334155", fontSize: 10, fontWeight: 600 }}
                     angle={-15}
                     textAnchor="end"
                   />
-                  <YAxis tick={{ fill: "#78716C", fontSize: 11 }} />
+                  <YAxis tick={{ fill: "#64748B", fontSize: 11 }} />
                   <Tooltip
                     formatter={(val: number, name: string) => [`${val} Submissions`, "Total"]}
                     contentStyle={{
                       borderRadius: "12px",
-                      border: "1px solid #DDD3C5",
+                      border: "1px solid #CBD5E1",
                       backgroundColor: "#FFFFFF",
                       fontWeight: "600",
                       fontSize: "12px",
                     }}
                   />
-                  <Bar dataKey="count" fill="#7C5C3E" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="count" fill="#0D4F80" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -746,37 +738,36 @@ export const CareerAnalyticsView = ({
 
           {/* School Details Table */}
           <div
-            className="rounded-3xl border bg-white shadow-xs overflow-hidden"
-            style={{ borderColor: "#E0D6CA" }}
+            className="rounded-3xl border border-slate-200 bg-white shadow-xs overflow-hidden"
           >
-            <div className="p-4 border-b border-stone-200 bg-stone-50 flex items-center justify-between">
-              <span className="text-xs font-black text-stone-900 uppercase tracking-wider">
+            <div className="p-4 border-b border-slate-200 bg-[#F1F5F9] flex items-center justify-between">
+              <span className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
                 All Schools Summary ({schoolComparisonData.length} Schools)
               </span>
-              <span className="text-xs text-stone-500 font-medium">
-                Total Submissions: <strong>{submissions.length}</strong>
+              <span className="text-xs text-slate-500 font-normal">
+                Total Submissions: <strong className="font-semibold text-slate-900">{submissions.length}</strong>
               </span>
             </div>
 
-            <div className="divide-y divide-stone-100 max-h-[350px] overflow-y-auto">
+            <div className="divide-y divide-slate-100 max-h-[350px] overflow-y-auto">
               {schoolComparisonData.map((sch, i) => (
-                <div key={sch.school} className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-stone-50/60 transition-colors">
+                <div key={sch.school} className="p-3.5 sm:p-4 flex items-center justify-between gap-3 hover:bg-slate-50/60 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-stone-100 text-stone-700 text-xs font-black flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#EEF5FA] text-[#0D4F80] text-xs font-semibold flex items-center justify-center shrink-0">
                       {i + 1}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-xs sm:text-sm font-extrabold text-stone-900 truncate" title={sch.school}>
+                      <div className="text-xs sm:text-sm font-semibold text-slate-900 truncate" title={sch.school}>
                         {sch.school}
                       </div>
-                      <div className="text-[11px] text-stone-500 font-medium">
-                        Leading Choice: <strong className="text-stone-800">{sch.topCareer}</strong> ({sch.topCareerCount} students)
+                      <div className="text-[11px] text-slate-500 font-normal">
+                        Leading Choice: <strong className="font-semibold text-slate-800">{sch.topCareer}</strong> ({sch.topCareerCount} students)
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="px-3 py-1 rounded-xl bg-stone-900 text-white text-xs font-black">
+                    <span className="px-3 py-1 rounded-xl bg-[#0F2B4A] text-white text-xs font-semibold">
                       {sch.count} Submissions
                     </span>
                   </div>
@@ -791,15 +782,14 @@ export const CareerAnalyticsView = ({
       {activeTab === "locations" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div
-            className="lg:col-span-7 rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4"
-            style={{ borderColor: "#E0D6CA" }}
+            className="lg:col-span-7 rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4"
           >
             <div>
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#0D4F80]" />
                 Top Student Locations / Mandals
               </h3>
-              <p className="text-xs text-stone-500 font-medium mt-0.5">
+              <p className="text-xs text-slate-500 font-normal mt-0.5">
                 Geographic concentration of applicants across mandals, towns, and villages.
               </p>
             </div>
@@ -808,29 +798,28 @@ export const CareerAnalyticsView = ({
               {locationData.map((loc, idx) => (
                 <div
                   key={loc.location}
-                  className="p-3 rounded-2xl border bg-stone-50/50 hover:bg-stone-50 transition-all"
-                  style={{ borderColor: "#EFEAE3" }}
+                  className="p-3 rounded-2xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-50 transition-all"
                 >
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-5 h-5 rounded-md bg-stone-200 text-stone-700 text-[10px] font-black flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-md bg-[#EEF5FA] text-[#0D4F80] text-[10px] font-semibold flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
-                      <span className="font-extrabold text-stone-900 truncate" title={loc.location}>
+                      <span className="font-semibold text-slate-900 truncate" title={loc.location}>
                         {loc.location}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-black text-stone-900">{loc.count}</span>
-                      <span className="text-[11px] font-bold text-stone-500 bg-white px-2 py-0.5 rounded-full border border-stone-200">
+                      <span className="font-semibold text-slate-900">{loc.count}</span>
+                      <span className="text-[11px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
                         {loc.percentage}%
                       </span>
                     </div>
                   </div>
 
-                  <div className="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#7C5C3E] rounded-full transition-all duration-500"
+                      className="h-full bg-[#0D4F80] rounded-full transition-all duration-500"
                       style={{ width: `${loc.percentage}%` }}
                     />
                   </div>
@@ -841,32 +830,31 @@ export const CareerAnalyticsView = ({
 
           {/* Quick Insights Card */}
           <div
-            className="lg:col-span-5 rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4 flex flex-col justify-between"
-            style={{ borderColor: "#E0D6CA" }}
+            className="lg:col-span-5 rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4 flex flex-col justify-between"
           >
             <div className="space-y-3">
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <Compass className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <Compass className="w-4 h-4 text-[#0D4F80]" />
                 Geographic Takeaways
               </h3>
-              <p className="text-xs text-stone-600 font-medium leading-relaxed">
+              <p className="text-xs text-slate-600 font-normal leading-relaxed">
                 Analyzing village and mandal representation helps tailor local counselling workshops and scholarship roadmaps for specific government high schools.
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#F0EBE1] border border-[#DDD3C5] space-y-2 mt-4">
-                <div className="text-xs font-black text-stone-900 uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] space-y-2 mt-4">
+                <div className="text-xs font-semibold text-[#0D4F80] uppercase tracking-wider">
                   Top Focus Mandal
                 </div>
-                <div className="text-base font-black text-stone-900">
+                <div className="text-base font-semibold text-slate-900">
                   {locationData[0]?.location || "N/A"}
                 </div>
-                <div className="text-xs text-stone-600 font-medium">
-                  Represents <strong>{locationData[0]?.percentage || 0}%</strong> of all student applications.
+                <div className="text-xs text-slate-600 font-normal">
+                  Represents <strong className="font-semibold text-slate-900">{locationData[0]?.percentage || 0}%</strong> of all student applications.
                 </div>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl border border-stone-200 text-xs text-stone-500 font-medium bg-stone-50">
+            <div className="p-3.5 rounded-2xl border border-slate-200 text-xs text-slate-500 font-normal bg-slate-50">
               💡 Tip: Counsellors can use location clusters to plan in-person group guidance camps.
             </div>
           </div>
@@ -877,15 +865,14 @@ export const CareerAnalyticsView = ({
       {activeTab === "bookings" && (
         <div className="space-y-6">
           <div
-            className="rounded-3xl p-5 sm:p-6 border bg-white shadow-xs space-y-4"
-            style={{ borderColor: "#E0D6CA" }}
+            className="rounded-3xl p-5 sm:p-6 border border-slate-200 bg-white shadow-xs space-y-4"
           >
             <div>
-              <h3 className="text-base font-black text-stone-900 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#7C5C3E]" />
+              <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#0D4F80]" />
                 Careers with Highest 1-on-1 Guidance Demand ({bookings.length} Requests)
               </h3>
-              <p className="text-xs text-stone-500 font-medium mt-0.5">
+              <p className="text-xs text-slate-500 font-normal mt-0.5">
                 Students who requested personalized counselling sessions categorized by their desired career pathways.
               </p>
             </div>
@@ -894,26 +881,25 @@ export const CareerAnalyticsView = ({
               {bookingCareerData.map((b, idx) => (
                 <div
                   key={b.name}
-                  className="p-4 rounded-2xl border bg-stone-50/60 hover:bg-stone-50 transition-all space-y-2"
-                  style={{ borderColor: "#EFEAE3" }}
+                  className="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/60 hover:bg-slate-50 transition-all space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-stone-900 truncate" title={b.name}>
+                    <span className="text-xs font-semibold text-slate-900 truncate" title={b.name}>
                       {b.name}
                     </span>
-                    <span className="px-2 py-0.5 rounded-lg bg-stone-900 text-white text-[11px] font-black">
+                    <span className="px-2 py-0.5 rounded-lg bg-[#0F2B4A] text-white text-[11px] font-semibold">
                       {b.count} reqs
                     </span>
                   </div>
 
-                  <div className="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#C9A97A] rounded-full transition-all duration-500"
+                      className="h-full bg-[#0D9488] rounded-full transition-all duration-500"
                       style={{ width: `${b.percentage}%` }}
                     />
                   </div>
 
-                  <div className="text-[11px] text-stone-500 font-medium">
+                  <div className="text-[11px] text-slate-500 font-normal">
                     {b.percentage}% of all booking requests
                   </div>
                 </div>

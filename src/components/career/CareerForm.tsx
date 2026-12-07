@@ -94,20 +94,20 @@ export const CareerForm = () => {
 
   return (
     <div id="form" className="max-w-4xl mx-auto px-2.5 sm:px-4 py-4 sm:py-16 safe-bottom">
-      <Card className="bg-white shadow-card border border-zinc-200 rounded-2xl sm:rounded-3xl p-4 sm:p-10">
+      <Card className="bg-white shadow-card border-[1.5px] border-[#CBD5E1] rounded-2xl sm:rounded-3xl p-4 sm:p-10">
         
         {/* Language Toggle Header */}
-        <div className="flex items-center justify-between mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-zinc-100">
-          <div className="text-[11px] sm:text-xs font-semibold text-zinc-500 uppercase tracking-wider">
+        <div className="flex items-center justify-between mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-slate-100">
+          <div className="text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">
             Language / భాష
           </div>
           <Button
             variant="outline"
             size="sm"
             onClick={() => setLang(lang === "en" ? "te" : "en")}
-            className="rounded-full px-3.5 py-1.5 h-8 sm:h-9 text-xs font-bold border-zinc-300 hover:border-black bg-zinc-50 hover:bg-zinc-100 transition-all flex items-center gap-1.5 shadow-sm text-zinc-900"
+            className="rounded-full px-3.5 py-1.5 h-8 sm:h-9 text-xs font-semibold border-slate-300 hover:border-[#0D4F80] bg-[#EEF5FA] hover:bg-[#DCEAF5] transition-all flex items-center gap-1.5 shadow-sm text-[#0D4F80]"
           >
-            <Languages className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-700" />
+            <Languages className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D4F80]" />
             <span>{t.toggleLang}</span>
           </Button>
         </div>
@@ -120,12 +120,12 @@ export const CareerForm = () => {
         />
 
         <div className="mt-6 sm:mt-8 mb-5 sm:mb-6 flex items-start gap-3 sm:gap-4">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-black flex items-center justify-center text-white shrink-0 shadow-sm">
-            <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0F2B4A] flex items-center justify-center text-[#5EEAD4] shrink-0 shadow-sm">
+            <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#5EEAD4]" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-3xl font-extrabold text-zinc-950 leading-tight">{stepTitles[step].title}</h2>
-            <p className="text-zinc-500 text-xs sm:text-sm mt-0.5 sm:mt-1 leading-normal">{stepTitles[step].desc}</p>
+            <h2 className="font-display text-xl sm:text-3xl font-semibold text-slate-900 leading-tight">{stepTitles[step].title}</h2>
+            <p className="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1 leading-normal">{stepTitles[step].desc}</p>
           </div>
         </div>
 
@@ -138,17 +138,17 @@ export const CareerForm = () => {
           {step === 5 && <Step6 data={data} update={update} errors={errors} goTo={setStep} t={t} />}
         </div>
 
-        <div className="mt-8 sm:mt-10 flex flex-col-reverse sm:flex-row gap-3 sm:justify-between pt-5 sm:pt-6 border-t border-zinc-100">
-          <Button variant="outline" onClick={back} disabled={step === 0} size="lg" className="w-full sm:w-auto rounded-xl border-zinc-300 h-11 sm:h-12 text-sm sm:text-base font-semibold">
+        <div className="mt-8 sm:mt-10 flex flex-col-reverse sm:flex-row gap-3 sm:justify-between pt-5 sm:pt-6 border-t border-slate-100">
+          <Button variant="outline" onClick={back} disabled={step === 0} size="lg" className="w-full sm:w-auto rounded-xl border-slate-300 h-11 sm:h-12 text-sm sm:text-base font-semibold">
             <ArrowLeft className="w-4 h-4 mr-1" /> {t.buttons.back}
           </Button>
           {step < 5 ? (
-            <Button onClick={next} size="lg" className="w-full sm:w-auto bg-black text-white hover:bg-zinc-800 rounded-xl px-8 h-11 sm:h-12 text-sm sm:text-base font-semibold shadow-md">
-              {t.buttons.continue} <ArrowRight className="w-4 h-4 ml-1" />
+            <Button onClick={next} size="lg" className="w-full sm:w-auto bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-xl px-8 h-11 sm:h-12 text-sm sm:text-base font-semibold shadow-md">
+              {t.buttons.continue} <ArrowRight className="w-4 h-4 ml-1 text-[#5EEAD4]" />
             </Button>
           ) : (
-            <Button onClick={submit} size="xl" className="w-full sm:w-auto bg-black text-white hover:bg-zinc-800 rounded-2xl px-10 h-12 sm:h-14 text-base sm:text-lg font-bold shadow-md">
-              <Sparkles className="w-5 h-5 mr-1" /> {t.buttons.submit}
+            <Button onClick={submit} size="xl" className="w-full sm:w-auto bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-2xl px-10 h-12 sm:h-14 text-base sm:text-lg font-semibold shadow-md">
+              <Sparkles className="w-5 h-5 mr-1 text-[#5EEAD4]" /> {t.buttons.submit}
             </Button>
           )}
         </div>
@@ -286,8 +286,8 @@ const Step3 = ({ data, update, errors, t }: any) => (
       <Input className={inputCls()} value={data.customInterests} onChange={(e) => update("customInterests", e.target.value)} placeholder={t.fields.customInterests.placeholder} />
     </Field>
     {data.interests.length > 0 && (
-      <div className="rounded-2xl bg-zinc-100 border border-zinc-200 p-4 text-sm">
-        <span className="font-semibold text-zinc-900">
+      <div className="rounded-2xl bg-[#EEF5FA] border border-[#D6E6F5] p-4 text-sm">
+        <span className="font-semibold text-[#0D4F80]">
           {t.fields.interestsSelectedCount
             .replace("{count}", String(data.interests.length))
             .replace("{s}", data.interests.length > 1 ? "s" : "")}
@@ -344,8 +344,8 @@ const Step5 = ({ data, update, t }: any) => (
     <Field label={t.fields.studyMode.label}>
       <RadioGroup value={data.studyMode} onValueChange={(v) => update("studyMode", v)} className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         {studyModes.map((m) => (
-          <label key={m} className="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl border border-zinc-200 hover:border-black/50 cursor-pointer transition-all has-[[data-state=checked]]:border-black has-[[data-state=checked]]:bg-zinc-100 touch-manipulation">
-            <RadioGroupItem value={m} /> <span className="text-xs sm:text-sm font-semibold text-zinc-900 leading-tight">{t.options.studyModes[m] || m}</span>
+          <label key={m} className="flex items-center gap-2 p-2.5 sm:p-3 rounded-xl border border-slate-200 hover:border-[#0D4F80]/50 cursor-pointer transition-all has-[[data-state=checked]]:border-[#0D4F80] has-[[data-state=checked]]:bg-[#EEF5FA] touch-manipulation">
+            <RadioGroupItem value={m} /> <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-tight">{t.options.studyModes[m] || m}</span>
           </label>
         ))}
       </RadioGroup>
@@ -370,16 +370,16 @@ const Step5 = ({ data, update, t }: any) => (
 );
 
 const Summary = ({ title, items, onEdit, editLabel }: { title: string; items: { label: string; value: any }[]; onEdit: () => void; editLabel: string }) => (
-  <div className="rounded-xl sm:rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5 shadow-sm">
+  <div className="rounded-xl sm:rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
     <div className="flex items-center justify-between mb-2.5 sm:mb-3">
-      <h3 className="font-bold text-sm sm:text-base text-zinc-950">{title}</h3>
-      <Button variant="ghost" size="sm" onClick={onEdit} className="h-8 text-xs text-zinc-900 hover:bg-zinc-100 px-2 sm:px-3"><Pencil className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1" /> {editLabel}</Button>
+      <h3 className="font-semibold text-sm sm:text-base text-slate-900">{title}</h3>
+      <Button variant="ghost" size="sm" onClick={onEdit} className="h-8 text-xs text-[#0D4F80] hover:bg-[#EEF5FA] px-2 sm:px-3"><Pencil className="w-3 h-3 sm:w-3.5 sm:h-3.5 mr-1" /> {editLabel}</Button>
     </div>
     <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm">
       {items.map((it) => (
         <div key={it.label} className="flex flex-col">
-          <dt className="text-zinc-500 text-[11px] sm:text-xs font-medium">{it.label}</dt>
-          <dd className="font-semibold text-zinc-900 break-words">{Array.isArray(it.value) ? (it.value.length ? it.value.join(", ") : "—") : (it.value || "—")}</dd>
+          <dt className="text-slate-500 text-[11px] sm:text-xs font-medium">{it.label}</dt>
+          <dd className="font-semibold text-slate-900 break-words">{Array.isArray(it.value) ? (it.value.length ? it.value.join(", ") : "—") : (it.value || "—")}</dd>
         </div>
       ))}
     </dl>
@@ -433,18 +433,18 @@ const Step6 = ({ data, update, errors, goTo, t }: any) => {
           variant="outline"
           size="sm"
           onClick={() => downloadFormPreviewAsPDF(data)}
-          className="rounded-xl border-zinc-300 text-xs font-semibold h-9 px-4 bg-zinc-50 hover:bg-zinc-100 text-zinc-900"
+          className="rounded-xl border-slate-300 text-xs font-semibold h-9 px-4 bg-[#EEF5FA] hover:bg-[#DCEAF5] text-[#0D4F80]"
         >
           <FileText className="w-3.5 h-3.5 mr-1.5" /> Save / Print Filled Form Answers PDF
         </Button>
       </div>
-      <label className={`flex items-start gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all touch-manipulation ${errors.confirmed ? "border-red-600 bg-red-50/20" : "border-zinc-200 has-[[data-state=checked]]:border-black has-[[data-state=checked]]:bg-zinc-100"}`}>
+      <label className={`flex items-start gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all touch-manipulation ${errors.confirmed ? "border-red-600 bg-red-50/20" : "border-slate-200 has-[[data-state=checked]]:border-[#0D4F80] has-[[data-state=checked]]:bg-[#EEF5FA]"}`}>
         <Checkbox checked={data.confirmed} onCheckedChange={(v) => update("confirmed", !!v)} className="mt-0.5 shrink-0" />
-        <span className="text-xs sm:text-sm font-medium text-zinc-900 leading-snug">{t.checkboxes.confirmInfo}</span>
+        <span className="text-xs sm:text-sm font-medium text-slate-900 leading-snug">{t.checkboxes.confirmInfo}</span>
       </label>
-      <label className={`flex items-start gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all touch-manipulation ${errors.aiDisclaimerConfirmed ? "border-red-600 bg-red-50/20" : "border-zinc-200 has-[[data-state=checked]]:border-black has-[[data-state=checked]]:bg-zinc-100"}`}>
+      <label className={`flex items-start gap-2.5 sm:gap-3 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all touch-manipulation ${errors.aiDisclaimerConfirmed ? "border-red-600 bg-red-50/20" : "border-slate-200 has-[[data-state=checked]]:border-[#0D4F80] has-[[data-state=checked]]:bg-[#EEF5FA]"}`}>
         <Checkbox checked={data.aiDisclaimerConfirmed} onCheckedChange={(v) => update("aiDisclaimerConfirmed", !!v)} className="mt-0.5 shrink-0" />
-        <span className="text-xs sm:text-sm font-medium text-zinc-900 leading-snug">{t.checkboxes.aiDisclaimer}</span>
+        <span className="text-xs sm:text-sm font-medium text-slate-900 leading-snug">{t.checkboxes.aiDisclaimer}</span>
       </label>
     </div>
   );

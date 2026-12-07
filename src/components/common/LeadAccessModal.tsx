@@ -101,24 +101,23 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       <div
-        className="w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border relative overflow-hidden animate-in zoom-in-95 duration-200"
-        style={{ background: "#FAF8F5", borderColor: "#E0D6CA" }}
+        className="w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border-[1.5px] border-[#CBD5E1] relative overflow-hidden animate-in zoom-in-95 duration-200 bg-[#F8FAFC]"
       >
         {/* Top Controls: Back Button & Badge */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 text-xs font-bold text-stone-700 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition-colors shadow-2xs cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back</span>
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5] shadow-2xs">
-            <Sparkles className="w-3 h-3 text-[#C9A97A]" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0F2B4A] text-white shadow-2xs">
+            <Sparkles className="w-3 h-3 text-[#5EEAD4]" />
             <span>Free Resource</span>
           </div>
         </div>
@@ -129,14 +128,14 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
             <img
               src={wabiLogo}
               alt="Wabi"
-              className="w-8 h-8 rounded-full object-cover shadow-2xs border border-stone-200"
+              className="w-8 h-8 rounded-full object-cover shadow-2xs border border-slate-200"
             />
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               Access {sourcePage}
             </h2>
           </div>
 
-          <p className="text-xs text-stone-600 font-medium leading-relaxed max-w-xs mx-auto">
+          <p className="text-xs text-slate-600 font-normal leading-relaxed max-w-xs mx-auto">
             Please enter your details to unlock and explore the complete interactive {sourcePage} guidance platform.
           </p>
         </div>
@@ -145,8 +144,8 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name Field */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-[#7C5C3E]" />
+            <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#0D4F80]" />
               <span>Full Name</span>
               <span className="text-rose-600 font-bold">*</span>
             </label>
@@ -156,14 +155,14 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
               placeholder="e.g. Ramesh Kumar"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white font-medium text-sm text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-stone-900 focus:border-stone-900 outline-none shadow-2xs transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white font-medium text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F2B4A] focus:border-[#0F2B4A] outline-none shadow-2xs transition-all"
             />
           </div>
 
           {/* School Name Field */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-              <School className="w-3.5 h-3.5 text-[#7C5C3E]" />
+            <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <School className="w-3.5 h-3.5 text-[#0D4F80]" />
               <span>School / College Name</span>
               <span className="text-rose-600 font-bold">*</span>
             </label>
@@ -173,19 +172,19 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
               placeholder="e.g. ZPHS Lingamparthi"
               value={schoolName}
               onChange={(e) => setSchoolName(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-white font-medium text-sm text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-stone-900 focus:border-stone-900 outline-none shadow-2xs transition-all"
+              className="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white font-medium text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F2B4A] focus:border-[#0F2B4A] outline-none shadow-2xs transition-all"
             />
           </div>
 
           {/* Contact Field */}
           <div className="space-y-1">
-            <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#7C5C3E]" />
+            <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[#0D4F80]" />
               <span>Contact Mobile Number</span>
               <span className="text-rose-600 font-bold">*</span>
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500 select-none">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 select-none">
                 +91
               </span>
               <input
@@ -195,7 +194,7 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
                 placeholder="10-digit mobile number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="w-full h-11 pl-12 pr-3.5 rounded-xl border border-stone-300 bg-white font-medium text-sm text-stone-900 placeholder:text-stone-400 focus:ring-2 focus:ring-stone-900 focus:border-stone-900 outline-none shadow-2xs transition-all"
+                className="w-full h-11 pl-12 pr-3.5 rounded-xl border border-slate-300 bg-white font-medium text-sm text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#0F2B4A] focus:border-[#0F2B4A] outline-none shadow-2xs transition-all"
               />
             </div>
           </div>
@@ -211,14 +210,14 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
           <button
             type="submit"
             disabled={submitting}
-            className="w-full h-12 rounded-xl font-bold text-sm bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
+            className="w-full h-12 rounded-xl font-bold text-sm bg-[#0F2B4A] text-white hover:bg-[#163B63] active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60"
           >
             {submitting ? (
               <span>Unlocking...</span>
             ) : (
               <>
                 <span>Continue to {sourcePage}</span>
-                <ArrowRight className="w-4 h-4 text-[#C9A97A]" />
+                <ArrowRight className="w-4 h-4 text-[#5EEAD4]" />
               </>
             )}
           </button>
@@ -227,7 +226,7 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
           <button
             type="button"
             onClick={handleBack}
-            className="w-full h-10 rounded-xl font-bold text-xs text-stone-600 hover:text-stone-900 hover:bg-stone-200/50 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full h-10 rounded-xl font-bold text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Cancel &amp; Go Back</span>
@@ -235,8 +234,8 @@ export const LeadAccessModal: React.FC<LeadAccessModalProps> = ({ sourcePage, on
         </form>
 
         {/* Security / Privacy Trust Footer */}
-        <div className="mt-5 pt-4 border-t border-stone-200/80 flex items-center justify-center gap-2 text-[11px] text-stone-500 font-medium">
-          <Lock className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+        <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-center gap-2 text-[11px] text-slate-500 font-medium">
+          <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           <span>Your information is kept secure and confidential.</span>
         </div>
       </div>

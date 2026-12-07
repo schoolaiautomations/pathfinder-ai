@@ -27,14 +27,14 @@ export const Navbar = ({
   const navigate = useNavigate();
 
   return (
-    <header className="border-b border-zinc-200 bg-white/90 backdrop-blur-md sticky top-0 z-40">
+    <header className="border-b border-slate-200/80 bg-white/85 backdrop-blur-xl sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
         {/* Left Side: Back Button + Brand Logo */}
         <div className="flex items-center gap-3 sm:gap-4">
           {backTo && (
             <Link
               to={backTo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 bg-white hover:bg-zinc-100 text-xs sm:text-sm font-bold text-zinc-800 transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-800 transition-colors shadow-2xs"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden xs:inline">{backLabel}</span>
@@ -45,9 +45,9 @@ export const Navbar = ({
             <img
               src={wabiLogo}
               alt="Wabi Career Guidance"
-              className="w-8 h-8 rounded-full object-cover border border-zinc-200 shadow-2xs"
+              className="w-8 h-8 rounded-full object-cover border border-slate-200 shadow-2xs"
             />
-            <span className="font-normal uppercase tracking-wider text-sm sm:text-base text-zinc-950 group-hover:text-zinc-700 transition-colors">
+            <span className="font-semibold uppercase tracking-wider text-sm sm:text-base text-slate-900 group-hover:text-[#0D4F80] transition-colors">
               Wabi Career Guidance
             </span>
           </Link>
@@ -57,7 +57,7 @@ export const Navbar = ({
         <nav className="flex items-center gap-1.5 sm:gap-2.5">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-zinc-700 hover:text-black hover:bg-zinc-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:text-[#0F2B4A] hover:bg-slate-100 transition-colors"
           >
             <Home className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Home</span>
@@ -65,7 +65,7 @@ export const Navbar = ({
 
           <Link
             to="/career-reports"
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-zinc-700 hover:text-black hover:bg-zinc-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:text-[#0F2B4A] hover:bg-slate-100 transition-colors"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Explore Careers</span>
@@ -73,7 +73,7 @@ export const Navbar = ({
 
           <Link
             to="/roadmap"
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-zinc-700 hover:text-black hover:bg-zinc-100 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 hover:text-[#0F2B4A] hover:bg-slate-100 transition-colors"
           >
             <Map className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Roadmap</span>
@@ -82,7 +82,7 @@ export const Navbar = ({
           {showShare && onShare && (
             <button
               onClick={onShare}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-zinc-200 bg-white hover:bg-zinc-100 text-xs font-bold text-zinc-800 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800 transition-colors cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Share</span>
@@ -91,9 +91,9 @@ export const Navbar = ({
 
           <button
             onClick={() => navigate("/form")}
-            className="bg-black text-white hover:bg-zinc-800 rounded-full px-3.5 sm:px-4 h-8 sm:h-9 text-xs font-bold shadow-2xs flex items-center gap-1 cursor-pointer transition-colors"
+            className="bg-[#0F2B4A] text-white hover:bg-[#163B63] rounded-full px-3.5 sm:px-4 h-8 sm:h-9 text-xs font-bold shadow-2xs flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
             <span className="hidden xs:inline">Career Test</span>
           </button>
         </nav>

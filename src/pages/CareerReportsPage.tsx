@@ -861,10 +861,10 @@ export default function CareerReportsPage() {
   // Loading state while verifying Google session & student profile
   if (isAuthChecking) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-[#FAF8F5] font-sans">
+      <main className="min-h-screen flex items-center justify-center bg-[#F8FAFC] font-sans">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-3 border-stone-300 border-t-stone-900 rounded-full animate-spin" />
-          <span className="text-xs font-bold text-stone-500">Checking access...</span>
+          <div className="w-8 h-8 border-3 border-slate-300 border-t-[#0F2B4A] rounded-full animate-spin" />
+          <span className="text-xs font-bold text-slate-500">Checking access...</span>
         </div>
       </main>
     );
@@ -877,7 +877,7 @@ export default function CareerReportsPage() {
     const audioUrl = CAREER_AUDIO_MAP[selectedCareer.id];
 
     return (
-      <main className={`min-h-screen flex flex-col bg-white text-stone-900 font-sans ${!isAccessGranted ? "filter blur-sm pointer-events-none select-none max-h-screen overflow-hidden" : ""}`}>
+      <main className={`min-h-screen flex flex-col bg-white text-slate-900 font-sans ${!isAccessGranted ? "filter blur-sm pointer-events-none select-none max-h-screen overflow-hidden" : ""}`}>
         {/* Background Mascot Animation (Plays for 2 seconds on respective career page, non-blocking, no dialog) */}
         {shouldShowMascot && (
           <MascotBackgroundAnimation
@@ -907,7 +907,7 @@ export default function CareerReportsPage() {
 
         {/* Clean Sticky Header with Back button, Career Title & Top Audio Player */}
         <header
-          className="sticky top-0 z-50 px-3 sm:px-6 py-2.5 bg-[#FAF8F5] border-b border-[#E0D6CA] flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 shadow-xs"
+          className="sticky top-0 z-50 px-3 sm:px-6 py-2.5 bg-white/90 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 shadow-xs"
           style={{ backdropFilter: "blur(12px)" }}
         >
           {/* Row 1 on mobile: Back Button + Career Info + Desktop Profile */}
@@ -916,7 +916,7 @@ export default function CareerReportsPage() {
             <button
               type="button"
               onClick={handleBackToCards}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white hover:bg-stone-800 transition-all cursor-pointer shadow-xs hover:scale-102 active:scale-98 shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-extrabold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-xs hover:scale-102 active:scale-98 shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">{language === "te" ? "అన్ని కెరీర్‌లకు తిరిగి వెళ్లండి" : "Back to All Careers"}</span>
@@ -927,10 +927,10 @@ export default function CareerReportsPage() {
             <div className="flex items-center gap-2 min-w-0 flex-1 ml-1 sm:ml-0">
               <span className="text-xl sm:text-2xl shrink-0">{selectedCareer.icon}</span>
               <div className="min-w-0 text-left">
-                <h1 className="text-sm sm:text-base font-extrabold text-stone-900 truncate">
+                <h1 className="text-sm sm:text-base font-extrabold text-slate-900 truncate">
                   {selectedCareer.label}
                 </h1>
-                <span className="text-[10px] sm:text-xs font-bold text-stone-500 block truncate">
+                <span className="text-[10px] sm:text-xs font-bold text-slate-500 block truncate">
                   {selectedCareer.streamBadge} &bull; {selectedCareer.category}
                 </span>
               </div>
@@ -940,12 +940,12 @@ export default function CareerReportsPage() {
           {/* Row 2 on mobile / Right side on desktop: Language Switcher + Roadmap Button + Audio Button */}
           <div className="flex items-center justify-between md:justify-end gap-1.5 sm:gap-2 shrink-0 pt-0.5 md:pt-0 w-full md:w-auto">
             {/* Language Switcher */}
-            <div className="flex items-center gap-0.5 sm:gap-1 bg-stone-100 p-0.5 rounded-xl border border-stone-200 shrink-0">
+            <div className="flex items-center gap-0.5 sm:gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200 shrink-0">
               <button
                 type="button"
                 onClick={() => handleLanguageChange("en")}
                 className={`px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
-                  language === "en" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-500 hover:text-stone-900"
+                  language === "en" ? "bg-white text-[#0F2B4A] shadow-2xs" : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 English
@@ -954,7 +954,7 @@ export default function CareerReportsPage() {
                 type="button"
                 onClick={() => handleLanguageChange("te")}
                 className={`px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black transition-all cursor-pointer ${
-                  language === "te" ? "bg-emerald-600 text-white shadow-2xs" : "text-stone-500 hover:text-stone-900"
+                  language === "te" ? "bg-[#0D9488] text-white shadow-2xs" : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 తెలుగు
@@ -968,10 +968,10 @@ export default function CareerReportsPage() {
                 <button
                   type="button"
                   onClick={() => setIsSimulationOpen(true)}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-black text-[11px] sm:text-xs bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-black text-[11px] sm:text-xs bg-gradient-to-r from-[#0D4F80] via-[#0D9488] to-[#0F766E] hover:opacity-95 text-white shadow-xs transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
                   title={`Play A Day in the Life ${selectedCareer.label} Simulation`}
                 >
-                  <Gamepad2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-200" />
+                  <Gamepad2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#5EEAD4]" />
                   <span className="hidden sm:inline">
                     {language === "te" ? "సిమ్యులేషన్ ఆడండి 🎮" : "Play Simulation 🎮"}
                   </span>
@@ -985,24 +985,24 @@ export default function CareerReportsPage() {
                 <button
                   type="button"
                   onClick={() => setRoadmapCareer(CAREER_ROADMAP_DATA[selectedCareer.id])}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 flex items-center justify-center transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95 shrink-0"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#EEF5FA] hover:bg-[#DCEBFA] border border-[#D6E6F5] flex items-center justify-center transition-all cursor-pointer shadow-2xs hover:scale-105 active:scale-95 shrink-0"
                   title={`View ${selectedCareer.label} Career Pathway Roadmap`}
                   aria-label={`View ${selectedCareer.label} Career Pathway Roadmap`}
                 >
-                  <Route className="w-4 h-4 text-emerald-700" />
+                  <Route className="w-4 h-4 text-[#0D4F80]" />
                 </button>
               )}
 
               {audioUrl ? (
-                <div className="flex items-center gap-1.5 sm:gap-2 bg-amber-50/90 border border-amber-300/80 rounded-xl sm:rounded-2xl p-0.5 sm:p-1 shadow-2xs shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-[#EEF5FA] border border-[#D6E6F5] rounded-xl sm:rounded-2xl p-0.5 sm:p-1 shadow-2xs shrink-0">
                   <button
                     type="button"
                     onClick={togglePlayAudio}
                     disabled={isAudioLoading}
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center transition-all shadow-xs cursor-pointer ${
                       isPlaying
-                        ? "bg-amber-600 text-white animate-pulse"
-                        : "bg-amber-900 hover:bg-amber-950 text-white hover:scale-105 active:scale-95"
+                        ? "bg-[#0D9488] text-white animate-pulse"
+                        : "bg-[#0F2B4A] hover:bg-[#163B63] text-white hover:scale-105 active:scale-95"
                     }`}
                     title={isPlaying ? "Pause Audio" : "Listen to Career Explanation Audio"}
                     aria-label={isPlaying ? "Pause Audio" : "Listen to Career Explanation Audio"}
@@ -1015,15 +1015,15 @@ export default function CareerReportsPage() {
                   </button>
 
                   {/* Duration / Progress counter */}
-                  <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-bold text-amber-900 px-1.5">
-                    <Headphones className="w-3.5 h-3.5 text-amber-700" />
+                  <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-bold text-[#0F2B4A] px-1.5">
+                    <Headphones className="w-3.5 h-3.5 text-[#0D4F80]" />
                     <span>
                       {formatTime(audioCurrentTime)} / {formatTime(audioDuration)}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-stone-400 text-xs font-bold">
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-xs font-bold">
                   <Headphones className="w-3.5 h-3.5" />
                   <span>Audio coming soon</span>
                 </div>
@@ -1033,7 +1033,7 @@ export default function CareerReportsPage() {
 
             {/* Student Profile / Sign Out */}
             {currentUser && studentProfile && (
-              <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-bold text-stone-800">
+              <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
                 {currentUser.user_metadata?.avatar_url ? (
                   <img
                     src={currentUser.user_metadata.avatar_url}
@@ -1052,7 +1052,7 @@ export default function CareerReportsPage() {
                     setVerifiedSchool(null);
                     navigate("/");
                   }}
-                  className="text-stone-400 hover:text-red-600 text-[10px] ml-0.5 underline cursor-pointer"
+                  className="text-slate-400 hover:text-red-600 text-[10px] ml-0.5 underline cursor-pointer"
                   title="Sign Out"
                 >
                   Sign out
@@ -1062,7 +1062,7 @@ export default function CareerReportsPage() {
         </header>
 
         {/* Full-Page Clean Report Iframe */}
-        <div className="flex-1 w-full bg-stone-50 min-h-[calc(100vh-65px)] relative">
+        <div className="flex-1 w-full bg-slate-50 min-h-[calc(100vh-65px)] relative">
           {/* Watermark overlay OVER the iframe */}
           {verifiedSchool?.logo_url && (
             <div
@@ -1090,28 +1090,28 @@ export default function CareerReportsPage() {
         </div>
 
         {/* ── Advanced Career Pack · Locked ── */}
-        <section className="w-full border-t border-stone-200" style={{ background: "#F5F1EC" }}>
+        <section className="w-full border-t border-slate-200 bg-[#F1F5F9]">
           <div className="max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
               <div className="space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-200/70 border border-stone-300/60 text-stone-500 text-[10px] font-black uppercase tracking-widest w-fit">
-                  <Lock className="w-3 h-3" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-[#0D4F80] text-[10px] font-black uppercase tracking-widest w-fit">
+                  <Lock className="w-3 h-3 text-[#0D9488]" />
                   Advanced Career Pack · Locked
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 leading-tight">
+                <h2 className="font-display text-xl sm:text-2xl font-semibold text-slate-900 leading-tight">
                   Want deeper insights on {selectedCareer.label}?
                 </h2>
-                <p className="text-xs sm:text-sm text-stone-500 font-medium leading-relaxed max-w-lg">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-lg">
                   Financial aid, entrance exam tips, top colleges, and daily life details — unlock everything with a 1-on-1 career guidance session.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 transition-all cursor-pointer shadow-sm shrink-0 self-start"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-sm shrink-0 self-start"
               >
-                <Calendar className="w-4 h-4 text-[#C9A97A]" />
+                <Calendar className="w-4 h-4 text-[#5EEAD4]" />
                 Book a Guidance Session
               </button>
             </div>
@@ -1223,35 +1223,35 @@ export default function CareerReportsPage() {
                     <div
                       key={card.title}
                       onClick={() => setIsSimulationOpen(true)}
-                      className="relative bg-gradient-to-br from-amber-50/80 via-white to-emerald-50/50 border-2 border-emerald-300 rounded-2xl p-5 space-y-3 overflow-hidden cursor-pointer shadow-xs hover:shadow-md hover:scale-[1.01] transition-all group"
+                      className="relative bg-gradient-to-br from-[#EEF5FA] via-white to-teal-50/60 border-2 border-[#0D9488]/50 rounded-2xl p-5 space-y-3 overflow-hidden cursor-pointer shadow-xs hover:shadow-md hover:scale-[1.01] transition-all group"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center shrink-0 text-xl group-hover:scale-110 transition-transform">
+                          <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0 text-xl group-hover:scale-110 transition-transform">
                             {cardEmoji}
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <h4 className="text-sm font-extrabold text-stone-900 leading-tight">
+                              <h4 className="text-sm font-extrabold text-slate-900 leading-tight">
                                 {card.title}
                               </h4>
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider">
+                              <span className="px-2 py-0.5 rounded-full bg-[#0D9488] text-white text-[9px] font-black uppercase tracking-wider">
                                 {language === "te" ? "సిమ్యులేషన్" : "SIMULATION"}
                               </span>
                             </div>
-                            <p className="text-[11px] font-medium text-emerald-800 mt-0.5">
+                            <p className="text-[11px] font-medium text-[#0D4F80] mt-0.5">
                               {cardSubtitle}
                             </p>
                           </div>
                         </div>
-                        <Gamepad2 className="w-5 h-5 text-emerald-600 shrink-0 mt-1" />
+                        <Gamepad2 className="w-5 h-5 text-[#0D9488] shrink-0 mt-1" />
                       </div>
 
-                      <p className="text-xs text-stone-600 leading-relaxed font-medium">
+                      <p className="text-xs text-slate-600 leading-relaxed font-medium">
                         {cardDesc}
                       </p>
 
-                      <div className="flex items-center gap-1.5 text-xs font-black text-emerald-700 pt-1 group-hover:translate-x-0.5 transition-transform">
+                      <div className="flex items-center gap-1.5 text-xs font-black text-[#0D9488] pt-1 group-hover:translate-x-0.5 transition-transform">
                         <span>▶ {language === "te" ? "సిమ్యులేషన్ ప్రారంభించండి" : "Start Simulation Walkthrough"}</span>
                       </div>
                     </div>
@@ -1261,30 +1261,30 @@ export default function CareerReportsPage() {
                 return (
                   <div
                     key={card.title}
-                    className="relative bg-white/70 border border-stone-200/80 rounded-2xl p-5 space-y-3 overflow-hidden"
+                    className="relative bg-white/85 border border-slate-200 rounded-2xl p-5 space-y-3 overflow-hidden"
                   >
                     {/* Card Header */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-stone-100 border border-stone-200/60 flex items-center justify-center shrink-0">
-                          <card.icon className="w-4.5 h-4.5 text-stone-400" />
+                        <div className="w-9 h-9 rounded-xl bg-[#EEF5FA] border border-[#D6E6F5] flex items-center justify-center shrink-0">
+                          <card.icon className="w-4.5 h-4.5 text-[#0D4F80]" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-extrabold text-stone-900 leading-tight">{card.title}</h4>
-                          <p className="text-[11px] font-medium text-stone-400 mt-0.5">{card.subtitle}</p>
+                          <h4 className="text-sm font-extrabold text-slate-900 leading-tight">{card.title}</h4>
+                          <p className="text-[11px] font-medium text-slate-500 mt-0.5">{card.subtitle}</p>
                         </div>
                       </div>
-                      <Lock className="w-4 h-4 text-stone-300 shrink-0 mt-1" />
+                      <Lock className="w-4 h-4 text-slate-300 shrink-0 mt-1" />
                     </div>
 
                     {/* Blurred Preview Text */}
-                    <p className="text-xs text-stone-400 leading-relaxed select-none" style={{ filter: "blur(4px)", WebkitUserSelect: "none" }}>
+                    <p className="text-xs text-slate-400 leading-relaxed select-none" style={{ filter: "blur(4px)", WebkitUserSelect: "none" }}>
                       {card.preview}
                     </p>
 
                     {/* Unlock Label */}
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-stone-400">
-                      <Lock className="w-3 h-3 text-[#C9A97A]" />
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                      <Lock className="w-3 h-3 text-[#0D9488]" />
                       Unlocked in 1-on-1 Guidance Session
                     </div>
                   </div>
@@ -1293,17 +1293,17 @@ export default function CareerReportsPage() {
             </div>
 
             {/* Bottom CTA Bar */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-stone-200/80 pt-6">
-              <p className="text-xs text-stone-500 font-medium flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-stone-400" />
+            <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200/80 pt-6">
+              <p className="text-xs text-slate-600 font-medium flex items-center gap-1.5">
+                <GraduationCap className="w-4 h-4 text-[#0D4F80]" />
                 Connect with certified counsellors for stream selection, college shortlisting, and entrance roadmap planning.
               </p>
               <button
                 type="button"
                 onClick={() => setIsBookingModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-white border border-stone-300 text-stone-900 hover:bg-stone-50 hover:border-stone-400 transition-all cursor-pointer shadow-xs shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-slate-900 hover:bg-slate-50 hover:border-[#0D4F80] transition-all cursor-pointer shadow-xs shrink-0"
               >
-                <Phone className="w-3.5 h-3.5 text-stone-500" />
+                <Phone className="w-3.5 h-3.5 text-[#0D9488]" />
                 Book Session Now
               </button>
             </div>
@@ -1323,37 +1323,37 @@ export default function CareerReportsPage() {
           return (
             <aside
               aria-label="Book Online Counselling Notification"
-              className="fixed bottom-20 right-5 z-50 max-w-xs sm:max-w-sm bg-white border border-stone-200/90 rounded-2xl p-4 shadow-2xl animate-in slide-in-from-bottom-5 duration-300 flex items-start gap-3 text-stone-900"
+              className="fixed bottom-20 right-5 z-50 max-w-xs sm:max-w-sm bg-white border-[1.5px] border-[#CBD5E1] rounded-2xl p-4 shadow-[0_14px_30px_-8px_rgba(15,43,74,0.18)] animate-in slide-in-from-bottom-5 duration-300 flex items-start gap-3 text-slate-900"
             >
-              <div className="w-10 h-10 rounded-xl bg-stone-900 text-[#C9A97A] flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-xl bg-[#0F2B4A] text-[#5EEAD4] flex items-center justify-center shrink-0 shadow-xs">
                 <Calendar className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#7C5C3E]">
+                  <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#0D4F80]">
                     {popupContent.tag}
                   </span>
                   <button
                     type="button"
                     onClick={handleDismissBookingPopup}
-                    className="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
                     aria-label="Dismiss popup"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <h4 className="text-xs sm:text-sm font-extrabold leading-tight text-stone-900 mt-0.5">
+                <h4 className="text-sm font-semibold tracking-tight leading-snug text-[#0F172A] mt-0.5">
                   {popupContent.title}
                 </h4>
-                <p className="text-[11px] text-stone-500 font-medium mt-1 leading-snug">
+                <p className="text-xs text-slate-600 font-normal mt-1 leading-snug">
                   {popupContent.desc}
                 </p>
                 <button
                   type="button"
                   onClick={handleOpenBookingModal}
-                  className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 transition-all cursor-pointer shadow-xs"
+                  className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-xs"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#C9A97A]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#5EEAD4]" />
                   <span>{popupContent.btn}</span>
                 </button>
               </div>
@@ -1400,34 +1400,30 @@ export default function CareerReportsPage() {
   // ══════════════════════════════════════════════════════════════════════════
   return (
     <main
-      className={`min-h-screen font-sans text-stone-900 flex flex-col ${
+      className={`min-h-screen font-sans text-slate-900 flex flex-col bg-[#F8FAFC] ${
         !isAccessGranted ? "filter blur-sm pointer-events-none select-none max-h-screen overflow-hidden" : ""
       }`}
-      style={{ background: "#FAF8F5" }}
     >
       {/* Navbar */}
-      <header
-        className="sticky top-0 z-40 border-b border-stone-200/70"
-        style={{ background: "rgba(250,248,245,0.95)", backdropFilter: "blur(16px)" }}
-      >
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-2.5 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Left: Home Button */}
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-stone-200 text-stone-700 hover:text-stone-900 hover:bg-stone-50 hover:border-stone-300 transition-all cursor-pointer shadow-2xs hover:scale-102 active:scale-98 shrink-0"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:text-[#0F2B4A] hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer shadow-2xs hover:scale-102 active:scale-98 shrink-0"
           >
-            <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-600" />
+            <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600" />
             <span>Home</span>
           </Link>
 
           <nav className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Language Switcher (English / తెలుగు) */}
-            <div className="flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200 shrink-0 shadow-2xs">
+            <div className="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 shrink-0 shadow-2xs">
               <button
                 type="button"
                 onClick={() => handleLanguageChange("en")}
                 className={`px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black transition-all cursor-pointer ${
-                  language === "en" ? "bg-white text-stone-900 shadow-2xs" : "text-stone-500 hover:text-stone-900"
+                  language === "en" ? "bg-white text-[#0F2B4A] shadow-2xs" : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 English
@@ -1436,7 +1432,7 @@ export default function CareerReportsPage() {
                 type="button"
                 onClick={() => handleLanguageChange("te")}
                 className={`px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-black transition-all cursor-pointer ${
-                  language === "te" ? "bg-emerald-600 text-white shadow-2xs" : "text-stone-500 hover:text-stone-900"
+                  language === "te" ? "bg-[#0D9488] text-white shadow-2xs" : "text-slate-500 hover:text-slate-900"
                 }`}
               >
                 తెలుగు
@@ -1445,7 +1441,7 @@ export default function CareerReportsPage() {
 
             {/* Student Profile / Sign Out (Desktop only) */}
             {currentUser && studentProfile && (
-              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-bold text-stone-800">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800">
                 {currentUser.user_metadata?.avatar_url ? (
                   <img
                     src={currentUser.user_metadata.avatar_url}
@@ -1464,7 +1460,7 @@ export default function CareerReportsPage() {
                     setVerifiedSchool(null);
                     navigate("/");
                   }}
-                  className="text-stone-400 hover:text-red-600 text-[10px] ml-0.5 underline cursor-pointer"
+                  className="text-slate-400 hover:text-red-600 text-[10px] ml-0.5 underline cursor-pointer"
                   title="Sign Out"
                 >
                   Sign out
@@ -1476,10 +1472,9 @@ export default function CareerReportsPage() {
             <button
               type="button"
               onClick={() => setIsBookingModalOpen(true)}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl font-bold text-[11px] sm:text-sm transition-all shadow-sm hover:shadow-md cursor-pointer hover:-translate-y-0.5 active:translate-y-0 text-white shrink-0"
-              style={{ background: "#1C1917", color: "#FAF8F5" }}
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-[11px] sm:text-sm transition-all shadow-sm hover:shadow-md cursor-pointer hover:-translate-y-0.5 active:translate-y-0 bg-[#0F2B4A] hover:bg-[#163B63] text-white shrink-0"
             >
-              <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C9A97A] shrink-0" />
+              <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#5EEAD4] shrink-0" />
               <span className="hidden sm:inline">Book Online Counselling</span>
               <span className="sm:hidden">Book</span>
             </button>
@@ -1488,20 +1483,20 @@ export default function CareerReportsPage() {
       </header>
 
       {/* Hero Header */}
-      <section className="border-b border-stone-200/80 bg-[#F5F1EC]">
+      <section className="border-b border-slate-200/80 bg-[#F1F5F9]">
         <div className="max-w-7xl w-full mx-auto py-6 sm:py-10 px-3.5 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           {/* Left-aligned Content */}
           <div className="space-y-2.5 sm:space-y-3 max-w-2xl text-left">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-stone-900 text-[#FAF8F5] w-fit">
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C9A97A]" />
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-[#0F2B4A] text-white w-fit">
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#5EEAD4]" />
               <span>Free Public Access &bull; {allCareers.length} Careers</span>
             </div>
 
-            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-stone-900 tracking-tight leading-tight">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-[#0F172A] tracking-tight leading-tight">
               Explore All Career Options &amp; Reports
             </h1>
 
-            <p className="text-xs sm:text-sm md:text-base text-stone-600 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm md:text-base text-slate-600 font-medium leading-relaxed">
               Click any career card below to open and read its complete, full-length blueprint report. We listed few here but there are 300+ broad recognizable career options in india. 
             </p>
           </div>
@@ -1514,8 +1509,8 @@ export default function CareerReportsPage() {
                 <div
                   className="p-[3px] rounded-full shrink-0"
                   style={{
-                    background: "linear-gradient(135deg, #C9A97A 0%, #F5E6C8 35%, #7C5C3E 65%, #C9A97A 100%)",
-                    boxShadow: "0 0 0 1px rgba(201,169,122,0.25), 0 4px 20px rgba(124,92,62,0.20), 0 1px 4px rgba(0,0,0,0.08)",
+                    background: "linear-gradient(135deg, #5EEAD4 0%, #E0F2FE 35%, #0D4F80 65%, #0D9488 100%)",
+                    boxShadow: "0 0 0 1px rgba(13,79,128,0.2), 0 4px 20px rgba(15,43,74,0.18), 0 1px 4px rgba(0,0,0,0.08)",
                   }}
                 >
                   <img
@@ -1542,16 +1537,16 @@ export default function CareerReportsPage() {
       {/* Main Cards Section */}
       <section className="flex-1 max-w-7xl w-full mx-auto py-6 sm:py-10 px-4 sm:px-6 space-y-6">
         {/* Interactive Career Quest Game Showcase Banner */}
-        <div className="rounded-3xl bg-white border border-[#E0D6CA] p-6 sm:p-7 shadow-2xs text-stone-900 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-2xs text-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
           <div className="space-y-2 max-w-xl z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#F5F1EC] text-stone-800 border border-[#E0D6CA]">
-              <Gamepad2 className="w-3.5 h-3.5 text-[#7C5C3E]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#EEF5FA] text-[#0F2B4A] border border-[#D6E6F5]">
+              <Gamepad2 className="w-3.5 h-3.5 text-[#0D4F80]" />
               <span>Career Roadmap Quiz &bull; For Classes 8th–10th</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-stone-900">
+            <h2 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
               Play the Career Roadmap Quiz!
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
               Step into a student's shoes: pick your intermediate stream, course duration, school subjects, and skills to build.
             </p>
           </div>
@@ -1559,37 +1554,34 @@ export default function CareerReportsPage() {
           <div className="flex items-center shrink-0 z-10">
             <Link
               to="/career-game"
-              className="px-5 sm:px-6 py-3 rounded-2xl font-black text-xs sm:text-sm bg-[#1C1917] hover:bg-stone-800 text-[#FAF8F5] shadow-sm hover:shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 sm:px-6 py-3 rounded-2xl font-black text-xs sm:text-sm bg-[#0F2B4A] hover:bg-[#163B63] text-white shadow-sm hover:shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
-              <Gamepad2 className="w-4 h-4 text-[#C9A97A]" />
+              <Gamepad2 className="w-4 h-4 text-[#5EEAD4]" />
               <span>Play Career Roadmap Quiz</span>
-              <ArrowRight className="w-4 h-4 text-[#C9A97A]" />
+              <ArrowRight className="w-4 h-4 text-[#5EEAD4]" />
             </Link>
           </div>
         </div>
 
         {/* Search & Filter Bar */}
-        <div
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border shadow-2xs"
-          style={{ borderColor: "#E0D6CA" }}
-        >
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={isTe ? "ఏదైనా కెరీర్ వెతకండి (ఉదా: డాక్టర్, పోలీస్, సాఫ్ట్‌వేర్ ఇంజనీర్, టీచర్)..." : "Search careers (e.g. Doctor, Software Engineer, Pilot, IAS, Police)..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-stone-200 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-stone-900 font-medium transition-all"
+              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2B4A] font-medium transition-all"
             />
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Filter className="w-4 h-4 text-[#7C5C3E]" />
+            <Filter className="w-4 h-4 text-[#0D4F80]" />
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900 cursor-pointer"
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2B4A] cursor-pointer"
             >
               {STREAM_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -1606,10 +1598,10 @@ export default function CareerReportsPage() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-stone-900 text-white shadow-xs"
-                  : "bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                  ? "bg-[#0F2B4A] text-white shadow-xs"
+                  : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-[#0F2B4A]"
               }`}
             >
               {cat}
@@ -1618,14 +1610,14 @@ export default function CareerReportsPage() {
         </div>
 
         {/* Results Counter */}
-        <div className="flex items-center justify-between text-xs text-stone-500 font-medium px-1">
+        <div className="flex items-center justify-between text-xs text-slate-500 font-medium px-1">
           <span>
-            Showing <strong className="text-stone-900">{filteredCareers.length}</strong> of {allCareers.length} career options
+            Showing <strong className="text-slate-900">{filteredCareers.length}</strong> of {allCareers.length} career options
           </span>
           {(searchTerm || selectedCategory !== "All") && (
             <button
               onClick={() => { setSearchTerm(""); setSelectedCategory("All"); }}
-              className="text-[#7C5C3E] font-bold hover:underline"
+              className="text-[#0D4F80] font-bold hover:underline"
             >
               Reset filters
             </button>
@@ -1634,94 +1626,106 @@ export default function CareerReportsPage() {
 
         {/* Full Grid of Career Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {filteredCareers.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => handleOpenCareer(item)}
-              className="group rounded-3xl border bg-white p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg hover:-translate-y-1.5 transition-all cursor-pointer border-[#E5DDD2] hover:border-stone-900"
-            >
-              <div className="space-y-3">
-                {/* Icon & Stream Badge */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F5F1EC] border border-[#E0D6CA] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                    {item.icon}
-                  </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-stone-100 text-stone-700 border border-stone-200">
+          {filteredCareers.map((item) => {
+            const hasTools = Boolean(
+              CAREER_AUDIO_MAP[item.id] || CAREER_GAMES[item.id] || CAREER_ROADMAP_DATA[item.id]
+            );
+            return (
+              <div
+                key={item.id}
+                onClick={() => handleOpenCareer(item)}
+                className="group relative rounded-2xl border-[1.5px] border-[#CBD5E1] bg-white overflow-hidden flex flex-col justify-between shadow-[0_2px_10px_-2px_rgba(15,43,74,0.08)] hover:shadow-[0_12px_26px_-8px_rgba(15,43,74,0.16)] hover:-translate-y-1 hover:border-[#0D4F80] transition-all duration-200 cursor-pointer"
+              >
+                {/* Top accent bar */}
+                <div className="h-[2px] w-full bg-gradient-to-r from-[#0F2B4A] via-[#0D4F80] to-[#0D9488] opacity-65 group-hover:opacity-100 transition-opacity" />
+
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col">
+                  {/* Top Row: Icon + Single Clean Qualification Badge */}
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#EEF5FA] border border-[#D6E6F5] flex items-center justify-center text-xl shrink-0 group-hover:scale-105 group-hover:bg-[#DCEAF5] transition-all">
+                      {item.icon}
+                    </div>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-semibold uppercase tracking-wider bg-[#F1F5F9] text-[#0D4F80] border border-slate-200/80 text-right leading-tight max-w-[180px] truncate">
                       {item.streamBadge}
                     </span>
-                    {CAREER_AUDIO_MAP[item.id] && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
-                        <Headphones className="w-2.5 h-2.5 text-amber-700" />
-                        <span>Audio</span>
-                      </span>
-                    )}
-                    {CAREER_GAMES[item.id] && (
-                      <Link
-                        to={`/career-game?track=${item.id}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-indigo-100 text-indigo-900 border border-indigo-300 hover:bg-indigo-200 transition-colors shadow-2xs"
-                        title={`Play ${item.label} Career Roadmap Quiz`}
-                      >
-                        <Gamepad2 className="w-2.5 h-2.5 text-indigo-700 animate-pulse" />
-                        <span>Play Quiz</span>
-                      </Link>
-                    )}
-                    {CAREER_ROADMAP_DATA[item.id] && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setRoadmapCareer(CAREER_ROADMAP_DATA[item.id]);
-                        }}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 border border-emerald-300 hover:bg-emerald-200 transition-colors shadow-2xs cursor-pointer"
-                        title={`View ${item.label} Career Pathway`}
-                      >
-                        <Route className="w-2.5 h-2.5 text-emerald-700" />
-                        <span>Roadmap</span>
-                      </button>
-                    )}
                   </div>
+
+                  {/* Category Eyebrow + Title */}
+                  <div>
+                    <div className="font-mono-label text-[9.5px] font-medium uppercase tracking-wider text-[#0D9488] mb-0.5 truncate">
+                      {item.category}
+                    </div>
+                    <h3 className="text-[15.5px] font-semibold tracking-tight text-[#0F172A] group-hover:text-[#0D4F80] transition-colors leading-snug">
+                      {item.label}
+                    </h3>
+                  </div>
+
+                  {/* Description */}
+                  <p className="mt-1.5 text-[11.5px] text-slate-600 font-normal line-clamp-2 leading-snug flex-1">
+                    {item.description}
+                  </p>
+
+                  {/* Interactive Quick-Action Chips Row */}
+                  {hasTools && (
+                    <div className="mt-2.5 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-1.5">
+                      {CAREER_AUDIO_MAP[item.id] && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wide bg-[#EEF5FA] text-[#0D4F80] border border-[#D6E6F5]">
+                          <Headphones className="w-2.5 h-2.5 text-[#0D4F80]" />
+                          <span>Audio</span>
+                        </span>
+                      )}
+                      {CAREER_GAMES[item.id] && (
+                        <Link
+                          to={`/career-game?track=${item.id}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wide bg-indigo-50 text-indigo-700 border border-indigo-200/80 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-colors"
+                          title={`Play ${item.label} Career Roadmap Quiz`}
+                        >
+                          <Gamepad2 className="w-2.5 h-2.5" />
+                          <span>Play Quiz</span>
+                        </Link>
+                      )}
+                      {CAREER_ROADMAP_DATA[item.id] && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setRoadmapCareer(CAREER_ROADMAP_DATA[item.id]);
+                          }}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9.5px] font-bold uppercase tracking-wide bg-teal-50 text-[#0D9488] border border-teal-200/80 hover:bg-[#0D9488] hover:text-white hover:border-[#0D9488] transition-colors cursor-pointer"
+                          title={`View ${item.label} Career Pathway`}
+                        >
+                          <Route className="w-2.5 h-2.5" />
+                          <span>Roadmap</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
-                {/* Title & Category */}
-                <div>
-                  <h3 className="text-base font-extrabold text-stone-900 group-hover:text-[#7C5C3E] transition-colors leading-tight">
-                    {item.label}
-                  </h3>
-                  <div className="text-[11px] font-bold text-stone-400 mt-1">
-                    {item.category}
-                  </div>
+                {/* Click to Read Footer */}
+                <div className="px-3.5 sm:px-4 py-2 bg-[#F1F5F9]/80 group-hover:bg-[#EEF5FA] border-t border-slate-200/90 group-hover:border-[#B8D4EA] flex items-center justify-between transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#0F2B4A] group-hover:text-[#0D4F80]">
+                    <BookOpen className="w-3.5 h-3.5 text-[#0D9488]" />
+                    <span>{isTe ? "పూర్తి రిపోర్ట్ చదవండి" : "Read Full Report"}</span>
+                  </span>
+                  <span className="w-5 h-5 rounded-full bg-white border border-slate-200 text-slate-500 group-hover:bg-[#0F2B4A] group-hover:border-[#0F2B4A] group-hover:text-[#5EEAD4] flex items-center justify-center transition-all shadow-2xs">
+                    <ArrowRight className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
                 </div>
-
-                {/* Description */}
-                <p className="text-xs text-stone-500 font-medium line-clamp-3 leading-relaxed">
-                  {item.description}
-                </p>
               </div>
-
-              {/* Click to Read Button */}
-              <div className="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-stone-900 group-hover:text-[#7C5C3E] transition-colors">
-                <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-[#C9A97A]" />
-                  <span>{isTe ? "పూర్తి రిపోర్ట్ చదవండి" : "Read Full Report"}</span>
-                </span>
-                <span className="text-stone-400 group-hover:translate-x-1 group-hover:text-stone-900 transition-transform">
-                  →
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-stone-200 py-6 px-4 text-xs text-stone-500 bg-white mt-auto">
+      <footer className="border-t border-slate-200 py-6 px-4 text-xs text-slate-500 bg-white mt-auto">
         <div className="max-w-5xl mx-auto space-y-5">
           <ContactUsSection variant="light" />
-          <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
             <p>© {new Date().getFullYear()} Wabi Career Guidance Portal. Free public career reports.</p>
-            <div className="flex items-center gap-4 font-bold text-stone-700">
+            <div className="flex items-center gap-4 font-bold text-slate-700">
               <Link to="/" className="hover:underline">Home</Link>
               <Link to="/faq" className="hover:underline">FAQ</Link>
               <Link to="/counsellor" className="hover:underline">Counsellor Login</Link>
@@ -1741,37 +1745,37 @@ export default function CareerReportsPage() {
         return (
           <aside
             aria-label="Book Online Counselling Notification"
-            className="fixed bottom-20 right-5 z-50 max-w-xs sm:max-w-sm bg-white border border-stone-200/90 rounded-2xl p-4 shadow-2xl animate-in slide-in-from-bottom-5 duration-300 flex items-start gap-3 text-stone-900"
+            className="fixed bottom-20 right-5 z-50 max-w-xs sm:max-w-sm bg-white border-[1.5px] border-[#CBD5E1] rounded-2xl p-4 shadow-[0_14px_30px_-8px_rgba(15,43,74,0.18)] animate-in slide-in-from-bottom-5 duration-300 flex items-start gap-3 text-slate-900"
           >
-            <div className="w-10 h-10 rounded-xl bg-stone-900 text-[#C9A97A] flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#0F2B4A] text-[#5EEAD4] flex items-center justify-center shrink-0 shadow-xs">
               <Calendar className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#7C5C3E]">
+                <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#0D4F80]">
                   {popupContent.tag}
                 </span>
                 <button
                   type="button"
                   onClick={handleDismissBookingPopup}
-                  className="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
                   aria-label="Dismiss popup"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <h4 className="text-xs sm:text-sm font-extrabold leading-tight text-stone-900 mt-0.5">
+              <h4 className="text-sm font-semibold tracking-tight leading-snug text-[#0F172A] mt-0.5">
                 {popupContent.title}
               </h4>
-              <p className="text-[11px] text-stone-500 font-medium mt-1 leading-snug">
+              <p className="text-xs text-slate-600 font-normal mt-1 leading-snug">
                 {popupContent.desc}
               </p>
               <button
                 type="button"
                 onClick={handleOpenBookingModal}
-                className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-900 text-[#FAF8F5] hover:bg-stone-800 transition-all cursor-pointer shadow-xs"
+                className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0F2B4A] text-white hover:bg-[#163B63] transition-all cursor-pointer shadow-xs"
               >
-                <Calendar className="w-3.5 h-3.5 text-[#C9A97A]" />
+                <Calendar className="w-3.5 h-3.5 text-[#5EEAD4]" />
                 <span>{popupContent.btn}</span>
               </button>
             </div>

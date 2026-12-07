@@ -365,7 +365,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
             <div className="flex items-center gap-2.5">
               {/* Tooltip Nudge */}
               {showTooltip && (
-                <div className="bg-[#1C1917] text-[#FAF8F5] text-[11px] font-semibold px-3 py-1.5 rounded-xl shadow-xl whitespace-nowrap animate-in fade-in slide-in-from-right-2 duration-300 border border-stone-800">
+                <div className="bg-[#0F2B4A] text-white text-[11px] font-semibold px-3 py-1.5 rounded-xl shadow-xl whitespace-nowrap animate-in fade-in slide-in-from-right-2 duration-300 border border-[#1E446E]">
                   Ask me if you have any queries
                 </div>
               )}
@@ -377,11 +377,11 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   setIsOpen(true);
                   setShowTooltip(false);
                 }}
-                className="w-12 h-12 rounded-full bg-[#1C1917] text-[#FAF8F5] shadow-xl hover:shadow-2xl hover:scale-110 active:scale-95 transition-all duration-200 border border-[#E0D6CA]/30 cursor-pointer flex items-center justify-center relative"
+                className="w-12 h-12 rounded-full bg-[#0F2B4A] text-white shadow-xl hover:shadow-2xl hover:scale-110 active:scale-95 transition-all duration-200 border border-[#5EEAD4]/30 cursor-pointer flex items-center justify-center relative"
                 aria-label="Open AI Career Mentor"
               >
-                <Bot className="w-5 h-5 text-[#C9A97A]" />
-                <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#1C1917]" />
+                <Bot className="w-5 h-5 text-[#5EEAD4]" />
+                <span className="absolute top-0.5 right-0.5 w-2.5 h-2.5 bg-[#2DD4BF] rounded-full border-2 border-[#0F2B4A]" />
               </button>
             </div>
           )}
@@ -389,14 +389,14 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
           {/* ─── Chat Window Popup Card (When Open) ─── */}
           {isOpen && (
             <div
-              className="w-[calc(100vw-32px)] sm:w-[390px] h-[540px] max-h-[82vh] bg-[#FAF8F5] rounded-3xl shadow-2xl border border-[#E0D6CA] flex flex-col overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-5 duration-200"
-              style={{ boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)" }}
+              className="w-[calc(100vw-32px)] sm:w-[390px] h-[540px] max-h-[82vh] bg-[#F8FAFC] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-5 duration-200"
+              style={{ boxShadow: "0 20px 40px -15px rgba(15,43,74,0.28)" }}
             >
           {/* Header */}
-          <div className="bg-[#1C1917] text-[#FAF8F5] px-4 py-3.5 flex items-center justify-between shrink-0">
+          <div className="bg-[#0F2B4A] text-white px-4 py-3.5 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-2xl bg-stone-800 border border-stone-700 flex items-center justify-center text-lg">
-                <Bot className="w-5 h-5 text-[#C9A97A]" />
+              <div className="w-9 h-9 rounded-2xl bg-[#163B63] border border-[#285380] flex items-center justify-center text-lg">
+                <Bot className="w-5 h-5 text-[#5EEAD4]" />
               </div>
               <h3 className="font-extrabold text-sm tracking-tight text-white leading-none">
                 Wabi AI Mentor
@@ -408,7 +408,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                 type="button"
                 onClick={handleClearChat}
                 title="Reset conversation"
-                className="p-1.5 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-sky-200/75 hover:text-white hover:bg-[#163B63] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -416,7 +416,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                 type="button"
                 onClick={() => setIsOpen(false)}
                 title="Minimize mentor"
-                className="p-1.5 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-sky-200/75 hover:text-white hover:bg-[#163B63] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -424,7 +424,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
           </div>
 
           {/* Chat Messages Body */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-[#FAF8F5] relative">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-[#F8FAFC] relative">
             {/* School Logo Watermark */}
             {schoolLogoUrl && (
               <div
@@ -450,15 +450,15 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed font-medium shadow-2xs ${
                       isUser
-                        ? "bg-[#1C1917] text-[#FAF8F5] rounded-br-xs"
-                        : "bg-white text-stone-900 border border-[#E0D6CA] rounded-bl-xs"
+                        ? "bg-[#0F2B4A] text-white rounded-br-xs"
+                        : "bg-white text-slate-900 border border-slate-200 rounded-bl-xs"
                     }`}
                   >
                     <p className="whitespace-pre-wrap">{msg.text}</p>
 
                     {/* AI Accuracy Disclaimer */}
                     {!isUser && msg.id !== "welcome" && (
-                      <div className="mt-2 pt-1.5 border-t border-stone-200/80 flex items-center gap-1.5 text-[10px] text-stone-400 font-medium leading-normal">
+                      <div className="mt-2 pt-1.5 border-t border-slate-200/80 flex items-center gap-1.5 text-[10px] text-slate-400 font-medium leading-normal">
                         <AlertCircle className="w-3.5 h-3.5 text-amber-600/80 shrink-0 self-start mt-0.5" />
                         <span>AI provides general guidance and can make mistakes. Please verify eligibility with official notifications or consult our career counsellors before making decisions.</span>
                       </div>
@@ -466,7 +466,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
 
                     {/* Direct Action Buttons: Explore Careers & Book Online Counselling */}
                     {!isUser && msg.id !== "welcome" && (showBookingBtn || mentionsCareers(msg.text)) && (
-                      <div className="mt-2.5 pt-2 border-t border-stone-200 space-y-1.5">
+                      <div className="mt-2.5 pt-2 border-t border-slate-200 space-y-1.5">
                         {/* Explore Careers Direct Button */}
                         <button
                           type="button"
@@ -474,9 +474,9 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                             setIsOpen(false);
                             navigate("/career-reports");
                           }}
-                          className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 text-[11px] font-extrabold shadow-2xs cursor-pointer transition-all hover:scale-[1.02]"
+                          className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EEF5FA] hover:bg-[#DCEBFA] text-[#0F2B4A] border border-[#D6E6F5] text-[11px] font-extrabold shadow-2xs cursor-pointer transition-all hover:scale-[1.02]"
                         >
-                          <Compass className="w-3.5 h-3.5 text-[#C9A97A]" />
+                          <Compass className="w-3.5 h-3.5 text-[#0D4F80]" />
                           <span>Explore Careers</span>
                         </button>
 
@@ -488,9 +488,9 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                               setIsOpen(false);
                               onOpenBooking();
                             }}
-                            className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-extrabold shadow-2xs cursor-pointer transition-all hover:scale-[1.02]"
+                            className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F2B4A] hover:bg-[#163B63] text-white text-[11px] font-extrabold shadow-2xs cursor-pointer transition-all hover:scale-[1.02]"
                           >
-                            <Calendar className="w-3.5 h-3.5 text-[#C9A97A]" />
+                            <Calendar className="w-3.5 h-3.5 text-[#5EEAD4]" />
                             <span>Book Online Counselling Session</span>
                           </button>
                         )}
@@ -498,7 +498,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                     )}
                   </div>
 
-                  <span className="text-[9px] text-stone-400 px-1 mt-0.5 font-mono">
+                  <span className="text-[9px] text-slate-400 px-1 mt-0.5 font-mono">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -507,9 +507,9 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
 
             {/* Engaging AI Mentor Thinking Card with Rocket & Career Trivia */}
             {isLoading && (
-              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-gradient-to-br from-amber-50/90 via-white to-stone-50 border border-[#E0D6CA] shadow-xs max-w-[95%] animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <div className="flex flex-col gap-2 p-3 rounded-2xl bg-gradient-to-br from-[#EEF5FA] via-white to-slate-50 border border-[#D6E6F5] shadow-xs max-w-[95%] animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-start gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-100/80 border border-amber-200 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs mt-0.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#EEF5FA] border border-[#D6E6F5] flex items-center justify-center shrink-0 overflow-hidden shadow-2xs mt-0.5">
                     <DotLottieReact
                       src="/rocket-animation.lottie"
                       loop
@@ -520,24 +520,24 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1.5 mb-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-bold text-stone-800">Wabi AI Mentor</span>
+                        <span className="text-[11px] font-bold text-slate-800">Wabi AI Mentor</span>
                         <div className="flex items-center gap-0.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C9A97A] animate-bounce" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C9A97A] animate-bounce [animation-delay:0.2s]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C9A97A] animate-bounce [animation-delay:0.4s]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] animate-bounce" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] animate-bounce [animation-delay:0.2s]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] animate-bounce [animation-delay:0.4s]" />
                         </div>
                       </div>
-                      <span className="flex items-center gap-1 text-[9px] font-bold text-amber-800 bg-amber-100/90 border border-amber-200/80 px-2 py-0.5 rounded-full shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" />
+                      <span className="flex items-center gap-1 text-[9px] font-bold text-[#0D4F80] bg-[#EEF5FA] border border-[#D6E6F5] px-2 py-0.5 rounded-full shadow-2xs">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] animate-ping" />
                         {getLoadingStepText(loadingSeconds)}
                       </span>
                     </div>
 
                     {/* Engaging Career Tip Carousel */}
-                    <div className="bg-white/95 border border-amber-200/70 rounded-xl px-2.5 py-1.5 shadow-2xs transition-all duration-300">
-                      <p className="text-[11px] text-stone-700 leading-tight">
+                    <div className="bg-white/95 border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-2xs transition-all duration-300">
+                      <p className="text-[11px] text-slate-700 leading-tight">
                         <span className="mr-1.5 text-xs">{ENGAGING_CAREER_TIPS[currentTipIndex].icon}</span>
-                        <span className="font-semibold text-stone-900">Career Tip: </span>
+                        <span className="font-semibold text-slate-900">Career Tip: </span>
                         <span>{ENGAGING_CAREER_TIPS[currentTipIndex].text}</span>
                       </p>
                     </div>
@@ -545,9 +545,9 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                 </div>
 
                 {/* Animated Progress Shimmer Line */}
-                <div className="w-full bg-stone-200/80 h-1 rounded-full overflow-hidden mt-0.5">
+                <div className="w-full bg-slate-200/80 h-1 rounded-full overflow-hidden mt-0.5">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-400 via-[#C9A97A] to-amber-500 rounded-full transition-all duration-500 animate-pulse"
+                    className="h-full bg-gradient-to-r from-[#0D4F80] via-[#0D9488] to-[#2DD4BF] rounded-full transition-all duration-500 animate-pulse"
                     style={{
                       width: loadingSeconds < 2 ? "35%" : loadingSeconds < 4 ? "70%" : "92%",
                     }}
@@ -561,8 +561,8 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
 
           {/* Quick Suggestion Chips (Shows when only welcome message is present) */}
           {messages.length === 1 && (
-            <div className="px-3 pb-2 bg-[#FAF8F5]">
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1.5 px-1">
+            <div className="px-3 pb-2 bg-[#F8FAFC]">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5 px-1">
                 Quick Questions:
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -571,7 +571,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                     key={idx}
                     type="button"
                     onClick={() => handleSendMessage(q.query)}
-                    className="text-[11px] font-semibold px-2.5 py-1 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 transition-colors text-left cursor-pointer shadow-2xs"
+                    className="text-[11px] font-semibold px-2.5 py-1 rounded-xl bg-white hover:bg-[#EEF5FA] border border-slate-200 hover:border-[#D6E6F5] text-slate-700 transition-colors text-left cursor-pointer shadow-2xs"
                   >
                     {q.label}
                   </button>
@@ -584,12 +584,12 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
           {(isListening || isTranscribing || voiceNotice) && (
             <div className={`px-3 py-1.5 flex items-center justify-between text-xs font-bold ${
               isListening ? "bg-red-50 text-red-700 border-t border-red-200 animate-pulse" :
-              isTranscribing ? "bg-amber-50 text-amber-800 border-t border-amber-200" :
-              "bg-stone-100 text-stone-700 border-t border-stone-200"
+              isTranscribing ? "bg-[#EEF5FA] text-[#0D4F80] border-t border-[#D6E6F5]" :
+              "bg-slate-100 text-slate-700 border-t border-slate-200"
             }`}>
               <span className="flex items-center gap-1.5 truncate">
                 {isListening && <span className="w-2 h-2 rounded-full bg-red-600 animate-ping shrink-0" />}
-                {isTranscribing && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-amber-700" />}
+                {isTranscribing && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 text-[#0D4F80]" />}
                 <span className="truncate">
                   {voiceNotice || (isListening ? `Listening in ${speechLang === "te-IN" ? "Telugu (తెలుగు)" : "English"}... Speak now!` : "")}
                 </span>
@@ -607,7 +607,7 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                 <button
                   type="button"
                   onClick={() => setVoiceNotice(null)}
-                  className="text-[10px] text-stone-500 hover:text-stone-900 shrink-0 ml-2 cursor-pointer"
+                  className="text-[10px] text-slate-500 hover:text-slate-900 shrink-0 ml-2 cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -616,11 +616,11 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
           )}
 
           {/* Input & Voice Controls Footer */}
-          <div className="p-3 bg-white border-t border-[#E0D6CA] space-y-2">
+          <div className="p-3 bg-white border-t border-slate-200 space-y-2">
             {/* Language & Voice Selector */}
-            <div className="flex items-center justify-between text-[11px] font-bold text-stone-500 px-1">
+            <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 px-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] uppercase tracking-wider text-stone-400 font-mono">
+                <span className="text-[10px] uppercase tracking-wider text-slate-400 font-mono">
                   Voice Lang:
                 </span>
                 <button
@@ -628,8 +628,8 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   onClick={() => setSpeechLang("te-IN")}
                   className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                     speechLang === "te-IN"
-                      ? "bg-stone-900 text-white font-extrabold"
-                      : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      ? "bg-[#0F2B4A] text-white font-extrabold"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
                   తెలుగు
@@ -639,15 +639,15 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   onClick={() => setSpeechLang("en-IN")}
                   className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                     speechLang === "en-IN"
-                      ? "bg-stone-900 text-white font-extrabold"
-                      : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                      ? "bg-[#0F2B4A] text-white font-extrabold"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
                   English
                 </button>
               </div>
 
-              <span className="text-[10px] text-stone-400 font-medium">
+              <span className="text-[10px] text-slate-400 font-medium">
                 ~80 words &bull; EN &amp; తెలుగు
               </span>
             </div>
@@ -676,17 +676,17 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                   isListening
                     ? "bg-red-600 text-white border-red-700 animate-pulse shadow-md"
                     : isTranscribing
-                    ? "bg-amber-100 text-amber-800 border-amber-300"
-                    : "bg-stone-100 text-[#7C5C3E] hover:bg-stone-200 border-stone-200"
+                    ? "bg-[#EEF5FA] text-[#0D4F80] border-[#D6E6F5]"
+                    : "bg-slate-100 text-[#0D4F80] hover:bg-slate-200 border-slate-200"
                 }`}
                 aria-label="Record voice question"
               >
                 {isListening ? (
                   <MicOff className="w-4 h-4 text-white" />
                 ) : isTranscribing ? (
-                  <Loader2 className="w-4 h-4 text-amber-700 animate-spin" />
+                  <Loader2 className="w-4 h-4 text-[#0D4F80] animate-spin" />
                 ) : (
-                  <Mic className="w-4 h-4 text-[#7C5C3E]" />
+                  <Mic className="w-4 h-4 text-[#0D4F80]" />
                 )}
               </button>
 
@@ -700,17 +700,17 @@ export const AiCareerMentor: React.FC<AiCareerMentorProps> = ({ onOpenBooking, c
                     ? "తెలుగు లేదా English లో ప్రశ్న అడగండి..."
                     : "Ask career question in English or Telugu..."
                 }
-                className="flex-1 bg-stone-50 border border-stone-200 focus:bg-white focus:border-stone-900 rounded-xl px-3.5 py-2 text-xs text-stone-900 focus:outline-none transition-all font-medium"
+                className="flex-1 bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0F2B4A] rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none transition-all font-medium"
               />
 
               {/* Send Button */}
               <button
                 type="submit"
                 disabled={!inputText.trim() || isLoading}
-                className="p-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:opacity-40 disabled:hover:bg-stone-900 text-white transition-all cursor-pointer shrink-0 shadow-2xs"
+                className="p-2.5 rounded-xl bg-[#0F2B4A] hover:bg-[#163B63] disabled:opacity-40 disabled:hover:bg-[#0F2B4A] text-white transition-all cursor-pointer shrink-0 shadow-2xs"
                 title="Send query"
               >
-                <Send className="w-4 h-4 text-[#C9A97A]" />
+                <Send className="w-4 h-4 text-[#5EEAD4]" />
               </button>
             </form>
           </div>
